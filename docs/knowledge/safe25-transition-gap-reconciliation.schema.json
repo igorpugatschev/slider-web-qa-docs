@@ -1,0 +1,4777 @@
+{
+  "$id": "safe25-transition-gap-reconciliation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "excluded": {
+          "const": 47,
+          "type": "number"
+        },
+        "prior_unclassified": {
+          "const": 25,
+          "type": "number"
+        },
+        "testability_gap": {
+          "const": 25,
+          "type": "number"
+        }
+      },
+      "required": [
+        "excluded",
+        "prior_unclassified",
+        "testability_gap"
+      ],
+      "type": "object"
+    },
+    "excluded_partition_details": {
+      "additionalProperties": false,
+      "properties": {
+        "ACCEPTED43_ORACLE_WITHOUT_TRANSITION_CLOSURE": {
+          "additionalProperties": false,
+          "properties": {
+            "next_action": {
+              "const": "Bind accepted from/action/to and canonical transition evidence before terminal inventory classification",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Product/Editor + QA source/state analyst",
+              "type": "string"
+            },
+            "reason": {
+              "const": "ORACLE_REQUIRED was accepted without exact transition closure",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "UNKNOWN_FROM/ACTION/TO cannot be promoted as an accepted transition",
+              "type": "string"
+            }
+          },
+          "required": [
+            "next_action",
+            "owner",
+            "reason",
+            "residual_risk"
+          ],
+          "type": "object"
+        },
+        "EXACT_ACTION_WITHOUT_ACCEPTED_STATE_OR_SOURCE_CLOSURE": {
+          "additionalProperties": false,
+          "properties": {
+            "next_action": {
+              "const": "Bind exact accepted source chain and from/to state model for each frozen ID",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Repository source owner + QA state analyst",
+              "type": "string"
+            },
+            "reason": {
+              "const": "Action candidate exists but accepted state/source closure is incomplete",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Domain or route similarity could assign the wrong transition",
+              "type": "string"
+            }
+          },
+          "required": [
+            "next_action",
+            "owner",
+            "reason",
+            "residual_risk"
+          ],
+          "type": "object"
+        },
+        "GENERIC_ID_TO_OPERATION_MAPPING_UNRESOLVED": {
+          "additionalProperties": false,
+          "properties": {
+            "next_action": {
+              "const": "Resolve exact frozen ID to one atomic operation, state chain and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Dashboard/PPTX product owner + source analyst + QA",
+              "type": "string"
+            },
+            "reason": {
+              "const": "Only generic domain candidates or UNKNOWN source pointers are accepted",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "ID ordering would create false coverage",
+              "type": "string"
+            }
+          },
+          "required": [
+            "next_action",
+            "owner",
+            "reason",
+            "residual_risk"
+          ],
+          "type": "object"
+        },
+        "SAFE10_SOURCE_EXCLUSION": {
+          "additionalProperties": false,
+          "properties": {
+            "next_action": {
+              "const": "Bind exact symbols for SlidesGeneration.jsx and templatePlan.ts before classification",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor source owner + QA source analyst",
+              "type": "string"
+            },
+            "reason": {
+              "const": "INSUFFICIENT_RESOLVED_SOURCE_CHAIN",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "AiMain alone cannot prove presentation generation and persistence",
+              "type": "string"
+            }
+          },
+          "required": [
+            "next_action",
+            "owner",
+            "reason",
+            "residual_risk"
+          ],
+          "type": "object"
+        },
+        "SPECIAL_PPTX_OLE_ORACLE_AND_CLEANUP_GAP": {
+          "additionalProperties": false,
+          "properties": {
+            "next_action": {
+              "const": "Accept PowerPoint OLE oracle and prove reversible cleanup/read-back",
+              "type": "string"
+            },
+            "owner": {
+              "const": "PPTX product owner + PowerPoint reference owner + QA",
+              "type": "string"
+            },
+            "reason": {
+              "const": "Exact convertOle candidate does not close oracle and cleanup",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Source execution could pass without product-equivalent output or cleanup",
+              "type": "string"
+            }
+          },
+          "required": [
+            "next_action",
+            "owner",
+            "reason",
+            "residual_risk"
+          ],
+          "type": "object"
+        },
+        "SUBSTANTIVE_CANDIDATE_PUBLIC_ACTION_UNRESOLVED": {
+          "additionalProperties": false,
+          "properties": {
+            "next_action": {
+              "const": "Bind one exact public action, settlement/read-back and accepted oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Domain product owner + source analyst + QA",
+              "type": "string"
+            },
+            "reason": {
+              "const": "Specific source/state candidates exist but public action remains UNKNOWN",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "A source-addressable observation is not an accepted product transition",
+              "type": "string"
+            }
+          },
+          "required": [
+            "next_action",
+            "owner",
+            "reason",
+            "residual_risk"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "ACCEPTED43_ORACLE_WITHOUT_TRANSITION_CLOSURE",
+        "EXACT_ACTION_WITHOUT_ACCEPTED_STATE_OR_SOURCE_CLOSURE",
+        "GENERIC_ID_TO_OPERATION_MAPPING_UNRESOLVED",
+        "SAFE10_SOURCE_EXCLUSION",
+        "SPECIAL_PPTX_OLE_ORACLE_AND_CLEANUP_GAP",
+        "SUBSTANTIVE_CANDIDATE_PUBLIC_ACTION_UNRESOLVED"
+      ],
+      "type": "object"
+    },
+    "excluded_partitions": {
+      "additionalProperties": false,
+      "properties": {
+        "ACCEPTED43_ORACLE_WITHOUT_TRANSITION_CLOSURE": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "EF-GROUP-FONT-HISTORY-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-GROUP-FONT-PANEL-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-LIB-FOLDER-NAME-LIMIT-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-SHAPE-FONT-PERSISTENCE-001",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "EXACT_ACTION_WITHOUT_ACCEPTED_STATE_OR_SOURCE_CLOSURE": {
+          "items": false,
+          "maxItems": 13,
+          "minItems": 13,
+          "prefixItems": [
+            {
+              "const": "DASH-AUTH-001",
+              "type": "string"
+            },
+            {
+              "const": "DASH-AUTH-002",
+              "type": "string"
+            },
+            {
+              "const": "DASH-AUTH-003",
+              "type": "string"
+            },
+            {
+              "const": "DASH-ENV-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-AUTH-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-AUTH-002",
+              "type": "string"
+            },
+            {
+              "const": "EF-AUTH-004",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-001",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-002",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-003",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-004",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-005",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-006",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "GENERIC_ID_TO_OPERATION_MAPPING_UNRESOLVED": {
+          "items": false,
+          "maxItems": 20,
+          "minItems": 20,
+          "prefixItems": [
+            {
+              "const": "DASH-LIC-001",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-001",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-002",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-003",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-004",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-005",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-006",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-001",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-002",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-003",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-004",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-005",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-006",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-ENV-001",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-001",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-002",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-003",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-004",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-005",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-MEDIA-001",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "SAFE10_SOURCE_EXCLUSION": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "EF-AI-004",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "SPECIAL_PPTX_OLE_ORACLE_AND_CLEANUP_GAP": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "PPTX-IMP-006",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "SUBSTANTIVE_CANDIDATE_PUBLIC_ACTION_UNRESOLVED": {
+          "items": false,
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "const": "EF-ERR-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-EXP-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-HYD-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-LIB-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-PRES-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-TR-001",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-008",
+              "type": "string"
+            },
+            {
+              "const": "WEB-V2-001",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "ACCEPTED43_ORACLE_WITHOUT_TRANSITION_CLOSURE",
+        "EXACT_ACTION_WITHOUT_ACCEPTED_STATE_OR_SOURCE_CLOSURE",
+        "GENERIC_ID_TO_OPERATION_MAPPING_UNRESOLVED",
+        "SAFE10_SOURCE_EXCLUSION",
+        "SPECIAL_PPTX_OLE_ORACLE_AND_CLEANUP_GAP",
+        "SUBSTANTIVE_CANDIDATE_PUBLIC_ACTION_UNRESOLVED"
+      ],
+      "type": "object"
+    },
+    "membership": {
+      "items": false,
+      "maxItems": 25,
+      "minItems": 25,
+      "prefixItems": [
+        {
+          "const": "EF-CANVAS-002",
+          "type": "string"
+        },
+        {
+          "const": "EF-CANVAS-003",
+          "type": "string"
+        },
+        {
+          "const": "EF-CANVAS-004",
+          "type": "string"
+        },
+        {
+          "const": "EF-CANVAS-005",
+          "type": "string"
+        },
+        {
+          "const": "EF-CANVAS-006",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-002",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-003",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-004",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-005",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-006",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-007",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-008",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-009",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-010",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-011",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-012",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-013",
+          "type": "string"
+        },
+        {
+          "const": "EF-ITEM-014",
+          "type": "string"
+        },
+        {
+          "const": "EF-SLIDE-002",
+          "type": "string"
+        },
+        {
+          "const": "EF-SLIDE-003",
+          "type": "string"
+        },
+        {
+          "const": "EF-SLIDE-004",
+          "type": "string"
+        },
+        {
+          "const": "EF-SLIDE-005",
+          "type": "string"
+        },
+        {
+          "const": "EF-SLIDE-006",
+          "type": "string"
+        },
+        {
+          "const": "EF-SLIDE-007",
+          "type": "string"
+        },
+        {
+          "const": "EF-SLIDE-008",
+          "type": "string"
+        }
+      ],
+      "type": "array"
+    },
+    "metrics_after": {
+      "additionalProperties": false,
+      "properties": {
+        "P0": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 38,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 30,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P1": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 124,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 86,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P2": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 7,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 6,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P3": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 2,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 2,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "inventory_classification": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 171,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 124,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "unclassified": {
+          "const": 47,
+          "type": "number"
+        }
+      },
+      "required": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "inventory_classification",
+        "unclassified"
+      ],
+      "type": "object"
+    },
+    "metrics_before": {
+      "additionalProperties": false,
+      "properties": {
+        "P0": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 38,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 25,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P1": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 124,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 66,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P2": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 7,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 6,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P3": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 2,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 2,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "inventory_classification": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 171,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 99,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "unclassified": {
+          "const": 72,
+          "type": "number"
+        }
+      },
+      "required": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "inventory_classification",
+        "unclassified"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "docs_commit_before_transfer": {
+          "const": "66eb99a483012a7b25069e5ed0efa02b70e4284e",
+          "type": "string"
+        },
+        "reviewed_manifest": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe25-transition-gap-reconciliation/manifest.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "a5230971853c6d9bee5b5a46dc85630edbc2110d4cc6d3cb4c382ccb0a16538d",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_package": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe25-transition-gap-reconciliation/safe25-transition-gap-reconciliation.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "fd9f2afcc49c2ae2004ef9fa1e9b3c28ad5f5eacb1668bc7824b7e91adcb83e2",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe25-transition-gap-reconciliation/safe25-transition-gap-reconciliation.schema.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "fd8eb327f6c94f0894954f734e74a7165e17e0e28dd564d88f128838fbbe60f9",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "source_inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "docs/knowledge/baseline-renewal-ledger.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-ledger.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "9dca7c6454d834f0a9a22ebfc0eb61231e96492bda97c7fdc102044a311d1ac7",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/baseline-renewal-source-index.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-source-index.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "6c2f8e4543b4eb5e4935123871058def1879aace01866a8b693f63d1e884dab7",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/safe10-transition-reconciliation.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/safe10-transition-reconciliation.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "343b4fd81b6eede5fc4afc98e99dce4b9480759f000375ff44ec3c171c950dd7",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "docs/knowledge/baseline-renewal-ledger.json",
+            "docs/knowledge/baseline-renewal-source-index.json",
+            "docs/knowledge/safe10-transition-reconciliation.json"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "docs_commit_before_transfer",
+        "reviewed_manifest",
+        "reviewed_package",
+        "reviewed_schema",
+        "source_inputs"
+      ],
+      "type": "object"
+    },
+    "rows": {
+      "items": false,
+      "maxItems": 25,
+      "minItems": 25,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-CANVAS-002",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-CANVAS-002: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-CANVAS-002/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-CANVAS-002/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-CANVAS-002/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-CANVAS-002/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-CANVAS-002/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-CANVAS-002/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-CANVAS-002/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "Editor canvas stores and handlers::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-CANVAS-002-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-CANVAS-003",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-CANVAS-003: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-CANVAS-003/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-CANVAS-003/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-CANVAS-003/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-CANVAS-003/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-CANVAS-003/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-CANVAS-003/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-CANVAS-003/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "Editor canvas stores and handlers::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-CANVAS-003-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-CANVAS-004",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-CANVAS-004: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-CANVAS-004/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-CANVAS-004/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-CANVAS-004/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-CANVAS-004/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-CANVAS-004/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-CANVAS-004/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-CANVAS-004/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "Editor canvas stores and handlers::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-CANVAS-004-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-CANVAS-005",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-CANVAS-005: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-CANVAS-005/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-CANVAS-005/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-CANVAS-005/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-CANVAS-005/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-CANVAS-005/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-CANVAS-005/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-CANVAS-005/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "Editor canvas stores and handlers::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-CANVAS-005-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-CANVAS-006",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-CANVAS-006: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-CANVAS-006/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-CANVAS-006/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-CANVAS-006/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-CANVAS-006/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-CANVAS-006/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-CANVAS-006/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-CANVAS-006/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "Editor canvas stores and handlers::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-CANVAS-006-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-002",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-002: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-002/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-002/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-002/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-002/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-002/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-002/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-002/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-002-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-003",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-003: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-003/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-003/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-003/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-003/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-003/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-003/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-003/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-003-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-004",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-004: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-004/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-004/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-004/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-004/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-004/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-004/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-004/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-004-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-005",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-005: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-005/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-005/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-005/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-005/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-005/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-005/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-005/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-005-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-006",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-006: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-006/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-006/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-006/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-006/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-006/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-006/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-006/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-006-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-007",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-007: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-007/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-007/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-007/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-007/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-007/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-007/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-007/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-007-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-008",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-008: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-008/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-008/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-008/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-008/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-008/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-008/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-008/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-008-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-009",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-009: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-009/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-009/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-009/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-009/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-009/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-009/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-009/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-009-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-010",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-010: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-010/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-010/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-010/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-010/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-010/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-010/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-010/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-010-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-011",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-011: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-011/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-011/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-011/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-011/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-011/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-011/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-011/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-011-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-012",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-012: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-012/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-012/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-012/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-012/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-012/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-012/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-012/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-012-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-013",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-013: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-013/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-013/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-013/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-013/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-013/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-013/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-013/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-013-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-ITEM-014",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-ITEM-014: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-ITEM-014/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-ITEM-014/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-ITEM-014/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-ITEM-014/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-ITEM-014/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-ITEM-014/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-ITEM-014/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "ItemStore and item-specific components::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-ITEM-014-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SLIDE-002",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-SLIDE-002: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-SLIDE-002/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-SLIDE-002/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-SLIDE-002/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-SLIDE-002/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-SLIDE-002/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-SLIDE-002/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-SLIDE-002/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "SlideStore and ItemStore reference repair::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SLIDE-002-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SLIDE-003",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-SLIDE-003: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-SLIDE-003/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-SLIDE-003/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-SLIDE-003/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-SLIDE-003/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-SLIDE-003/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-SLIDE-003/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-SLIDE-003/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "SlideStore and ItemStore reference repair::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SLIDE-003-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SLIDE-004",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-SLIDE-004: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-SLIDE-004/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-SLIDE-004/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-SLIDE-004/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-SLIDE-004/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-SLIDE-004/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-SLIDE-004/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-SLIDE-004/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "SlideStore and ItemStore reference repair::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SLIDE-004-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SLIDE-005",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-SLIDE-005: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-SLIDE-005/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-SLIDE-005/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-SLIDE-005/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-SLIDE-005/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-SLIDE-005/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-SLIDE-005/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-SLIDE-005/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "SlideStore and ItemStore reference repair::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SLIDE-005-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SLIDE-006",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-SLIDE-006: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-SLIDE-006/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-SLIDE-006/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-SLIDE-006/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-SLIDE-006/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-SLIDE-006/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-SLIDE-006/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-SLIDE-006/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "SlideStore and ItemStore reference repair::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SLIDE-006-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SLIDE-007",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-SLIDE-007: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-SLIDE-007/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-SLIDE-007/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-SLIDE-007/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-SLIDE-007/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-SLIDE-007/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-SLIDE-007/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-SLIDE-007/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "SlideStore and ItemStore reference repair::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SLIDE-007-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "UNKNOWN: frozen row не связывает behavior ID с атомарным публичным действием",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SLIDE-008",
+              "type": "string"
+            },
+            "classification": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "UNKNOWN_FROM",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Atomize frozen EF-SLIDE-008: exact source symbol, public action, from/to state and oracle",
+              "type": "string"
+            },
+            "owner": {
+              "const": "Editor product owner + source analyst + QA oracle owner",
+              "type": "string"
+            },
+            "pointers": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "/rows/EF-SLIDE-008/accepted_record/public_or_source_action",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "/rows/EF-SLIDE-008/accepted_record/next_action",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "/rows/EF-SLIDE-008/accepted_record/owner",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "/rows/EF-SLIDE-008/accepted_record/residual_risk",
+                  "type": "string"
+                },
+                "source_refs": {
+                  "const": "/rows/EF-SLIDE-008/accepted_record/source_refs",
+                  "type": "string"
+                },
+                "states": {
+                  "const": "/rows/EF-SLIDE-008/accepted_record/states",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "/rows/EF-SLIDE-008/accepted_record/terminal_design_status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "next_action",
+                "owner",
+                "residual_risk",
+                "source_refs",
+                "states",
+                "status"
+              ],
+              "type": "object"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "residual_risk": {
+              "const": "Any executable case now would infer behavior from domain/name",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_refs": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "SlideStore and ItemStore reference repair::UNKNOWN",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "source_sha": {
+              "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+              "type": "string"
+            },
+            "terminal_design_status": {
+              "const": "TESTABILITY_GAP",
+              "type": "string"
+            },
+            "to_state": {
+              "const": "UNKNOWN_TO",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SLIDE-008-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "pointers",
+            "prior_inventory_classification",
+            "product_verdict",
+            "residual_risk",
+            "risk",
+            "source_refs",
+            "source_sha",
+            "terminal_design_status",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "safe25-transition-gap-reconciliation-v1",
+      "type": "string"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_INVENTORY_RECONCILIATION_NOT_PRODUCT_PASS",
+      "type": "string"
+    },
+    "unchanged_authority": {
+      "additionalProperties": false,
+      "properties": {
+        "other_metrics": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_test_design": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 171,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 171,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "automation_eligible_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 12,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 1,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "docs_ownership_sync": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 161,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 161,
+                  "type": "number"
+                },
+                "reason": {
+                  "const": "accepted Product requirements ownership reconciliation; design rows are not ownership parents",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "oracle_provenance": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 171,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 103,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_product_parity": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 53,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_qa_mapping": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 53,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 25,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 29,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "accepted_test_design",
+            "automation_eligible_coverage",
+            "docs_ownership_sync",
+            "oracle_provenance",
+            "powerpoint_product_parity",
+            "powerpoint_qa_mapping",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "pass": {
+              "const": false,
+              "type": "boolean"
+            },
+            "verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit",
+            "pass",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "product_credit": {
+          "const": 0,
+          "type": "number"
+        },
+        "product_verdict": {
+          "const": "NOT_ISSUED",
+          "type": "string"
+        },
+        "runtime_credit": {
+          "const": 0,
+          "type": "number"
+        },
+        "runtime_executed": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "other_metrics",
+        "product",
+        "product_credit",
+        "product_verdict",
+        "runtime_credit",
+        "runtime_executed"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "counts",
+    "excluded_partition_details",
+    "excluded_partitions",
+    "membership",
+    "metrics_after",
+    "metrics_before",
+    "provenance",
+    "rows",
+    "schema_version",
+    "status",
+    "unchanged_authority"
+  ],
+  "title": "SAFE25 durable transition gap reconciliation",
+  "type": "object"
+}

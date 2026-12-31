@@ -1,0 +1,2005 @@
+{
+  "$id": "runtime29-membership-reconciliation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "case_definitions_changed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "denominator_policy_frozen": {
+          "const": false,
+          "type": "boolean"
+        },
+        "inventory_changed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "product_verdict_issued": {
+          "const": false,
+          "type": "boolean"
+        },
+        "retrocredit_applied": {
+          "const": false,
+          "type": "boolean"
+        },
+        "runtime_executed_by_this_transfer": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case_definitions_changed",
+        "denominator_policy_frozen",
+        "inventory_changed",
+        "product_verdict_issued",
+        "retrocredit_applied",
+        "runtime_executed_by_this_transfer"
+      ],
+      "type": "object"
+    },
+    "contamination_proof": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted43_case_intersection": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        },
+        "accepted43_curve_behavior_ids": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "EF-CURVE-HANDLE-CLASSIFICATION-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-CURVE-HANDLE-VISIBILITY-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-CURVE-GEOMETRY-PERSISTENCE-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-CURVE-ANIMATION-PREVIEW-001",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "accepted43_parent_intersection": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        },
+        "rule": {
+          "const": "Runtime29 membership is copied only from checkpoint closed_membership/runtime_case_ids; accepted43 and curve artifacts provide no denominator membership.",
+          "type": "string"
+        },
+        "runtime_parent_curve_intersection": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        }
+      },
+      "required": [
+        "accepted43_case_intersection",
+        "accepted43_curve_behavior_ids",
+        "accepted43_parent_intersection",
+        "rule",
+        "runtime_parent_curve_intersection"
+      ],
+      "type": "object"
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "p0_cases": {
+          "const": 7,
+          "type": "number"
+        },
+        "p1_cases": {
+          "const": 22,
+          "type": "number"
+        },
+        "parents": {
+          "const": 12,
+          "type": "number"
+        },
+        "runtime_cases": {
+          "const": 29,
+          "type": "number"
+        },
+        "unique_runtime_cases": {
+          "const": 29,
+          "type": "number"
+        }
+      },
+      "required": [
+        "p0_cases",
+        "p1_cases",
+        "parents",
+        "runtime_cases",
+        "unique_runtime_cases"
+      ],
+      "type": "object"
+    },
+    "membership_source": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_denominator_frozen": {
+          "const": false,
+          "type": "boolean"
+        },
+        "checkpoint_status": {
+          "const": "PRE_INVENTORY_ARBITRATION",
+          "type": "string"
+        },
+        "declared_count_pointer": {
+          "const": "/closed_membership/runtime_case_count",
+          "type": "string"
+        },
+        "input_id": {
+          "const": "checkpoint",
+          "type": "string"
+        },
+        "pointer": {
+          "const": "/closed_membership/runtime_case_ids",
+          "type": "string"
+        },
+        "source_role": {
+          "const": "IGNORED_IMMUTABLE_CLOSED_MEMBERSHIP",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checkpoint_denominator_frozen",
+        "checkpoint_status",
+        "declared_count_pointer",
+        "input_id",
+        "pointer",
+        "source_role"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "additionalProperties": false,
+          "properties": {
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 29,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "product_credit",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "before": {
+          "additionalProperties": false,
+          "properties": {
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 29,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "product_credit",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "delta": {
+          "additionalProperties": false,
+          "properties": {
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "runtime_terminal_coverage": {
+              "const": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "product_credit",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "pass": {
+              "const": false,
+              "type": "boolean"
+            },
+            "verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit",
+            "pass",
+            "verdict"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "after",
+        "before",
+        "delta",
+        "product"
+      ],
+      "type": "object"
+    },
+    "non_credit_terminals": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "LAND_BASE_003_01_V5",
+              "type": "string"
+            },
+            "input_id": {
+              "const": "land_v5_terminal",
+              "type": "string"
+            },
+            "linked_case_ids": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "B1-CASE-LAND-BASE-003-01",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "retrocredit_allowed": {
+              "const": false,
+              "type": "boolean"
+            },
+            "runtime_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "terminal_fact": {
+              "const": "1/1 passed characterization with active branch UNOBSERVED and oracle UNKNOWN",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "input_id",
+            "linked_case_ids",
+            "product_credit",
+            "retrocredit_allowed",
+            "runtime_credit",
+            "terminal_fact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "EF_AUTH_FOUR_ATTEMPTS",
+              "type": "string"
+            },
+            "input_id": {
+              "const": "auth_backlog",
+              "type": "string"
+            },
+            "linked_case_ids": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "retrocredit_allowed": {
+              "const": false,
+              "type": "boolean"
+            },
+            "runtime_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "terminal_fact": {
+              "const": "FOUR_ATTEMPTS_CONSUMED_NO_RETRY_UNATTRIBUTED with UNKNOWN_LINKAGE",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "input_id",
+            "linked_case_ids",
+            "product_credit",
+            "retrocredit_allowed",
+            "runtime_credit",
+            "terminal_fact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "LAND_BASE_002_NON_RUNNABLE",
+              "type": "string"
+            },
+            "input_id": {
+              "const": "land_base_002_terminal",
+              "type": "string"
+            },
+            "linked_case_ids": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "B1-CASE-LAND-BASE-002-02",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "retrocredit_allowed": {
+              "const": false,
+              "type": "boolean"
+            },
+            "runtime_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "terminal_fact": {
+              "const": "TESTABILITY_GAP; runtime requests 0; runtime not authorized",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "input_id",
+            "linked_case_ids",
+            "product_credit",
+            "retrocredit_allowed",
+            "runtime_credit",
+            "terminal_fact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "CURVE_V2",
+              "type": "string"
+            },
+            "input_id": {
+              "const": "curve_v2_terminal",
+              "type": "string"
+            },
+            "linked_case_ids": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "retrocredit_allowed": {
+              "const": false,
+              "type": "boolean"
+            },
+            "runtime_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "terminal_fact": {
+              "const": "REGRESSION_CANDIDATE outside runtime29 membership; TERMINAL_NO_RETRY",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "input_id",
+            "linked_case_ids",
+            "product_credit",
+            "retrocredit_allowed",
+            "runtime_credit",
+            "terminal_fact"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "CURVE_V4",
+              "type": "string"
+            },
+            "input_id": {
+              "const": "curve_v4_terminal",
+              "type": "string"
+            },
+            "linked_case_ids": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "product_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "retrocredit_allowed": {
+              "const": false,
+              "type": "boolean"
+            },
+            "runtime_credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "terminal_fact": {
+              "const": "PROBE_FAILURE outside runtime29 membership; no_retry true",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "input_id",
+            "linked_case_ids",
+            "product_credit",
+            "retrocredit_allowed",
+            "runtime_credit",
+            "terminal_fact"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "parent_cardinalities": {
+      "additionalProperties": false,
+      "properties": {
+        "DASH-AUTH-001": {
+          "const": 3,
+          "type": "number"
+        },
+        "DASH-AUTH-003": {
+          "const": 2,
+          "type": "number"
+        },
+        "DASH-ENV-001": {
+          "const": 3,
+          "type": "number"
+        },
+        "EF-AUTH-001": {
+          "const": 2,
+          "type": "number"
+        },
+        "EF-AUTH-002": {
+          "const": 3,
+          "type": "number"
+        },
+        "EF-AUTH-004": {
+          "const": 2,
+          "type": "number"
+        },
+        "LAND-BASE-001": {
+          "const": 2,
+          "type": "number"
+        },
+        "LAND-BASE-002": {
+          "const": 2,
+          "type": "number"
+        },
+        "LAND-BASE-003": {
+          "const": 2,
+          "type": "number"
+        },
+        "LAND-BASE-004": {
+          "const": 2,
+          "type": "number"
+        },
+        "LAND-BASE-005": {
+          "const": 3,
+          "type": "number"
+        },
+        "LAND-BASE-006": {
+          "const": 3,
+          "type": "number"
+        }
+      },
+      "required": [
+        "DASH-AUTH-001",
+        "DASH-AUTH-003",
+        "DASH-ENV-001",
+        "EF-AUTH-001",
+        "EF-AUTH-002",
+        "EF-AUTH-004",
+        "LAND-BASE-001",
+        "LAND-BASE-002",
+        "LAND-BASE-003",
+        "LAND-BASE-004",
+        "LAND-BASE-005",
+        "LAND-BASE-006"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "docs_commit_before_transfer": {
+          "const": "cad4ba123e7c7b7789296e046f160b642885e263",
+          "type": "string"
+        },
+        "durable_inputs_before_transfer": {
+          "additionalProperties": false,
+          "properties": {
+            "docs/knowledge/baseline-renewal-ledger.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-ledger.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "aeb2f5283c5d8bb1c4c7729c21d1ec47d13bb50a5cc4596f37910296ad89dd69",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/baseline-renewal-source-index.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-source-index.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "01821978f039677387da3f04edc6ccb935754b98e35ccb6f7566f4a0fda80b58",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "docs/knowledge/baseline-renewal-ledger.json",
+            "docs/knowledge/baseline-renewal-source-index.json"
+          ],
+          "type": "object"
+        },
+        "reviewed_adversarial_results": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/runtime29-membership-reconciliation/adversarial-results.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "008df7103c0d1e90c963f833a56435726bdc9623a325e7866f03c76d39bff4cd",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_manifest": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/runtime29-membership-reconciliation/manifest.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "3f568863dc86878262ad2a3fbd888fe205f8dacebb268f75d055b50b8bbfc13d",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_package": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/runtime29-membership-reconciliation/package.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "c40dae78f0acd10c5c6850d4643b3bec3688e6ff0ff294498fa0bbf8aacbbbc8",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/runtime29-membership-reconciliation/package.schema.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "b171e01af472397b28541777bdb7766d049b7c63dae6154b1df8ebb4839ebb7c",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "docs_commit_before_transfer",
+        "durable_inputs_before_transfer",
+        "reviewed_adversarial_results",
+        "reviewed_manifest",
+        "reviewed_package",
+        "reviewed_schema"
+      ],
+      "type": "object"
+    },
+    "rows": {
+      "items": false,
+      "maxItems": 29,
+      "minItems": 29,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-AUTH-001-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-AUTH-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-AUTH-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-AUTH-001-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-AUTH-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-AUTH-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-AUTH-001-03",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-AUTH-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-AUTH-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-AUTH-003-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "ORACLE_REQUIRED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-AUTH-003",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-AUTH-003",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-AUTH-003-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "ORACLE_REQUIRED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-AUTH-003",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-AUTH-003",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-ENV-001-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-ENV-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-ENV-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-ENV-001-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-ENV-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-ENV-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-DASH-ENV-001-03",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "DASH-ENV-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-DASH-ENV-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-001-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "EF-AUTH-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-EF-AUTH-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-001-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "EF-AUTH-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-EF-AUTH-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-002-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "EF-AUTH-002",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-EF-AUTH-002",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-002-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "EF-AUTH-002",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-EF-AUTH-002",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-002-03",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "EF-AUTH-002",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-EF-AUTH-002",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-004-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "EF-AUTH-004",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-EF-AUTH-004",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-004-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "EF-AUTH-004",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P0",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-EF-AUTH-004",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-001-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-001-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-001",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-001",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-002-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-002",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-002",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-002-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-002",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-002",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-003-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-003",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-003",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-003-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-003",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-003",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-004-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-004",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-004",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-004-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-004",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-004",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-005-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-005",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-005",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-005-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-005",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-005",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-005-03",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-005",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-005",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-006-01",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-006",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-006",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-006-02",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-006",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-006",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-LAND-BASE-006-03",
+              "type": "string"
+            },
+            "ledger_runtime_applicable": {
+              "const": "UNKNOWN_MEMBERSHIP_AGGREGATE_29",
+              "type": "string"
+            },
+            "oracle_status": {
+              "const": "UNKNOWN",
+              "type": "string"
+            },
+            "parent_behavior_id": {
+              "const": "LAND-BASE-006",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "scenario_id": {
+              "const": "B1-SCN-LAND-BASE-006",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "ledger_runtime_applicable",
+            "oracle_status",
+            "parent_behavior_id",
+            "risk",
+            "scenario_id"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "runtime_case_ids": {
+      "items": false,
+      "maxItems": 29,
+      "minItems": 29,
+      "prefixItems": [
+        {
+          "const": "B1-CASE-DASH-AUTH-001-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-DASH-AUTH-001-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-DASH-AUTH-001-03",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-DASH-AUTH-003-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-DASH-AUTH-003-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-DASH-ENV-001-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-DASH-ENV-001-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-DASH-ENV-001-03",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-EF-AUTH-001-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-EF-AUTH-001-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-EF-AUTH-002-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-EF-AUTH-002-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-EF-AUTH-002-03",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-EF-AUTH-004-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-EF-AUTH-004-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-001-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-001-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-002-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-002-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-003-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-003-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-004-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-004-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-005-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-005-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-005-03",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-006-01",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-006-02",
+          "type": "string"
+        },
+        {
+          "const": "B1-CASE-LAND-BASE-006-03",
+          "type": "string"
+        }
+      ],
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "runtime29-membership-reconciliation-v1",
+      "type": "string"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_RUNTIME_MEMBERSHIP_NOT_RUNTIME_RESULT",
+      "type": "string"
+    }
+  },
+  "required": [
+    "authority",
+    "contamination_proof",
+    "counts",
+    "membership_source",
+    "metrics",
+    "non_credit_terminals",
+    "parent_cardinalities",
+    "provenance",
+    "rows",
+    "runtime_case_ids",
+    "schema_version",
+    "status"
+  ],
+  "title": "Runtime29 durable exact case membership",
+  "type": "object"
+}

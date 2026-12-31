@@ -1,0 +1,1869 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "const": {
+    "api_feasibility": {
+      "classification": "SOURCE_CONTRACT_FEASIBLE_RUNTIME_NOT_RUN",
+      "cleanup": "rollback fixture; otherwise restore via approved SET/delete disposable task-owned record",
+      "endpoint": "/api/rest_presentation",
+      "identity": "authenticated task-owned owner/team context",
+      "modes": [
+        "set",
+        "get"
+      ],
+      "runtime_executed": false,
+      "test_data": "task-owned disposable or transactionally isolated presentation"
+    },
+    "artifact_cleanup": {
+      "index_updates": false,
+      "lifecycle": "ignored immutable until independent review",
+      "live_actions": false,
+      "tracked_edits": false
+    },
+    "artifact_kind": "IGNORED_IMMUTABLE_TEST_DESIGN",
+    "basis": {
+      "context_channel": "CONTROLLER_HASH_BOUND_SOCRATICODE_RECEIPT",
+      "direct_docs_reads": 1,
+      "docs_clean": true,
+      "docs_commit": "7a89892f149aba21df0c86bb648b835f18efeb22",
+      "indexed": true,
+      "logic_model_path": "docs/knowledge/ef-shape-font-persistence-001-logic-model-reconciliation.json",
+      "logic_model_role": "SOLE_RULE_BRANCH_STATE_RISK_BASIS",
+      "logic_model_sha256": "1b2c54e2f95792a19fed14634ab28c5d81122beb219589c5ab0d55599117eff0",
+      "product_reads": 0
+    },
+    "behavior_id": "EF-SHAPE-FONT-PERSISTENCE-001",
+    "cases": [
+      {
+        "action": [
+          "invoke updateFont for each row"
+        ],
+        "blocker": null,
+        "cleanup": [
+          "discard isolated store"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "ItemStore-local collaborators"
+          ],
+          "real": []
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "U01",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "pure mutation/no-op boundary; no HTTP or UI needed",
+        "oracle": [
+          "eligible item family mutates in memory",
+          "missing/non-textable is no-op",
+          "temporary flag clearing follows accepted branch",
+          "never claim persistence"
+        ],
+        "preconditions": [
+          "isolated ItemStore",
+          "shape id exists or is absent/non-textable"
+        ],
+        "primary": {
+          "branches": [
+            "B01",
+            "B02"
+          ],
+          "chain": [
+            "PC01"
+          ],
+          "risks": [],
+          "rules": [
+            "R01"
+          ],
+          "states": [
+            "S01",
+            "S02"
+          ]
+        },
+        "primary_layer": "unit",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [],
+        "side_effects": [
+          "in-memory item/initFlag"
+        ],
+        "status": "DESIGN_ONLY",
+        "supports": [],
+        "techniques": [
+          "decision table",
+          "negative",
+          "boundary"
+        ],
+        "test_data": [
+          "eligible shape",
+          "missing id",
+          "non-textable item",
+          "temporary eligible shape",
+          "family token"
+        ],
+        "title": "In-memory eligible/no-op/temp decision table"
+      },
+      {
+        "action": [
+          "observe whether an independently supplied save trigger is invoked"
+        ],
+        "blocker": "UNKNOWN_NOT_INFERRED: explicit save trigger after current callback",
+        "cleanup": [
+          "discard component state"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "save trigger observer"
+          ],
+          "real": []
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "C01",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "component seam joins mutation and save boundary without backend",
+        "oracle": [
+          "without evidenced explicit trigger classify SAVE_NOT_INVOKED_UNKNOWN",
+          "do not infer history, auto-save or persistence"
+        ],
+        "preconditions": [
+          "font changed in isolated Editor component"
+        ],
+        "primary": {
+          "branches": [
+            "B03"
+          ],
+          "chain": [],
+          "risks": [
+            "RK01"
+          ],
+          "rules": [
+            "R02"
+          ],
+          "states": [
+            "S03"
+          ]
+        },
+        "primary_layer": "component",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "exact trigger contract"
+        ],
+        "side_effects": [
+          "none beyond isolated memory"
+        ],
+        "status": "BLOCKED_CHARACTERIZATION",
+        "supports": [
+          "R01"
+        ],
+        "techniques": [
+          "state transition",
+          "characterization"
+        ],
+        "test_data": [
+          "eligible shape and family"
+        ],
+        "title": "In-memory mutation is not persistence and save trigger remains unknown"
+      },
+      {
+        "action": [
+          "assemble payload and capture export boundary"
+        ],
+        "blocker": null,
+        "cleanup": [
+          "reset mocked IDB and component state"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "exportPresentation response"
+          ],
+          "real": []
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "C02",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "oracle": [
+          "normal payload carries same item id/fontFamily",
+          "preview sends no SET",
+          "failure gives no persistence proof"
+        ],
+        "preconditions": [
+          "explicit save invocation supplied",
+          "presentation slide contains target item"
+        ],
+        "primary": {
+          "branches": [
+            "B04",
+            "B05"
+          ],
+          "chain": [
+            "PC02"
+          ],
+          "risks": [
+            "RK02"
+          ],
+          "rules": [
+            "R03",
+            "R04"
+          ],
+          "states": [
+            "S04"
+          ]
+        },
+        "primary_layer": "component",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [],
+        "side_effects": [
+          "possible local IDB cleanup only on mocked success"
+        ],
+        "status": "DESIGN_ONLY",
+        "supports": [],
+        "techniques": [
+          "decision table",
+          "negative"
+        ],
+        "test_data": [
+          "normal path",
+          "preview path",
+          "SET success",
+          "SET failure"
+        ],
+        "title": "Save payload, preview skip and SET result contract"
+      },
+      {
+        "action": [
+          "POST /api/rest_presentation mode=set for each row"
+        ],
+        "api_feasibility": "SOURCE_CONTRACT_FEASIBLE_RUNTIME_NOT_RUN",
+        "blocker": null,
+        "cleanup": [
+          "rollback isolated DB transaction"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [],
+          "real": [
+            "Flask route",
+            "validation layer"
+          ]
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "A01",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "HTTP request validation is the narrowest observable contract",
+        "oracle": [
+          "valid auth+fields+colors13 reaches validation success boundary",
+          "missing auth/fields or colors14 rejects according to source contract"
+        ],
+        "preconditions": [
+          "Flask API test harness",
+          "isolated transaction"
+        ],
+        "primary": {
+          "branches": [
+            "B06",
+            "B07"
+          ],
+          "chain": [],
+          "risks": [],
+          "rules": [
+            "R05"
+          ],
+          "states": [
+            "S05"
+          ]
+        },
+        "primary_layer": "api",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "API harness and credentials"
+        ],
+        "side_effects": [
+          "none for rejected rows; valid row may enter transaction"
+        ],
+        "status": "SOURCE_CONTRACT_FEASIBLE_RUNTIME_NOT_RUN",
+        "supports": [],
+        "techniques": [
+          "pairwise",
+          "boundary 13/14",
+          "negative"
+        ],
+        "test_data": [
+          "pairwise rows PW01-PW04"
+        ],
+        "title": "SET validation pairwise matrix"
+      },
+      {
+        "action": [
+          "SET then inspect target row inside fixture"
+        ],
+        "api_feasibility": "REQUIRES_DB_TRANSACTION_RUNTIME_NOT_RUN",
+        "blocker": null,
+        "cleanup": [
+          "rollback transaction or delete task-owned created row"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "Mongo version writer only when isolating primary commit"
+          ],
+          "real": [
+            "Flask validation",
+            "MySQL transaction"
+          ]
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "A02",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "route+DB transaction is required to prove primary commit/version",
+        "oracle": [
+          "owned existing updates same row api_rest and increments version",
+          "create-new path remains distinct from update target"
+        ],
+        "preconditions": [
+          "authenticated owner",
+          "task-owned existing presentation",
+          "transactional MySQL fixture"
+        ],
+        "primary": {
+          "branches": [
+            "B08"
+          ],
+          "chain": [
+            "PC03",
+            "PC04"
+          ],
+          "risks": [
+            "RK03"
+          ],
+          "rules": [
+            "R06"
+          ],
+          "states": [
+            "S06"
+          ]
+        },
+        "primary_layer": "api",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "Flask API harness",
+          "MySQL fixture"
+        ],
+        "side_effects": [
+          "MySQL row update/create candidate"
+        ],
+        "status": "SOURCE_CONTRACT_FEASIBLE_RUNTIME_NOT_RUN",
+        "supports": [],
+        "techniques": [
+          "state transition",
+          "equivalence partition"
+        ],
+        "test_data": [
+          "existing owned id",
+          "absent id",
+          "inaccessible id",
+          "font payload"
+        ],
+        "title": "Owned existing SET commits MySQL api_rest and increments version"
+      },
+      {
+        "action": [
+          "SET with controlled Mongo outcome"
+        ],
+        "api_feasibility": "REQUIRES_FAULT_INJECTION_RUNTIME_NOT_RUN",
+        "blocker": null,
+        "cleanup": [
+          "rollback MySQL; reset fault injector"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "Mongo writer success/exception"
+          ],
+          "real": [
+            "Flask set_mode",
+            "MySQL transaction"
+          ]
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "A03",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "integration/API seam observes cross-store partial semantics",
+        "oracle": [
+          "MySQL primary result evaluated independently",
+          "Mongo exception swallowed does not invert primary commit",
+          "Mongo success cannot prove MySQL persistence"
+        ],
+        "preconditions": [
+          "A02 transactional fixture",
+          "injectable Mongo version writer"
+        ],
+        "primary": {
+          "branches": [
+            "B09"
+          ],
+          "chain": [],
+          "risks": [
+            "RK04"
+          ],
+          "rules": [
+            "R07"
+          ],
+          "states": []
+        },
+        "primary_layer": "api",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "injectable Mongo seam"
+        ],
+        "side_effects": [
+          "transactional MySQL write",
+          "mocked Mongo attempt"
+        ],
+        "status": "SOURCE_CONTRACT_FEASIBLE_RUNTIME_NOT_RUN",
+        "supports": [
+          "R06"
+        ],
+        "techniques": [
+          "fault injection",
+          "partial failure"
+        ],
+        "test_data": [
+          "Mongo success",
+          "Mongo exception after primary commit"
+        ],
+        "title": "Mongo failure is best-effort and non-primary"
+      },
+      {
+        "action": [
+          "GET /api/rest_presentation mode=get"
+        ],
+        "api_feasibility": "SOURCE_CONTRACT_FEASIBLE_RUNTIME_NOT_RUN",
+        "blocker": null,
+        "cleanup": [
+          "rollback/delete task-owned fixture"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [],
+          "real": [
+            "Flask GET",
+            "MySQL transaction"
+          ]
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "A04",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "API is narrowest boundary for persisted JSON read contract",
+        "oracle": [
+          "authorized GET reads stored api_rest only after SET commit",
+          "denied/missing never establishes readback"
+        ],
+        "preconditions": [
+          "committed task-owned fixture within controlled test lifecycle"
+        ],
+        "primary": {
+          "branches": [
+            "B10"
+          ],
+          "chain": [
+            "PC05"
+          ],
+          "risks": [],
+          "rules": [
+            "R08"
+          ],
+          "states": [
+            "S07"
+          ]
+        },
+        "primary_layer": "api",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "API harness",
+          "authenticated identity"
+        ],
+        "side_effects": [
+          "possible source-described repair remains separately observed"
+        ],
+        "status": "SOURCE_CONTRACT_FEASIBLE_RUNTIME_NOT_RUN",
+        "supports": [
+          "R07"
+        ],
+        "techniques": [
+          "state transition",
+          "negative access"
+        ],
+        "test_data": [
+          "owner access",
+          "denied access",
+          "missing id"
+        ],
+        "title": "GET occurs after primary commit and returns authorized stored payload"
+      },
+      {
+        "action": [
+          "capture failure and any subsequent attempt trace without inducing policy"
+        ],
+        "blocker": "UNKNOWN_NOT_INFERRED: retry policy and attempt count",
+        "cleanup": [
+          "reset failure stub and state"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "SET failure"
+          ],
+          "real": []
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "C03",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "component captures client recovery behavior before live service",
+        "oracle": [
+          "classify observed outcome only",
+          "retryable/nonretryable and attempt count remain UNKNOWN_NOT_INFERRED",
+          "no automatic retry oracle"
+        ],
+        "preconditions": [
+          "controlled SET failure seam"
+        ],
+        "primary": {
+          "branches": [
+            "B13",
+            "B14"
+          ],
+          "chain": [],
+          "risks": [
+            "RK08"
+          ],
+          "rules": [
+            "R11"
+          ],
+          "states": [
+            "S11",
+            "S12"
+          ]
+        },
+        "primary_layer": "component",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "exact retry policy or observable attempt trace"
+        ],
+        "side_effects": [
+          "none in isolated component"
+        ],
+        "status": "BLOCKED_CHARACTERIZATION",
+        "supports": [],
+        "techniques": [
+          "error guessing",
+          "recovery characterization"
+        ],
+        "test_data": [
+          "single SET failure observation"
+        ],
+        "title": "SET failure retry policy and attempts"
+      },
+      {
+        "action": [
+          "classify evidence without selecting a default source"
+        ],
+        "blocker": "UNKNOWN_NOT_INFERRED: exact freshness algorithm",
+        "cleanup": [
+          "discard isolated IDB fixture"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "IDB metadata variants"
+          ],
+          "real": []
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "C04",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "cache/source selector is a component decision",
+        "oracle": [
+          "only evidenced status is classified",
+          "unknown stays UNKNOWN",
+          "IDB is never default by absence of evidence"
+        ],
+        "preconditions": [
+          "source-selection seam with freshness telemetry"
+        ],
+        "primary": {
+          "branches": [
+            "B15"
+          ],
+          "chain": [
+            "PC06"
+          ],
+          "risks": [
+            "RK09"
+          ],
+          "rules": [
+            "R12"
+          ],
+          "states": [
+            "S13",
+            "S14",
+            "S15"
+          ]
+        },
+        "primary_layer": "component",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "freshness telemetry contract"
+        ],
+        "side_effects": [
+          "read-only cache inspection"
+        ],
+        "status": "BLOCKED_CHARACTERIZATION",
+        "supports": [],
+        "techniques": [
+          "decision table",
+          "three-value partition"
+        ],
+        "test_data": [
+          "fresh evidence",
+          "stale evidence",
+          "missing/unknown evidence"
+        ],
+        "title": "IDB freshness classification fresh/stale/unknown"
+      },
+      {
+        "action": [
+          "capture decision trace"
+        ],
+        "blocker": "UNKNOWN_NOT_INFERRED: invalidation and fallback policy",
+        "cleanup": [
+          "restore isolated cache"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "source candidates"
+          ],
+          "real": []
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "C05",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "policy boundary belongs to source-selection component",
+        "oracle": [
+          "accept only evidenced invalidation/keep/fallback",
+          "without evidence source remains UNKNOWN",
+          "never assert IDB/backend/version default"
+        ],
+        "preconditions": [
+          "stale or unknown cache classification"
+        ],
+        "primary": {
+          "branches": [
+            "B16",
+            "B17"
+          ],
+          "chain": [],
+          "risks": [
+            "RK10"
+          ],
+          "rules": [
+            "R13"
+          ],
+          "states": [
+            "S08"
+          ]
+        },
+        "primary_layer": "component",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "invalidation/fallback decision contract"
+        ],
+        "side_effects": [
+          "possible cache invalidation only in isolated fixture"
+        ],
+        "status": "BLOCKED_CHARACTERIZATION",
+        "supports": [
+          "R12"
+        ],
+        "techniques": [
+          "decision table",
+          "recovery characterization"
+        ],
+        "test_data": [
+          "invalidation evidence",
+          "keep evidence",
+          "no decision evidence",
+          "backend/version candidates"
+        ],
+        "title": "Cache invalidation and fallback policy"
+      },
+      {
+        "action": [
+          "hydrate through LoadSlidesStore seam"
+        ],
+        "blocker": null,
+        "cleanup": [
+          "dispose hydrated stores"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [
+            "source payload fixtures"
+          ],
+          "real": [
+            "hydration/repair component"
+          ]
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "C06",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "hydration can be proven without browser reopen or live backend",
+        "oracle": [
+          "record exact selected source",
+          "preserve same item id/family or report characterization mismatch",
+          "never use source existence as default proof"
+        ],
+        "preconditions": [
+          "explicitly selected source supplied",
+          "same presentation/slide/item identity"
+        ],
+        "primary": {
+          "branches": [
+            "B11",
+            "B12"
+          ],
+          "chain": [
+            "PC07"
+          ],
+          "risks": [
+            "RK05"
+          ],
+          "rules": [
+            "R09"
+          ],
+          "states": [
+            "S09"
+          ]
+        },
+        "primary_layer": "component",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "component harness"
+        ],
+        "side_effects": [
+          "replacement of isolated stores/selection"
+        ],
+        "status": "DESIGN_ONLY_RUNTIME_NOT_RUN",
+        "supports": [
+          "R12",
+          "R13"
+        ],
+        "techniques": [
+          "state transition",
+          "equivalence partition"
+        ],
+        "test_data": [
+          "IDB candidate",
+          "backend candidate",
+          "version candidate",
+          "offline reconnect branch"
+        ],
+        "title": "Selected source hydration preserves shape identity and family"
+      },
+      {
+        "action": [
+          "change family and inspect visible/control value before save"
+        ],
+        "blocker": "AUTOMATION_MAPPING_NOT_PERFORMED",
+        "cleanup": [
+          "discard unsaved task-owned change"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [],
+          "real": [
+            "Editor UI"
+          ]
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "UI01",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "UI adds user-entry observability but duplicates no persistence credit",
+        "oracle": [
+          "only in-memory visible state may be asserted",
+          "persistence/reopen is forbidden in this case"
+        ],
+        "preconditions": [
+          "stable semantic locator and selected eligible shape"
+        ],
+        "primary": {
+          "branches": [],
+          "chain": [],
+          "risks": [],
+          "rules": [],
+          "states": []
+        },
+        "primary_layer": "ui",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "stable locator evidence"
+        ],
+        "side_effects": [
+          "in-memory mutation"
+        ],
+        "status": "SUPPORTING_NO_PRIMARY_CREDIT",
+        "supports": [
+          "R02",
+          "R10"
+        ],
+        "techniques": [
+          "smoke observation"
+        ],
+        "test_data": [
+          "one family option"
+        ],
+        "title": "Visible family change before save"
+      },
+      {
+        "action": [
+          "mutate family",
+          "explicitly save",
+          "close independent state",
+          "reopen",
+          "read same item id/family"
+        ],
+        "blocker": "U01/U03/U04 runtime prerequisites unresolved",
+        "cleanup": [
+          "restore prior payload through approved SET or delete disposable task-owned presentation"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [],
+          "real": [
+            "Editor",
+            "Flask API",
+            "MySQL",
+            "selected hydration source"
+          ]
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "E01",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "only E2E proves accepted reopen boundary",
+        "oracle": [
+          "accepted expected is same family after independent reopen",
+          "runtime result remains NOT_RUN until execution",
+          "visible font rendering alone is insufficient"
+        ],
+        "preconditions": [
+          "exact explicit save trigger",
+          "task-owned presentation",
+          "source telemetry proving backend/version/cache decision",
+          "independent reopen"
+        ],
+        "primary": {
+          "branches": [],
+          "chain": [
+            "PC08"
+          ],
+          "risks": [
+            "RK06",
+            "RK07"
+          ],
+          "rules": [
+            "R10"
+          ],
+          "states": [
+            "S10"
+          ]
+        },
+        "primary_layer": "e2e",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "exact save trigger",
+          "source identity telemetry",
+          "cleanup authority"
+        ],
+        "side_effects": [
+          "task-owned presentation mutation"
+        ],
+        "status": "BLOCKED_RUNTIME_PREREQUISITES",
+        "supports": [
+          "R09"
+        ],
+        "techniques": [
+          "state transition",
+          "end-to-end readback"
+        ],
+        "test_data": [
+          "eligible shape id",
+          "accepted family",
+          "presentation and slide ids"
+        ],
+        "title": "Explicit save then independent reopen same-id readback"
+      },
+      {
+        "action": [
+          "none"
+        ],
+        "blocker": "ORACLE_REQUIRED",
+        "cleanup": [
+          "none"
+        ],
+        "credit": false,
+        "dependencies": {
+          "mock": [],
+          "real": []
+        },
+        "environment": "DESIGN_ONLY; runtime NOT_RUN",
+        "id": "E2E-PPT",
+        "identity": "task-owned authenticated user and task-owned presentation",
+        "layer_rationale": "separate parity backlog",
+        "oracle": [
+          "ORACLE_REQUIRED; no inheritance from web persistence"
+        ],
+        "preconditions": [
+          "separate accepted PowerPoint oracle"
+        ],
+        "primary": {
+          "branches": [],
+          "chain": [],
+          "risks": [],
+          "rules": [],
+          "states": []
+        },
+        "primary_layer": "e2e",
+        "product_verdict": "NOT_ISSUED",
+        "runtime_prerequisites": [
+          "PowerPoint oracle"
+        ],
+        "side_effects": [],
+        "status": "BLOCKED_SEPARATE_ORACLE",
+        "supports": [],
+        "techniques": [
+          "scope boundary"
+        ],
+        "test_data": [
+          "not designed here"
+        ],
+        "title": "PowerPoint persistence parity boundary"
+      }
+    ],
+    "frozen_metrics": {
+      "automation": {
+        "current": 3,
+        "delta": 0,
+        "total": 12
+      },
+      "oracle": {
+        "current": 103,
+        "delta": 0,
+        "total": 171
+      },
+      "product": {
+        "current": 0,
+        "delta": 0,
+        "total": 52,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "current": 5,
+        "delta": 0,
+        "total": 29
+      }
+    },
+    "pairwise": {
+      "applies_to": "A01",
+      "claimed_pairs": [
+        "auth=MISSING|colors_count=13",
+        "auth=MISSING|colors_count=14",
+        "auth=MISSING|required_fields=MISSING",
+        "auth=MISSING|required_fields=PRESENT",
+        "auth=VALID|colors_count=13",
+        "auth=VALID|colors_count=14",
+        "auth=VALID|required_fields=MISSING",
+        "auth=VALID|required_fields=PRESENT",
+        "required_fields=MISSING|colors_count=13",
+        "required_fields=MISSING|colors_count=14",
+        "required_fields=PRESENT|colors_count=13",
+        "required_fields=PRESENT|colors_count=14"
+      ],
+      "expected_pair_count": 12,
+      "factors": {
+        "auth": [
+          "VALID",
+          "MISSING"
+        ],
+        "colors_count": [
+          "13",
+          "14"
+        ],
+        "required_fields": [
+          "PRESENT",
+          "MISSING"
+        ]
+      },
+      "reduction": "8 full combinations reduced to 4 rows with all 12 proven two-factor value pairs; cache/retry factors excluded because policy oracle is unknown",
+      "rows": [
+        {
+          "auth": "VALID",
+          "colors_count": "13",
+          "id": "PW01",
+          "required_fields": "PRESENT"
+        },
+        {
+          "auth": "VALID",
+          "colors_count": "14",
+          "id": "PW02",
+          "required_fields": "MISSING"
+        },
+        {
+          "auth": "MISSING",
+          "colors_count": "14",
+          "id": "PW03",
+          "required_fields": "PRESENT"
+        },
+        {
+          "auth": "MISSING",
+          "colors_count": "13",
+          "id": "PW04",
+          "required_fields": "MISSING"
+        }
+      ]
+    },
+    "pyramid_partition": {
+      "api": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "component": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "e2e": [
+        "E01",
+        "E2E-PPT"
+      ],
+      "ui": [
+        "UI01"
+      ],
+      "unit": [
+        "U01"
+      ]
+    },
+    "reduction_proof": {
+      "chain_steps_exact_once": true,
+      "no_cross_layer_credit": true,
+      "pairwise_only_proven_factors": true,
+      "primary_targets_exact_once": true,
+      "risks_exact_once": true,
+      "supporting_cases_no_primary_credit": [
+        "UI01",
+        "E2E-PPT"
+      ],
+      "unknown_policy_cases": [
+        "C01",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    },
+    "scope": {
+      "credit": false,
+      "implementation": false,
+      "next_feature": false,
+      "product_verdict": "NOT_ISSUED",
+      "runtime": false
+    },
+    "semantic_owner_contract": [
+      {
+        "case_id": "U01",
+        "layer_rationale": "pure mutation/no-op boundary; no HTTP or UI needed",
+        "primary_layer": "unit",
+        "target_id": "R01",
+        "target_type": "RULE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C01",
+        "layer_rationale": "component seam joins mutation and save boundary without backend",
+        "primary_layer": "component",
+        "target_id": "R02",
+        "target_type": "RULE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C02",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "primary_layer": "component",
+        "target_id": "R03",
+        "target_type": "RULE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C02",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "primary_layer": "component",
+        "target_id": "R04",
+        "target_type": "RULE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "A01",
+        "layer_rationale": "HTTP request validation is the narrowest observable contract",
+        "primary_layer": "api",
+        "target_id": "R05",
+        "target_type": "RULE",
+        "technique_ref": "pairwise"
+      },
+      {
+        "case_id": "A02",
+        "layer_rationale": "route+DB transaction is required to prove primary commit/version",
+        "primary_layer": "api",
+        "target_id": "R06",
+        "target_type": "RULE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "A03",
+        "layer_rationale": "integration/API seam observes cross-store partial semantics",
+        "primary_layer": "api",
+        "target_id": "R07",
+        "target_type": "RULE",
+        "technique_ref": "fault injection"
+      },
+      {
+        "case_id": "A04",
+        "layer_rationale": "API is narrowest boundary for persisted JSON read contract",
+        "primary_layer": "api",
+        "target_id": "R08",
+        "target_type": "RULE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C06",
+        "layer_rationale": "hydration can be proven without browser reopen or live backend",
+        "primary_layer": "component",
+        "target_id": "R09",
+        "target_type": "RULE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "E01",
+        "layer_rationale": "only E2E proves accepted reopen boundary",
+        "primary_layer": "e2e",
+        "target_id": "R10",
+        "target_type": "RULE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C03",
+        "layer_rationale": "component captures client recovery behavior before live service",
+        "primary_layer": "component",
+        "target_id": "R11",
+        "target_type": "RULE",
+        "technique_ref": "error guessing"
+      },
+      {
+        "case_id": "C04",
+        "layer_rationale": "cache/source selector is a component decision",
+        "primary_layer": "component",
+        "target_id": "R12",
+        "target_type": "RULE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C05",
+        "layer_rationale": "policy boundary belongs to source-selection component",
+        "primary_layer": "component",
+        "target_id": "R13",
+        "target_type": "RULE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "U01",
+        "layer_rationale": "pure mutation/no-op boundary; no HTTP or UI needed",
+        "primary_layer": "unit",
+        "target_id": "B01",
+        "target_type": "BRANCH",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "U01",
+        "layer_rationale": "pure mutation/no-op boundary; no HTTP or UI needed",
+        "primary_layer": "unit",
+        "target_id": "B02",
+        "target_type": "BRANCH",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C01",
+        "layer_rationale": "component seam joins mutation and save boundary without backend",
+        "primary_layer": "component",
+        "target_id": "B03",
+        "target_type": "BRANCH",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C02",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "primary_layer": "component",
+        "target_id": "B04",
+        "target_type": "BRANCH",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C02",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "primary_layer": "component",
+        "target_id": "B05",
+        "target_type": "BRANCH",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "A01",
+        "layer_rationale": "HTTP request validation is the narrowest observable contract",
+        "primary_layer": "api",
+        "target_id": "B06",
+        "target_type": "BRANCH",
+        "technique_ref": "pairwise"
+      },
+      {
+        "case_id": "A01",
+        "layer_rationale": "HTTP request validation is the narrowest observable contract",
+        "primary_layer": "api",
+        "target_id": "B07",
+        "target_type": "BRANCH",
+        "technique_ref": "pairwise"
+      },
+      {
+        "case_id": "A02",
+        "layer_rationale": "route+DB transaction is required to prove primary commit/version",
+        "primary_layer": "api",
+        "target_id": "B08",
+        "target_type": "BRANCH",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "A03",
+        "layer_rationale": "integration/API seam observes cross-store partial semantics",
+        "primary_layer": "api",
+        "target_id": "B09",
+        "target_type": "BRANCH",
+        "technique_ref": "fault injection"
+      },
+      {
+        "case_id": "A04",
+        "layer_rationale": "API is narrowest boundary for persisted JSON read contract",
+        "primary_layer": "api",
+        "target_id": "B10",
+        "target_type": "BRANCH",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C06",
+        "layer_rationale": "hydration can be proven without browser reopen or live backend",
+        "primary_layer": "component",
+        "target_id": "B11",
+        "target_type": "BRANCH",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C06",
+        "layer_rationale": "hydration can be proven without browser reopen or live backend",
+        "primary_layer": "component",
+        "target_id": "B12",
+        "target_type": "BRANCH",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C03",
+        "layer_rationale": "component captures client recovery behavior before live service",
+        "primary_layer": "component",
+        "target_id": "B13",
+        "target_type": "BRANCH",
+        "technique_ref": "error guessing"
+      },
+      {
+        "case_id": "C03",
+        "layer_rationale": "component captures client recovery behavior before live service",
+        "primary_layer": "component",
+        "target_id": "B14",
+        "target_type": "BRANCH",
+        "technique_ref": "error guessing"
+      },
+      {
+        "case_id": "C04",
+        "layer_rationale": "cache/source selector is a component decision",
+        "primary_layer": "component",
+        "target_id": "B15",
+        "target_type": "BRANCH",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C05",
+        "layer_rationale": "policy boundary belongs to source-selection component",
+        "primary_layer": "component",
+        "target_id": "B16",
+        "target_type": "BRANCH",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C05",
+        "layer_rationale": "policy boundary belongs to source-selection component",
+        "primary_layer": "component",
+        "target_id": "B17",
+        "target_type": "BRANCH",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "U01",
+        "layer_rationale": "pure mutation/no-op boundary; no HTTP or UI needed",
+        "primary_layer": "unit",
+        "target_id": "S01",
+        "target_type": "STATE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "U01",
+        "layer_rationale": "pure mutation/no-op boundary; no HTTP or UI needed",
+        "primary_layer": "unit",
+        "target_id": "S02",
+        "target_type": "STATE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C01",
+        "layer_rationale": "component seam joins mutation and save boundary without backend",
+        "primary_layer": "component",
+        "target_id": "S03",
+        "target_type": "STATE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C02",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "primary_layer": "component",
+        "target_id": "S04",
+        "target_type": "STATE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "A01",
+        "layer_rationale": "HTTP request validation is the narrowest observable contract",
+        "primary_layer": "api",
+        "target_id": "S05",
+        "target_type": "STATE",
+        "technique_ref": "pairwise"
+      },
+      {
+        "case_id": "A02",
+        "layer_rationale": "route+DB transaction is required to prove primary commit/version",
+        "primary_layer": "api",
+        "target_id": "S06",
+        "target_type": "STATE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "A04",
+        "layer_rationale": "API is narrowest boundary for persisted JSON read contract",
+        "primary_layer": "api",
+        "target_id": "S07",
+        "target_type": "STATE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C05",
+        "layer_rationale": "policy boundary belongs to source-selection component",
+        "primary_layer": "component",
+        "target_id": "S08",
+        "target_type": "STATE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C06",
+        "layer_rationale": "hydration can be proven without browser reopen or live backend",
+        "primary_layer": "component",
+        "target_id": "S09",
+        "target_type": "STATE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "E01",
+        "layer_rationale": "only E2E proves accepted reopen boundary",
+        "primary_layer": "e2e",
+        "target_id": "S10",
+        "target_type": "STATE",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C03",
+        "layer_rationale": "component captures client recovery behavior before live service",
+        "primary_layer": "component",
+        "target_id": "S11",
+        "target_type": "STATE",
+        "technique_ref": "error guessing"
+      },
+      {
+        "case_id": "C03",
+        "layer_rationale": "component captures client recovery behavior before live service",
+        "primary_layer": "component",
+        "target_id": "S12",
+        "target_type": "STATE",
+        "technique_ref": "error guessing"
+      },
+      {
+        "case_id": "C04",
+        "layer_rationale": "cache/source selector is a component decision",
+        "primary_layer": "component",
+        "target_id": "S13",
+        "target_type": "STATE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C04",
+        "layer_rationale": "cache/source selector is a component decision",
+        "primary_layer": "component",
+        "target_id": "S14",
+        "target_type": "STATE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C04",
+        "layer_rationale": "cache/source selector is a component decision",
+        "primary_layer": "component",
+        "target_id": "S15",
+        "target_type": "STATE",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C01",
+        "layer_rationale": "component seam joins mutation and save boundary without backend",
+        "primary_layer": "component",
+        "target_id": "RK01",
+        "target_type": "RISK",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C02",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "primary_layer": "component",
+        "target_id": "RK02",
+        "target_type": "RISK",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "A02",
+        "layer_rationale": "route+DB transaction is required to prove primary commit/version",
+        "primary_layer": "api",
+        "target_id": "RK03",
+        "target_type": "RISK",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "A03",
+        "layer_rationale": "integration/API seam observes cross-store partial semantics",
+        "primary_layer": "api",
+        "target_id": "RK04",
+        "target_type": "RISK",
+        "technique_ref": "fault injection"
+      },
+      {
+        "case_id": "C06",
+        "layer_rationale": "hydration can be proven without browser reopen or live backend",
+        "primary_layer": "component",
+        "target_id": "RK05",
+        "target_type": "RISK",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "E01",
+        "layer_rationale": "only E2E proves accepted reopen boundary",
+        "primary_layer": "e2e",
+        "target_id": "RK06",
+        "target_type": "RISK",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "E01",
+        "layer_rationale": "only E2E proves accepted reopen boundary",
+        "primary_layer": "e2e",
+        "target_id": "RK07",
+        "target_type": "RISK",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C03",
+        "layer_rationale": "component captures client recovery behavior before live service",
+        "primary_layer": "component",
+        "target_id": "RK08",
+        "target_type": "RISK",
+        "technique_ref": "error guessing"
+      },
+      {
+        "case_id": "C04",
+        "layer_rationale": "cache/source selector is a component decision",
+        "primary_layer": "component",
+        "target_id": "RK09",
+        "target_type": "RISK",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C05",
+        "layer_rationale": "policy boundary belongs to source-selection component",
+        "primary_layer": "component",
+        "target_id": "RK10",
+        "target_type": "RISK",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "U01",
+        "layer_rationale": "pure mutation/no-op boundary; no HTTP or UI needed",
+        "primary_layer": "unit",
+        "target_id": "PC01",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C02",
+        "layer_rationale": "payload and preview/result branches are observable before live API",
+        "primary_layer": "component",
+        "target_id": "PC02",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "A02",
+        "layer_rationale": "route+DB transaction is required to prove primary commit/version",
+        "primary_layer": "api",
+        "target_id": "PC03",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "A02",
+        "layer_rationale": "route+DB transaction is required to prove primary commit/version",
+        "primary_layer": "api",
+        "target_id": "PC04",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "A04",
+        "layer_rationale": "API is narrowest boundary for persisted JSON read contract",
+        "primary_layer": "api",
+        "target_id": "PC05",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "C04",
+        "layer_rationale": "cache/source selector is a component decision",
+        "primary_layer": "component",
+        "target_id": "PC06",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "decision table"
+      },
+      {
+        "case_id": "C06",
+        "layer_rationale": "hydration can be proven without browser reopen or live backend",
+        "primary_layer": "component",
+        "target_id": "PC07",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "state transition"
+      },
+      {
+        "case_id": "E01",
+        "layer_rationale": "only E2E proves accepted reopen boundary",
+        "primary_layer": "e2e",
+        "target_id": "PC08",
+        "target_type": "CHAIN_STEP",
+        "technique_ref": "state transition"
+      }
+    ],
+    "traceability": {
+      "branches": {
+        "B01": [
+          "U01"
+        ],
+        "B02": [
+          "U01"
+        ],
+        "B03": [
+          "C01"
+        ],
+        "B04": [
+          "C02"
+        ],
+        "B05": [
+          "C02"
+        ],
+        "B06": [
+          "A01"
+        ],
+        "B07": [
+          "A01"
+        ],
+        "B08": [
+          "A02"
+        ],
+        "B09": [
+          "A03"
+        ],
+        "B10": [
+          "A04"
+        ],
+        "B11": [
+          "C06"
+        ],
+        "B12": [
+          "C06"
+        ],
+        "B13": [
+          "C03"
+        ],
+        "B14": [
+          "C03"
+        ],
+        "B15": [
+          "C04"
+        ],
+        "B16": [
+          "C05"
+        ],
+        "B17": [
+          "C05"
+        ]
+      },
+      "persistence_chain": {
+        "PC01": [
+          "U01"
+        ],
+        "PC02": [
+          "C02"
+        ],
+        "PC03": [
+          "A02"
+        ],
+        "PC04": [
+          "A02"
+        ],
+        "PC05": [
+          "A04"
+        ],
+        "PC06": [
+          "C04"
+        ],
+        "PC07": [
+          "C06"
+        ],
+        "PC08": [
+          "E01"
+        ]
+      },
+      "risks": {
+        "RK01": [
+          "C01"
+        ],
+        "RK02": [
+          "C02"
+        ],
+        "RK03": [
+          "A02"
+        ],
+        "RK04": [
+          "A03"
+        ],
+        "RK05": [
+          "C06"
+        ],
+        "RK06": [
+          "E01"
+        ],
+        "RK07": [
+          "E01"
+        ],
+        "RK08": [
+          "C03"
+        ],
+        "RK09": [
+          "C04"
+        ],
+        "RK10": [
+          "C05"
+        ]
+      },
+      "rules": {
+        "R01": [
+          "U01"
+        ],
+        "R02": [
+          "C01"
+        ],
+        "R03": [
+          "C02"
+        ],
+        "R04": [
+          "C02"
+        ],
+        "R05": [
+          "A01"
+        ],
+        "R06": [
+          "A02"
+        ],
+        "R07": [
+          "A03"
+        ],
+        "R08": [
+          "A04"
+        ],
+        "R09": [
+          "C06"
+        ],
+        "R10": [
+          "E01"
+        ],
+        "R11": [
+          "C03"
+        ],
+        "R12": [
+          "C04"
+        ],
+        "R13": [
+          "C05"
+        ]
+      },
+      "states": {
+        "S01": [
+          "U01"
+        ],
+        "S02": [
+          "U01"
+        ],
+        "S03": [
+          "C01"
+        ],
+        "S04": [
+          "C02"
+        ],
+        "S05": [
+          "A01"
+        ],
+        "S06": [
+          "A02"
+        ],
+        "S07": [
+          "A04"
+        ],
+        "S08": [
+          "C05"
+        ],
+        "S09": [
+          "C06"
+        ],
+        "S10": [
+          "E01"
+        ],
+        "S11": [
+          "C03"
+        ],
+        "S12": [
+          "C03"
+        ],
+        "S13": [
+          "C04"
+        ],
+        "S14": [
+          "C04"
+        ],
+        "S15": [
+          "C04"
+        ]
+      }
+    },
+    "universes": {
+      "branches": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17"
+      ],
+      "persistence_chain": [
+        "PC01",
+        "PC02",
+        "PC03",
+        "PC04",
+        "PC05",
+        "PC06",
+        "PC07",
+        "PC08"
+      ],
+      "risks": [
+        "RK01",
+        "RK02",
+        "RK03",
+        "RK04",
+        "RK05",
+        "RK06",
+        "RK07",
+        "RK08",
+        "RK09",
+        "RK10"
+      ],
+      "rules": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "states": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15"
+      ]
+    }
+  },
+  "title": "Closed exact EF-SHAPE-FONT-PERSISTENCE-001 test design"
+}

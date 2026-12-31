@@ -1,0 +1,884 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_cases": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "type": "string"
+            },
+            "expected_evidence": {
+              "type": "string"
+            },
+            "oracle_artifact_pointer": {
+              "type": "string"
+            },
+            "product_oracle_status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "expected_evidence",
+            "oracle_artifact_pointer",
+            "product_oracle_status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "type": "string"
+            },
+            "expected_evidence": {
+              "type": "string"
+            },
+            "oracle_artifact_pointer": {
+              "type": "string"
+            },
+            "product_oracle_status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "expected_evidence",
+            "oracle_artifact_pointer",
+            "product_oracle_status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "type": "string"
+            },
+            "expected_evidence": {
+              "type": "string"
+            },
+            "oracle_artifact_pointer": {
+              "type": "string"
+            },
+            "product_oracle_status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "expected_evidence",
+            "oracle_artifact_pointer",
+            "product_oracle_status"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "automation_credit_semantics": {
+          "type": "string"
+        },
+        "cleanup_limit_is_observational_blocker": {
+          "type": "boolean"
+        },
+        "client_close_is_jwt_revoke": {
+          "type": "boolean"
+        },
+        "no_retry": {
+          "type": "boolean"
+        },
+        "parent_oracle_inheritance_allowed": {
+          "type": "boolean"
+        },
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "credit": {
+              "type": "integer"
+            },
+            "pass": {
+              "type": "boolean"
+            },
+            "verdict": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit",
+            "pass",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "product_verdict_issued": {
+          "type": "boolean"
+        },
+        "source_equivalence": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "automation_credit_semantics",
+        "cleanup_limit_is_observational_blocker",
+        "client_close_is_jwt_revoke",
+        "no_retry",
+        "parent_oracle_inheritance_allowed",
+        "product",
+        "product_verdict_issued",
+        "source_equivalence"
+      ],
+      "type": "object"
+    },
+    "execution": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_count": {
+          "type": "integer"
+        },
+        "cases": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "accepted_tuple_pointer": {
+                  "type": "string"
+                },
+                "blob_oid": {
+                  "type": "string"
+                },
+                "case_id": {
+                  "type": "string"
+                },
+                "node_id": {
+                  "type": "string"
+                },
+                "result": {
+                  "type": "string"
+                },
+                "runtime_credit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "accepted_tuple_pointer",
+                "blob_oid",
+                "case_id",
+                "node_id",
+                "result",
+                "runtime_credit"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "accepted_tuple_pointer": {
+                  "type": "string"
+                },
+                "blob_oid": {
+                  "type": "string"
+                },
+                "case_id": {
+                  "type": "string"
+                },
+                "node_id": {
+                  "type": "string"
+                },
+                "result": {
+                  "type": "string"
+                },
+                "runtime_credit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "accepted_tuple_pointer",
+                "blob_oid",
+                "case_id",
+                "node_id",
+                "result",
+                "runtime_credit"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "accepted_tuple_pointer": {
+                  "type": "string"
+                },
+                "blob_oid": {
+                  "type": "string"
+                },
+                "case_id": {
+                  "type": "string"
+                },
+                "node_id": {
+                  "type": "string"
+                },
+                "result": {
+                  "type": "string"
+                },
+                "runtime_credit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "accepted_tuple_pointer",
+                "blob_oid",
+                "case_id",
+                "node_id",
+                "result",
+                "runtime_credit"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "evidence": {
+          "additionalProperties": false,
+          "properties": {
+            "ceiling": {
+              "type": "string"
+            },
+            "manifest_sha256": {
+              "type": "string"
+            },
+            "raw_log_available": {
+              "type": "boolean"
+            },
+            "receipt_path": {
+              "type": "string"
+            },
+            "receipt_sha256": {
+              "type": "string"
+            },
+            "timestamps_available": {
+              "type": "boolean"
+            },
+            "working_directory_available": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ceiling",
+            "manifest_sha256",
+            "raw_log_available",
+            "receipt_path",
+            "receipt_sha256",
+            "timestamps_available",
+            "working_directory_available"
+          ],
+          "type": "object"
+        },
+        "executed_count": {
+          "type": "integer"
+        },
+        "failed_count": {
+          "type": "integer"
+        },
+        "package_identity": {
+          "type": "string"
+        },
+        "passed_count": {
+          "type": "integer"
+        },
+        "recovery_count": {
+          "type": "integer"
+        },
+        "retry_count": {
+          "type": "integer"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "run_identity_status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt_count",
+        "cases",
+        "evidence",
+        "executed_count",
+        "failed_count",
+        "package_identity",
+        "passed_count",
+        "recovery_count",
+        "retry_count",
+        "run_id",
+        "run_identity_status"
+      ],
+      "type": "object"
+    },
+    "framework": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_case_mapping_blob_oid": {
+          "type": "string"
+        },
+        "clean_delivered_commit": {
+          "type": "string"
+        },
+        "content_commit": {
+          "type": "string"
+        },
+        "impact_mapping_blob_oid": {
+          "type": "string"
+        },
+        "mapping_commit": {
+          "type": "string"
+        },
+        "test_layers_blob_oid": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "accepted_case_mapping_blob_oid",
+        "clean_delivered_commit",
+        "content_commit",
+        "impact_mapping_blob_oid",
+        "mapping_commit",
+        "test_layers_blob_oid"
+      ],
+      "type": "object"
+    },
+    "membership": {
+      "additionalProperties": false,
+      "properties": {
+        "automation_behavior_ids": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "behavior_id": {
+          "type": "string"
+        },
+        "case_ids": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "node_ids": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "automation_behavior_ids",
+        "behavior_id",
+        "case_ids",
+        "node_ids"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_test_design": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "automation_eligible_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "docs_ownership_sync": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "inventory_classification": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "oracle_provenance": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_product_parity": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_qa_mapping": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "accepted_test_design",
+            "automation_eligible_coverage",
+            "docs_ownership_sync",
+            "inventory_classification",
+            "oracle_provenance",
+            "powerpoint_product_parity",
+            "powerpoint_qa_mapping",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "before": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_test_design": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "automation_eligible_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "docs_ownership_sync": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "inventory_classification": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "oracle_provenance": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_product_parity": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_qa_mapping": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "type": "integer"
+                },
+                "numerator": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "accepted_test_design",
+            "automation_eligible_coverage",
+            "docs_ownership_sync",
+            "inventory_classification",
+            "oracle_provenance",
+            "powerpoint_product_parity",
+            "powerpoint_qa_mapping",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "delta": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_case_mapping": {
+              "type": "integer"
+            },
+            "automation_eligible_coverage": {
+              "type": "integer"
+            },
+            "product_credit": {
+              "type": "integer"
+            },
+            "runtime_terminal_coverage": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "accepted_case_mapping",
+            "automation_eligible_coverage",
+            "product_credit",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "after",
+        "before",
+        "delta"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "authority_manifest": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "authority_package": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "automation12_historical": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "docs_base_commit": {
+          "type": "string"
+        },
+        "prior_exact2": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "runtime29_historical": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "source_index": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "authority_manifest",
+        "authority_package",
+        "automation12_historical",
+        "docs_base_commit",
+        "prior_exact2",
+        "runtime29_historical",
+        "source_index"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "accepted_cases",
+    "authority",
+    "execution",
+    "framework",
+    "membership",
+    "metrics",
+    "provenance",
+    "schema_version",
+    "status"
+  ],
+  "type": "object"
+}

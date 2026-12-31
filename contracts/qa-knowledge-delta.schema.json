@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slider-ai.local/contracts/qa-knowledge-delta.schema.json",
+  "title": "Slider AI QA Knowledge Delta",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 2 },
+    "source_task": { "type": "string", "pattern": "^[0-9]{4,}$" },
+    "acceptance_ref": { "type": "string", "minLength": 1 },
+    "accepted_stage_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "classification": { "enum": ["UPDATE", "MERGE", "SUPERSEDE", "SKIP"] },
+    "reason": { "type": "string", "minLength": 1 },
+    "requirements": { "type": "array", "items": { "$ref": "qa-knowledge-ledger.schema.json#/$defs/requirement" } },
+    "product_decisions": { "type": "array", "items": { "$ref": "qa-knowledge-ledger.schema.json#/$defs/productDecision" } },
+    "findings": { "type": "array", "items": { "$ref": "qa-knowledge-ledger.schema.json#/$defs/finding" } },
+    "coverage_changes": { "type": "array", "items": { "$ref": "qa-knowledge-ledger.schema.json#/$defs/coverageScenario" } },
+    "test_case_changes": { "type": "array", "items": { "type": "object" } },
+    "superseded_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "evidence_refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  },
+  "required": [
+    "schema_version",
+    "source_task",
+    "acceptance_ref",
+    "accepted_stage_sha",
+    "classification",
+    "reason",
+    "requirements",
+    "product_decisions",
+    "findings",
+    "coverage_changes",
+    "test_case_changes",
+    "superseded_ids",
+    "evidence_refs"
+  ]
+}

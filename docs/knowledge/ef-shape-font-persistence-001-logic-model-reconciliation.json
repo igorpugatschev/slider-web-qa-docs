@@ -1,0 +1,5654 @@
+{
+  "arbitration": {
+    "credit_allowed": false,
+    "current_mapping_created": false,
+    "default_surface": null,
+    "parent_inheritance": false,
+    "product_verdict": "NOT_ISSUED",
+    "runtime_executed": false
+  },
+  "artifact_cleanup": {
+    "index_updates": false,
+    "lifecycle": "ignored immutable until independent review",
+    "live_actions": false,
+    "product_edits": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "IGNORED_IMMUTABLE_SOURCE_ARBITRATION_WITH_LOGIC_MODEL_V1",
+  "authority": {
+    "action": "Изменить family у одной eligible shape",
+    "case_ids": [
+      "CASE-EF-SHAPE-FONT-PERSISTENCE-001-01"
+    ],
+    "classification": "ACCEPTED_TRANSITION",
+    "credit": 0,
+    "from_state": "SHAPE_SELECTED",
+    "implementation_status": "NOT_RUN",
+    "oracle_status": "PROVEN_EXPECTED",
+    "powerpoint": "ORACLE_REQUIRED",
+    "product_verdict": "NOT_ISSUED",
+    "risk": "P1",
+    "scenario_id": "SCN-EF-SHAPE-FONT-PERSISTENCE-001",
+    "state_machine_catalog": "NO_CANONICAL_ENTRY",
+    "to_state": "FONT_PERSISTED",
+    "transition_id": "EF-SHAPE-FONT-PERSISTENCE-001-T01"
+  },
+  "basis": {
+    "accepted_source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+    "docs": {
+      "clean": true,
+      "commit": "b917ca13664f850fd08fe2ab9a85c072853b84ed",
+      "ledger_sha256": "d215c74161cdd621267e45ec3af54709faedc8e3e166b6b00280a4b675e8964d",
+      "source_index_sha256": "80d179a69daf8b9d9f9bef81f8c010ee192dd981671db2c691f2035178061e88"
+    },
+    "editor": {
+      "clean": true,
+      "commit": "f52d09198fdd4144d3efb086554f0119638e927d",
+      "write_boundary": "READ_ONLY"
+    },
+    "flask": {
+      "clean": true,
+      "commit": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+      "write_boundary": "READ_ONLY"
+    },
+    "source_sha_equivalence_proven": false
+  },
+  "behavior_id": "EF-SHAPE-FONT-PERSISTENCE-001",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": {
+      "decision": "SKIP",
+      "reason": "repository-specific persistence flow; no external API/library decision"
+    },
+    "direct_exact_reads": {
+      "docs": 1,
+      "editor": 3,
+      "flask": 2,
+      "max_per_repo": 3
+    },
+    "fallback_reason": null,
+    "qa_memory": {
+      "decision": "PROCESS_ONLY",
+      "product_oracle_imported": false
+    },
+    "receipt_set_sha256": "e43a5228d67e9522601f6caa4307a639a25e0b303ba968f738296c9fc67b15f2",
+    "receipts": [
+      {
+        "repo": "slider-qa-docs",
+        "result": [
+          "green",
+          "2997 chunks",
+          "exact accepted row pointer and order returned"
+        ],
+        "sha": "b917ca13664f850fd08fe2ab9a85c072853b84ed",
+        "tool": "codebase_status+codebase_search"
+      },
+      {
+        "repo": "slider-web-editor",
+        "result": [
+          "green",
+          "7289 chunks",
+          "updateFont/save/export/load/hydration pointers returned"
+        ],
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "tool": "codebase_status+codebase_search+codebase_symbol+codebase_graph_query+codebase_flow"
+      },
+      {
+        "repo": "flask-slider-webeditor",
+        "result": [
+          "green",
+          "11587 chunks",
+          "REST set/get, DB commit and version pointers returned"
+        ],
+        "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+        "tool": "codebase_status+codebase_search+codebase_symbol+codebase_graph_query"
+      }
+    ]
+  },
+  "logic_model_v1": {
+    "branches": [
+      {
+        "decision": "item exists and is textable",
+        "id": "B01",
+        "outcomes": [
+          "MUTATE",
+          "NO_OP"
+        ],
+        "risk_refs": [
+          "RK02"
+        ],
+        "rule_refs": [
+          "R01"
+        ],
+        "seam_refs": [
+          "OBS01"
+        ],
+        "state_refs": [
+          "S01",
+          "S02"
+        ]
+      },
+      {
+        "decision": "item is temporary",
+        "id": "B02",
+        "outcomes": [
+          "CLEAR_IS_TEMP",
+          "UNCHANGED"
+        ],
+        "risk_refs": [
+          "RK02"
+        ],
+        "rule_refs": [
+          "R01"
+        ],
+        "seam_refs": [
+          "OBS01"
+        ],
+        "state_refs": [
+          "S01",
+          "S02"
+        ]
+      },
+      {
+        "decision": "explicit save trigger reached after mutation",
+        "id": "B03",
+        "outcomes": [
+          "ASSEMBLE",
+          "SAVE_NOT_INVOKED_UNKNOWN"
+        ],
+        "risk_refs": [
+          "RK01"
+        ],
+        "rule_refs": [
+          "R02"
+        ],
+        "seam_refs": [
+          "OBS01"
+        ],
+        "state_refs": [
+          "S02",
+          "S03"
+        ]
+      },
+      {
+        "decision": "pathname is preview",
+        "id": "B04",
+        "outcomes": [
+          "RETURN_WITHOUT_SAVE",
+          "CONTINUE"
+        ],
+        "risk_refs": [
+          "RK02"
+        ],
+        "rule_refs": [
+          "R04"
+        ],
+        "seam_refs": [
+          "OBS02"
+        ],
+        "state_refs": [
+          "S04",
+          "S05"
+        ]
+      },
+      {
+        "decision": "REST response success",
+        "id": "B05",
+        "outcomes": [
+          "CLEAN_IDB_AND_RETURN_ID",
+          "RETURN_STATUS_FALSE"
+        ],
+        "risk_refs": [
+          "RK02"
+        ],
+        "rule_refs": [
+          "R04"
+        ],
+        "seam_refs": [
+          "OBS02"
+        ],
+        "state_refs": [
+          "S04",
+          "S05"
+        ]
+      },
+      {
+        "decision": "SET authentication and required fields",
+        "id": "B06",
+        "outcomes": [
+          "VALIDATE_COLORS",
+          "REJECT"
+        ],
+        "risk_refs": [
+          "RK03"
+        ],
+        "rule_refs": [
+          "R05"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S05",
+          "S06"
+        ]
+      },
+      {
+        "decision": "colors count",
+        "id": "B07",
+        "outcomes": [
+          "COUNT_LE_13_SET",
+          "COUNT_GT_13_REJECT"
+        ],
+        "risk_refs": [
+          "RK03"
+        ],
+        "rule_refs": [
+          "R05"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S05",
+          "S06"
+        ]
+      },
+      {
+        "decision": "presentation exists and user/team owns it",
+        "id": "B08",
+        "outcomes": [
+          "UPDATE_EXISTING",
+          "CREATE_NEW"
+        ],
+        "risk_refs": [
+          "RK03"
+        ],
+        "rule_refs": [
+          "R06"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S05",
+          "S06"
+        ]
+      },
+      {
+        "decision": "Mongo version write",
+        "id": "B09",
+        "outcomes": [
+          "VERSION_SAVED",
+          "EXCEPTION_SWALLOWED"
+        ],
+        "risk_refs": [
+          "RK04"
+        ],
+        "rule_refs": [
+          "R07"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S05",
+          "S06"
+        ]
+      },
+      {
+        "decision": "GET access",
+        "id": "B10",
+        "outcomes": [
+          "RETURN_API_REST",
+          "DENY_OR_MISSING"
+        ],
+        "risk_refs": [
+          "RK04"
+        ],
+        "rule_refs": [
+          "R08"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S06",
+          "S07"
+        ]
+      },
+      {
+        "decision": "load source",
+        "id": "B11",
+        "outcomes": [
+          "IDB",
+          "BACKEND",
+          "VERSION"
+        ],
+        "risk_refs": [
+          "RK05",
+          "RK09",
+          "RK10"
+        ],
+        "rule_refs": [
+          "R09"
+        ],
+        "seam_refs": [
+          "OBS04",
+          "OBS06",
+          "OBS07"
+        ],
+        "state_refs": [
+          "S07",
+          "S08",
+          "S13",
+          "S14",
+          "S15"
+        ]
+      },
+      {
+        "decision": "offline reconnect same device",
+        "id": "B12",
+        "outcomes": [
+          "KEEP_IN_MEMORY_AND_RETURN",
+          "CONTINUE_HYDRATION"
+        ],
+        "risk_refs": [
+          "RK05",
+          "RK09",
+          "RK10"
+        ],
+        "rule_refs": [
+          "R09"
+        ],
+        "seam_refs": [
+          "OBS04",
+          "OBS06",
+          "OBS07"
+        ],
+        "state_refs": [
+          "S07",
+          "S08",
+          "S13",
+          "S14",
+          "S15"
+        ]
+      },
+      {
+        "decision": "persistence attempt result",
+        "id": "B13",
+        "outcomes": [
+          "SET_SUCCESS",
+          "SET_FAILURE"
+        ],
+        "risk_refs": [
+          "RK08"
+        ],
+        "rule_refs": [
+          "R11"
+        ],
+        "seam_refs": [
+          "OBS05"
+        ],
+        "state_refs": [
+          "S11",
+          "S12"
+        ]
+      },
+      {
+        "decision": "retry policy after SET failure",
+        "id": "B14",
+        "outcomes": [
+          "RETRYABLE_UNKNOWN",
+          "NONRETRYABLE_UNKNOWN",
+          "POLICY_NOT_EVIDENCED"
+        ],
+        "risk_refs": [
+          "RK08"
+        ],
+        "rule_refs": [
+          "R11"
+        ],
+        "seam_refs": [
+          "OBS05"
+        ],
+        "state_refs": [
+          "S11",
+          "S12"
+        ]
+      },
+      {
+        "decision": "IDB freshness",
+        "id": "B15",
+        "outcomes": [
+          "FRESH",
+          "STALE",
+          "UNKNOWN"
+        ],
+        "risk_refs": [
+          "RK09"
+        ],
+        "rule_refs": [
+          "R12"
+        ],
+        "seam_refs": [
+          "OBS06"
+        ],
+        "state_refs": [
+          "S13",
+          "S14",
+          "S15"
+        ]
+      },
+      {
+        "decision": "cache invalidation evidence",
+        "id": "B16",
+        "outcomes": [
+          "INVALIDATE_WITH_EVIDENCE",
+          "KEEP_WITH_EVIDENCE",
+          "DECISION_UNKNOWN"
+        ],
+        "risk_refs": [
+          "RK10"
+        ],
+        "rule_refs": [
+          "R13"
+        ],
+        "seam_refs": [
+          "OBS07"
+        ],
+        "state_refs": [
+          "S08",
+          "S14",
+          "S15"
+        ]
+      },
+      {
+        "decision": "fallback source after stale or unknown cache",
+        "id": "B17",
+        "outcomes": [
+          "BACKEND_WITH_EVIDENCE",
+          "VERSION_WITH_EVIDENCE",
+          "SOURCE_UNKNOWN"
+        ],
+        "risk_refs": [
+          "RK10"
+        ],
+        "rule_refs": [
+          "R13"
+        ],
+        "seam_refs": [
+          "OBS07"
+        ],
+        "state_refs": [
+          "S08",
+          "S14",
+          "S15"
+        ]
+      }
+    ],
+    "cache_freshness_model": {
+      "branches": [
+        "B15",
+        "B16",
+        "B17"
+      ],
+      "default_source": null,
+      "fallback_policy": "UNKNOWN_NOT_INFERRED",
+      "invalidation_policy": "UNKNOWN_NOT_INFERRED",
+      "risks": [
+        "RK09",
+        "RK10"
+      ],
+      "rules": [
+        "R12",
+        "R13"
+      ],
+      "seams": [
+        "OBS06",
+        "OBS07"
+      ],
+      "states": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "statuses": [
+        "FRESH",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "core_algorithms": [
+      {
+        "id": "ALG-01",
+        "path": "src/store/ItemStore.ts",
+        "repo": "editor",
+        "role": "IN_MEMORY_FONT_MUTATION",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "ItemStore.updateFont"
+      },
+      {
+        "id": "ALG-02",
+        "path": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx",
+        "repo": "editor",
+        "role": "CURRENT_UI_ENTRY_NON_PERSISTENCE",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "FontFamilyOption/updateFontFamilyHandler"
+      },
+      {
+        "id": "ALG-03",
+        "path": "src/lib/useSavePresentaion.ts",
+        "repo": "editor",
+        "role": "EXPLICIT_SAVE_PAYLOAD_AND_DISPATCH",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "useSavePresentation.getSaveObj/savePresentation"
+      },
+      {
+        "id": "ALG-04",
+        "path": "src/services/api/export.ts",
+        "repo": "editor",
+        "role": "REST_SET_GET_CLIENT",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "exportPresentation"
+      },
+      {
+        "id": "ALG-05",
+        "path": "route/api/route.py",
+        "repo": "flask",
+        "role": "REST_AUTH_ENTRY",
+        "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+        "symbol": "api_rest_presentation"
+      },
+      {
+        "id": "ALG-06",
+        "path": "import_data/functions/include_func.py",
+        "repo": "flask",
+        "role": "VALIDATE_PERSIST_READ",
+        "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+        "symbol": "RestPresentation_view.response_user/set_mode/get_mode"
+      },
+      {
+        "id": "ALG-07",
+        "path": "table_class/models/db_tables.py",
+        "repo": "flask",
+        "role": "MYSQL_DURABLE_JSON",
+        "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+        "symbol": "SliderPresentation.api_rest"
+      },
+      {
+        "id": "ALG-08",
+        "path": "src/store/LoadSlidesStore.ts",
+        "repo": "editor",
+        "role": "REOPEN_SOURCE_SELECTION_AND_HYDRATION",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "fetchPresentation/#handlePresentationResponse/setPresentation"
+      }
+    ],
+    "data_flow": [
+      {
+        "data": "fontFamily in ItemStore memory",
+        "node": "ALG-01",
+        "order": 1
+      },
+      {
+        "data": "item copied into slide.items in save api",
+        "node": "ALG-03",
+        "order": 2
+      },
+      {
+        "data": "JSON POST mode set",
+        "node": "ALG-04",
+        "order": 3
+      },
+      {
+        "data": "json.dumps(api) committed to SliderPresentation.api_rest",
+        "node": "ALG-06",
+        "order": 4
+      },
+      {
+        "data": "GET try_get_json(api_rest)",
+        "node": "ALG-06",
+        "order": 5
+      },
+      {
+        "data": "IDB/backend/version selection plus repairInstances",
+        "node": "ALG-08",
+        "order": 6
+      },
+      {
+        "data": "ItemStore.fetchItems and same-id fontFamily readback",
+        "node": "ALG-08",
+        "order": 7
+      }
+    ],
+    "decision_points": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17"
+    ],
+    "edges": [
+      {
+        "algorithm": "ALG-01",
+        "from": "S01",
+        "id": "E01",
+        "relation": "updateFont mutates eligible item font property in memory",
+        "to": "S02"
+      },
+      {
+        "algorithm": "ALG-02",
+        "from": "S02",
+        "id": "E02",
+        "relation": "current font-family entry does not prove save dispatch",
+        "to": "S03"
+      },
+      {
+        "algorithm": "ALG-03",
+        "from": "S02",
+        "id": "E03",
+        "relation": "only when an independent explicit save trigger invokes payload assembly",
+        "to": "S04"
+      },
+      {
+        "algorithm": "ALG-04",
+        "from": "S04",
+        "id": "E04",
+        "relation": "POST mode set to /api/rest_presentation",
+        "to": "S05"
+      },
+      {
+        "algorithm": "ALG-05",
+        "from": "S05",
+        "id": "E05",
+        "relation": "authenticated SET delegates to set_mode and commits api_rest JSON",
+        "to": "S06"
+      },
+      {
+        "algorithm": "ALG-06",
+        "from": "S06",
+        "id": "E06",
+        "relation": "later GET reads permitted presentation api_rest",
+        "to": "S07"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S07",
+        "id": "E07",
+        "relation": "load chooses IDB, backend or version source before repairs",
+        "to": "S08"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S08",
+        "id": "E08",
+        "relation": "repair and fetchItems hydrate item properties",
+        "to": "S09"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S09",
+        "id": "E09",
+        "relation": "accepted state requires exact family readback; runtime not executed",
+        "to": "S10"
+      },
+      {
+        "algorithm": "ALG-04",
+        "from": "S05",
+        "id": "E10",
+        "relation": "failed SET exposes an unknown retry policy; no retry classification is inferred",
+        "to": "S11"
+      },
+      {
+        "algorithm": "ALG-04",
+        "from": "S11",
+        "id": "E11",
+        "relation": "a retry attempt requires external policy evidence and is not proven by current source evidence",
+        "to": "S12"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S07",
+        "id": "E12",
+        "relation": "reopen must establish cache freshness before treating IDB as a valid source",
+        "to": "S13"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S13",
+        "id": "E13",
+        "relation": "freshness evidence may classify the IDB record as stale",
+        "to": "S14"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S13",
+        "id": "E14",
+        "relation": "freshness evidence may classify the IDB record as fresh",
+        "to": "S15"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S13",
+        "id": "E15",
+        "relation": "unknown cache status requires an explicit invalidation/fallback decision; no default is inferred",
+        "to": "S08"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S14",
+        "id": "E16",
+        "relation": "stale cache requires evidenced invalidation and backend/version fallback; policy is unknown",
+        "to": "S08"
+      },
+      {
+        "algorithm": "ALG-08",
+        "from": "S15",
+        "id": "E17",
+        "relation": "fresh cache may enter hydration only with source-selection evidence",
+        "to": "S08"
+      }
+    ],
+    "errors": [
+      {
+        "condition": "missing or non-textable item",
+        "id": "ER01",
+        "result": "silent no-op"
+      },
+      {
+        "condition": "preview path",
+        "id": "ER02",
+        "result": "save returns without REST"
+      },
+      {
+        "condition": "anonymous/unauthenticated SET",
+        "id": "ER03",
+        "result": "access error/401 boundary"
+      },
+      {
+        "condition": "required SET fields absent or colors >13",
+        "id": "ER04",
+        "result": "validation error"
+      },
+      {
+        "condition": "REST success false",
+        "id": "ER05",
+        "result": "no persistence proof"
+      },
+      {
+        "condition": "Mongo version save exception",
+        "id": "ER06",
+        "result": "swallowed; MySQL outcome remains separate"
+      },
+      {
+        "condition": "load/repair structure error",
+        "id": "ER07",
+        "result": "load ERROR; no readback proof"
+      }
+    ],
+    "external_dependencies": [
+      {
+        "boundary": "HTTP POST /api/rest_presentation SET/GET",
+        "id": "D01"
+      },
+      {
+        "boundary": "MySQL SliderPresentation.api_rest",
+        "id": "D02"
+      },
+      {
+        "boundary": "Mongo presentation versions best-effort",
+        "id": "D03"
+      },
+      {
+        "boundary": "browser IndexedDB competing hydration source",
+        "id": "D04"
+      },
+      {
+        "boundary": "authentication and ownership/team access",
+        "id": "D05"
+      }
+    ],
+    "functional_boundary": {
+      "capability": "Persist and independently read back one eligible shape font family across explicit save and reopen",
+      "entry": "eligible shape selected with requested family",
+      "exit": "same shape id has accepted family after independent reopen readback",
+      "in_memory_sync_separate": true,
+      "no_inheritance_from": "EF-SHAPE-FONT-FAMILY-SYNC-001"
+    },
+    "inputs": [
+      {
+        "contract": "eligible shape id, fontFamily string",
+        "id": "I01",
+        "validation": "item exists and isTextable; family value is not normalized here"
+      },
+      {
+        "contract": "save mode set, id_pres, cover, api",
+        "id": "I02",
+        "validation": "required; authenticated; colors length <=13"
+      },
+      {
+        "contract": "reopen mode get, id_pres",
+        "id": "I03",
+        "validation": "access policy and stored content web"
+      }
+    ],
+    "invariants": [
+      {
+        "id": "INV01",
+        "rule": "in-memory state is never accepted as durable readback"
+      },
+      {
+        "id": "INV02",
+        "rule": "same presentation id, slide/item identity and family must be compared"
+      },
+      {
+        "id": "INV03",
+        "rule": "GET source identity must be recorded because IDB may override backend"
+      },
+      {
+        "id": "INV04",
+        "rule": "no Product verdict or credit without runtime"
+      }
+    ],
+    "non_equivalent": [
+      {
+        "id": "NE01",
+        "reason": "in-memory synchronization is not persistence/storage/reopen",
+        "surface": "EF-SHAPE-FONT-FAMILY-SYNC-001"
+      },
+      {
+        "id": "NE02",
+        "reason": "best-effort history copy is not primary MySQL commit",
+        "surface": "Mongo version write"
+      },
+      {
+        "id": "NE03",
+        "reason": "local recovery source is not backend persistence",
+        "surface": "IndexedDB offline cache"
+      },
+      {
+        "id": "NE04",
+        "reason": "font asset availability is not stored item family value",
+        "surface": "Font loading/setup pipeline"
+      },
+      {
+        "id": "NE05",
+        "reason": "separate parity backlog and oracle",
+        "surface": "PowerPoint export/open"
+      }
+    ],
+    "observability_seams": [
+      {
+        "id": "OBS01",
+        "layers": [
+          "unit",
+          "component"
+        ],
+        "risk_refs": [
+          "RK01"
+        ],
+        "rule_refs": [
+          "R02"
+        ],
+        "seam": "ItemStore item before/after mutation"
+      },
+      {
+        "id": "OBS02",
+        "layers": [
+          "component",
+          "api"
+        ],
+        "risk_refs": [
+          "RK02"
+        ],
+        "rule_refs": [
+          "R03"
+        ],
+        "seam": "captured SET request api.slides[].items[].fontFamily"
+      },
+      {
+        "id": "OBS03",
+        "layers": [
+          "api"
+        ],
+        "risk_refs": [
+          "RK03",
+          "RK04"
+        ],
+        "rule_refs": [
+          "R06",
+          "R07"
+        ],
+        "seam": "DB-backed GET response same item id/family"
+      },
+      {
+        "id": "OBS04",
+        "layers": [
+          "e2e"
+        ],
+        "risk_refs": [
+          "RK05",
+          "RK06",
+          "RK07"
+        ],
+        "rule_refs": [
+          "R09",
+          "R10"
+        ],
+        "seam": "reopened hydrated ItemStore/UI value with source telemetry"
+      },
+      {
+        "id": "OBS05",
+        "layers": [
+          "component",
+          "api"
+        ],
+        "risk_refs": [
+          "RK08"
+        ],
+        "rule_refs": [
+          "R11"
+        ],
+        "seam": "SET failure plus independently evidenced retry policy and attempt trace"
+      },
+      {
+        "id": "OBS06",
+        "layers": [
+          "component",
+          "e2e"
+        ],
+        "risk_refs": [
+          "RK09"
+        ],
+        "rule_refs": [
+          "R12"
+        ],
+        "seam": "IDB record identity/version/freshness telemetry before source selection"
+      },
+      {
+        "id": "OBS07",
+        "layers": [
+          "component",
+          "e2e"
+        ],
+        "risk_refs": [
+          "RK10"
+        ],
+        "rule_refs": [
+          "R13"
+        ],
+        "seam": "cache invalidation and backend/version fallback decision trace"
+      }
+    ],
+    "outputs": [
+      {
+        "contract": "in-memory item.fontFamily",
+        "durable": false,
+        "id": "O01"
+      },
+      {
+        "contract": "SET success plus presentation_id",
+        "durable": "CANDIDATE_ONLY_UNTIL_READBACK",
+        "id": "O02"
+      },
+      {
+        "contract": "GET api slides items fontFamily",
+        "durable": "READBACK_CANDIDATE",
+        "id": "O03"
+      },
+      {
+        "contract": "hydrated ItemStore item fontFamily",
+        "durable": "FINAL_OBSERVATION_CANDIDATE",
+        "id": "O04"
+      }
+    ],
+    "persistence_chain_contract": {
+      "idb_cache": {
+        "default_source": null,
+        "owner": "Editor",
+        "role": "LOCAL_CACHE_NON_DEFAULT_UNLESS_DECISION_EVIDENCE"
+      },
+      "mongo_version": {
+        "failure_semantics": "MYSQL_PRIMARY_COMMIT_MAY_REMAIN_SUCCESSFUL",
+        "owner": "Mongo",
+        "role": "DISTINCT_BEST_EFFORT_NON_PRIMARY"
+      },
+      "ordered_steps": [
+        {
+          "id": "PC01",
+          "operation": "IN_MEMORY_MUTATION",
+          "order": 1,
+          "owner": "Editor",
+          "persistence": false
+        },
+        {
+          "id": "PC02",
+          "operation": "SAVE_EXPORT_SET",
+          "order": 2,
+          "owner": "Editor",
+          "requires": "EXPLICIT_SAVE_TRIGGER"
+        },
+        {
+          "id": "PC03",
+          "operation": "ACCESS_AND_INPUT_VALIDATION",
+          "order": 3,
+          "owner": "Flask",
+          "precedes": "PRIMARY_COMMIT"
+        },
+        {
+          "id": "PC04",
+          "operation": "API_REST_PRIMARY_COMMIT",
+          "order": 4,
+          "owner": "MySQL",
+          "primary": true,
+          "version_increment_preserved": true
+        },
+        {
+          "after": "PC04",
+          "id": "PC05",
+          "operation": "GET_READ",
+          "order": 5,
+          "owner": "Flask"
+        },
+        {
+          "default_source": null,
+          "id": "PC06",
+          "operation": "CACHE_VERSION_SOURCE_SELECTION",
+          "order": 6,
+          "owner": "Editor"
+        },
+        {
+          "id": "PC07",
+          "operation": "HYDRATION",
+          "order": 7,
+          "owner": "Editor"
+        },
+        {
+          "id": "PC08",
+          "operation": "REOPEN_READBACK",
+          "order": 8,
+          "owner": "Editor",
+          "runtime_status": "NOT_RUN"
+        }
+      ],
+      "partial_semantics": {
+        "mongo_success_mysql_failure": "DOES_NOT_ESTABLISH_PRIMARY_PERSISTENCE",
+        "mysql_commit_mongo_failure": "PRIMARY_MAY_SUCCEED"
+      },
+      "primary_store": {
+        "commit_required": true,
+        "field": "SliderPresentation.api_rest",
+        "owner": "MySQL"
+      }
+    },
+    "pyramid_mapping": [
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R01",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R01"
+          }
+        ],
+        "id": "MAP-R01",
+        "target_id": "R01",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R02",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R02"
+          }
+        ],
+        "id": "MAP-R02",
+        "target_id": "R02",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R03",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R03"
+          }
+        ],
+        "id": "MAP-R03",
+        "target_id": "R03",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R04",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R04"
+          }
+        ],
+        "id": "MAP-R04",
+        "target_id": "R04",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R05",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "R05"
+          }
+        ],
+        "id": "MAP-R05",
+        "target_id": "R05",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R06",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "R06"
+          }
+        ],
+        "id": "MAP-R06",
+        "target_id": "R06",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R07",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "R07"
+          }
+        ],
+        "id": "MAP-R07",
+        "target_id": "R07",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R08",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "R08"
+          }
+        ],
+        "id": "MAP-R08",
+        "target_id": "R08",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R09",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R09"
+          }
+        ],
+        "id": "MAP-R09",
+        "target_id": "R09",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R10",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R10"
+          }
+        ],
+        "id": "MAP-R10",
+        "target_id": "R10",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R11",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R11"
+          }
+        ],
+        "id": "MAP-R11",
+        "target_id": "R11",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R12",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R12"
+          }
+        ],
+        "id": "MAP-R12",
+        "target_id": "R12",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-R13",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "R13"
+          }
+        ],
+        "id": "MAP-R13",
+        "target_id": "R13",
+        "target_type": "RULE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B01",
+            "layer": "unit",
+            "owner_layer": "unit",
+            "owner_target_id": "B01"
+          }
+        ],
+        "id": "MAP-B01",
+        "target_id": "B01",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B02",
+            "layer": "unit",
+            "owner_layer": "unit",
+            "owner_target_id": "B02"
+          }
+        ],
+        "id": "MAP-B02",
+        "target_id": "B02",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B03",
+            "layer": "unit",
+            "owner_layer": "unit",
+            "owner_target_id": "B03"
+          }
+        ],
+        "id": "MAP-B03",
+        "target_id": "B03",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B04",
+            "layer": "unit",
+            "owner_layer": "unit",
+            "owner_target_id": "B04"
+          }
+        ],
+        "id": "MAP-B04",
+        "target_id": "B04",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B05",
+            "layer": "unit",
+            "owner_layer": "unit",
+            "owner_target_id": "B05"
+          }
+        ],
+        "id": "MAP-B05",
+        "target_id": "B05",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B06",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "B06"
+          }
+        ],
+        "id": "MAP-B06",
+        "target_id": "B06",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B07",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "B07"
+          }
+        ],
+        "id": "MAP-B07",
+        "target_id": "B07",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B08",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "B08"
+          }
+        ],
+        "id": "MAP-B08",
+        "target_id": "B08",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B09",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "B09"
+          }
+        ],
+        "id": "MAP-B09",
+        "target_id": "B09",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B10",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "B10"
+          }
+        ],
+        "id": "MAP-B10",
+        "target_id": "B10",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B11",
+            "layer": "e2e",
+            "owner_layer": "e2e",
+            "owner_target_id": "B11"
+          }
+        ],
+        "id": "MAP-B11",
+        "target_id": "B11",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B12",
+            "layer": "e2e",
+            "owner_layer": "e2e",
+            "owner_target_id": "B12"
+          }
+        ],
+        "id": "MAP-B12",
+        "target_id": "B12",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B13",
+            "layer": "unit",
+            "owner_layer": "unit",
+            "owner_target_id": "B13"
+          }
+        ],
+        "id": "MAP-B13",
+        "target_id": "B13",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B14",
+            "layer": "unit",
+            "owner_layer": "unit",
+            "owner_target_id": "B14"
+          }
+        ],
+        "id": "MAP-B14",
+        "target_id": "B14",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B15",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "B15"
+          }
+        ],
+        "id": "MAP-B15",
+        "target_id": "B15",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B16",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "B16"
+          }
+        ],
+        "id": "MAP-B16",
+        "target_id": "B16",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-B17",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "B17"
+          }
+        ],
+        "id": "MAP-B17",
+        "target_id": "B17",
+        "target_type": "BRANCH"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S01",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S01"
+          }
+        ],
+        "id": "MAP-S01",
+        "target_id": "S01",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S02",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S02"
+          }
+        ],
+        "id": "MAP-S02",
+        "target_id": "S02",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S03",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S03"
+          }
+        ],
+        "id": "MAP-S03",
+        "target_id": "S03",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S04",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S04"
+          }
+        ],
+        "id": "MAP-S04",
+        "target_id": "S04",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S05",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S05"
+          }
+        ],
+        "id": "MAP-S05",
+        "target_id": "S05",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S06",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "S06"
+          }
+        ],
+        "id": "MAP-S06",
+        "target_id": "S06",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S07",
+            "layer": "api",
+            "owner_layer": "api",
+            "owner_target_id": "S07"
+          }
+        ],
+        "id": "MAP-S07",
+        "target_id": "S07",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S08",
+            "layer": "e2e",
+            "owner_layer": "e2e",
+            "owner_target_id": "S08"
+          }
+        ],
+        "id": "MAP-S08",
+        "target_id": "S08",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S09",
+            "layer": "e2e",
+            "owner_layer": "e2e",
+            "owner_target_id": "S09"
+          }
+        ],
+        "id": "MAP-S09",
+        "target_id": "S09",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S10",
+            "layer": "e2e",
+            "owner_layer": "e2e",
+            "owner_target_id": "S10"
+          }
+        ],
+        "id": "MAP-S10",
+        "target_id": "S10",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S11",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S11"
+          }
+        ],
+        "id": "MAP-S11",
+        "target_id": "S11",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S12",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S12"
+          }
+        ],
+        "id": "MAP-S12",
+        "target_id": "S12",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S13",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S13"
+          }
+        ],
+        "id": "MAP-S13",
+        "target_id": "S13",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S14",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S14"
+          }
+        ],
+        "id": "MAP-S14",
+        "target_id": "S14",
+        "target_type": "STATE"
+      },
+      {
+        "candidates": [
+          {
+            "credit": false,
+            "id": "TC-S15",
+            "layer": "component",
+            "owner_layer": "component",
+            "owner_target_id": "S15"
+          }
+        ],
+        "id": "MAP-S15",
+        "target_id": "S15",
+        "target_type": "STATE"
+      }
+    ],
+    "retry_model": {
+      "blocker": "NO_EXACT_RETRY_POLICY_OR_ATTEMPT_EVIDENCE",
+      "branches": [
+        "B13",
+        "B14"
+      ],
+      "nonretryable_classification": "UNKNOWN_NOT_INFERRED",
+      "policy_status": "UNKNOWN_NOT_INFERRED",
+      "retryable_classification": "UNKNOWN_NOT_INFERRED",
+      "risks": [
+        "RK08"
+      ],
+      "rules": [
+        "R11"
+      ],
+      "seams": [
+        "OBS05"
+      ],
+      "states": [
+        "S11",
+        "S12"
+      ]
+    },
+    "risks": [
+      {
+        "branch_refs": [
+          "B03"
+        ],
+        "id": "RK01",
+        "priority": "P1",
+        "risk": "no save trigger after no-history family operation",
+        "rule_refs": [
+          "R02"
+        ],
+        "seam_refs": [
+          "OBS01"
+        ],
+        "state_refs": [
+          "S03"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B03"
+        ],
+        "id": "RK02",
+        "priority": "P1",
+        "risk": "save payload omits or changes family",
+        "rule_refs": [
+          "R03"
+        ],
+        "seam_refs": [
+          "OBS02"
+        ],
+        "state_refs": [
+          "S04"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B08"
+        ],
+        "id": "RK03",
+        "priority": "P1",
+        "risk": "SET creates a new presentation instead of updating target",
+        "rule_refs": [
+          "R06"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S06"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B09"
+        ],
+        "id": "RK04",
+        "priority": "P1",
+        "risk": "DB commit succeeds but GET/access/readback differs",
+        "rule_refs": [
+          "R07"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S06"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B11"
+        ],
+        "id": "RK05",
+        "priority": "P1",
+        "risk": "IDB masks backend persistence result",
+        "rule_refs": [
+          "R09"
+        ],
+        "seam_refs": [
+          "OBS04"
+        ],
+        "state_refs": [
+          "S08"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B11"
+        ],
+        "id": "RK06",
+        "priority": "P1",
+        "risk": "repair/hydration normalizes or drops family",
+        "rule_refs": [
+          "R10"
+        ],
+        "seam_refs": [
+          "OBS04"
+        ],
+        "state_refs": [
+          "S09"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B11"
+        ],
+        "id": "RK07",
+        "priority": "P1",
+        "risk": "font loading race confuses visible rendering with stored value",
+        "rule_refs": [
+          "R10"
+        ],
+        "seam_refs": [
+          "OBS04"
+        ],
+        "state_refs": [
+          "S10"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B13"
+        ],
+        "id": "RK08",
+        "priority": "P1",
+        "risk": "unknown retry policy causes duplicate write, missed recovery or false persistence claim",
+        "rule_refs": [
+          "R11"
+        ],
+        "seam_refs": [
+          "OBS05"
+        ],
+        "state_refs": [
+          "S11"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B15"
+        ],
+        "id": "RK09",
+        "priority": "P1",
+        "risk": "stale IDB masks a successful MySQL commit during reopen",
+        "rule_refs": [
+          "R12"
+        ],
+        "seam_refs": [
+          "OBS06"
+        ],
+        "state_refs": [
+          "S14"
+        ]
+      },
+      {
+        "branch_refs": [
+          "B16"
+        ],
+        "id": "RK10",
+        "priority": "P1",
+        "risk": "unknown cache invalidation/fallback selects an unproven source",
+        "rule_refs": [
+          "R13"
+        ],
+        "seam_refs": [
+          "OBS07"
+        ],
+        "state_refs": [
+          "S08"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "algorithms": [
+          "ALG-01"
+        ],
+        "branch_refs": [
+          "B01"
+        ],
+        "edge_refs": [
+          "E01"
+        ],
+        "id": "R01",
+        "risk_refs": [
+          "RK02"
+        ],
+        "seam_refs": [
+          "OBS01"
+        ],
+        "state_refs": [
+          "S01",
+          "S02"
+        ],
+        "statement": "updateFont mutates only an existing textable item; otherwise it returns without mutation"
+      },
+      {
+        "algorithms": [
+          "ALG-01",
+          "ALG-02"
+        ],
+        "branch_refs": [
+          "B03"
+        ],
+        "edge_refs": [
+          "E01",
+          "E02"
+        ],
+        "id": "R02",
+        "risk_refs": [
+          "RK01"
+        ],
+        "seam_refs": [
+          "OBS01"
+        ],
+        "state_refs": [
+          "S02",
+          "S03"
+        ],
+        "statement": "in-memory mutation is not durable persistence and does not inherit credit from family-sync"
+      },
+      {
+        "algorithms": [
+          "ALG-03"
+        ],
+        "branch_refs": [
+          "B03"
+        ],
+        "edge_refs": [
+          "E03"
+        ],
+        "id": "R03",
+        "risk_refs": [
+          "RK02"
+        ],
+        "seam_refs": [
+          "OBS02"
+        ],
+        "state_refs": [
+          "S02",
+          "S04"
+        ],
+        "statement": "save payload reassembles current items into slide.items without an explicit fontFamily filter"
+      },
+      {
+        "algorithms": [
+          "ALG-03",
+          "ALG-04"
+        ],
+        "branch_refs": [
+          "B04",
+          "B05"
+        ],
+        "edge_refs": [
+          "E04"
+        ],
+        "id": "R04",
+        "risk_refs": [
+          "RK02"
+        ],
+        "seam_refs": [
+          "OBS02"
+        ],
+        "state_refs": [
+          "S04",
+          "S05"
+        ],
+        "statement": "save is skipped on /rest/preview and failed REST success does not establish persistence"
+      },
+      {
+        "algorithms": [
+          "ALG-05",
+          "ALG-06"
+        ],
+        "branch_refs": [
+          "B06",
+          "B07"
+        ],
+        "edge_refs": [
+          "E05"
+        ],
+        "id": "R05",
+        "risk_refs": [
+          "RK03"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S05",
+          "S06"
+        ],
+        "statement": "REST SET requires mode, id_pres, api, cover, authenticated user and colors length not greater than 13"
+      },
+      {
+        "algorithms": [
+          "ALG-06",
+          "ALG-07"
+        ],
+        "branch_refs": [
+          "B08"
+        ],
+        "edge_refs": [
+          "E05"
+        ],
+        "id": "R06",
+        "risk_refs": [
+          "RK03"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S05",
+          "S06"
+        ],
+        "statement": "accessible existing presentation updates api_rest and increments version; inaccessible or absent id creates a new presentation"
+      },
+      {
+        "algorithms": [
+          "ALG-06",
+          "ALG-07"
+        ],
+        "branch_refs": [
+          "B09"
+        ],
+        "edge_refs": [
+          "E05"
+        ],
+        "id": "R07",
+        "risk_refs": [
+          "RK04"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S05",
+          "S06"
+        ],
+        "statement": "MySQL commit is the primary durable write; Mongo version write failure is swallowed and is not persistence failure evidence"
+      },
+      {
+        "algorithms": [
+          "ALG-06"
+        ],
+        "branch_refs": [
+          "B10"
+        ],
+        "edge_refs": [
+          "E06"
+        ],
+        "id": "R08",
+        "risk_refs": [
+          "RK04"
+        ],
+        "seam_refs": [
+          "OBS03"
+        ],
+        "state_refs": [
+          "S06",
+          "S07"
+        ],
+        "statement": "GET access rules may return stored api_rest; image repair is non-equivalent to font persistence"
+      },
+      {
+        "algorithms": [
+          "ALG-08"
+        ],
+        "branch_refs": [
+          "B11",
+          "B12",
+          "B15",
+          "B16",
+          "B17"
+        ],
+        "edge_refs": [
+          "E07",
+          "E12",
+          "E13",
+          "E14",
+          "E15",
+          "E16",
+          "E17"
+        ],
+        "id": "R09",
+        "risk_refs": [
+          "RK05",
+          "RK09",
+          "RK10"
+        ],
+        "seam_refs": [
+          "OBS04",
+          "OBS06",
+          "OBS07"
+        ],
+        "state_refs": [
+          "S07",
+          "S08",
+          "S13",
+          "S14",
+          "S15"
+        ],
+        "statement": "reopen may choose IDB, backend or version before hydration, so backend commit alone does not prove reopened font state"
+      },
+      {
+        "algorithms": [
+          "ALG-08"
+        ],
+        "branch_refs": [
+          "B11"
+        ],
+        "edge_refs": [
+          "E08",
+          "E09"
+        ],
+        "id": "R10",
+        "risk_refs": [
+          "RK06",
+          "RK07"
+        ],
+        "seam_refs": [
+          "OBS04"
+        ],
+        "state_refs": [
+          "S08",
+          "S09",
+          "S10"
+        ],
+        "statement": "FONT_PERSISTED requires independent readback of the same eligible shape id and family after reopen"
+      },
+      {
+        "algorithms": [
+          "ALG-04",
+          "ALG-06"
+        ],
+        "branch_refs": [
+          "B13",
+          "B14"
+        ],
+        "edge_refs": [
+          "E10",
+          "E11"
+        ],
+        "id": "R11",
+        "risk_refs": [
+          "RK08"
+        ],
+        "seam_refs": [
+          "OBS05"
+        ],
+        "state_refs": [
+          "S11",
+          "S12"
+        ],
+        "statement": "retryable versus nonretryable SET failure policy is UNKNOWN_NOT_INFERRED; a retry needs independent policy and attempt evidence"
+      },
+      {
+        "algorithms": [
+          "ALG-08"
+        ],
+        "branch_refs": [
+          "B15"
+        ],
+        "edge_refs": [
+          "E12",
+          "E13",
+          "E14",
+          "E15"
+        ],
+        "id": "R12",
+        "risk_refs": [
+          "RK09"
+        ],
+        "seam_refs": [
+          "OBS06"
+        ],
+        "state_refs": [
+          "S13",
+          "S14",
+          "S15"
+        ],
+        "statement": "IDB freshness is explicitly fresh, stale or unknown; unknown freshness cannot establish durable readback"
+      },
+      {
+        "algorithms": [
+          "ALG-08"
+        ],
+        "branch_refs": [
+          "B16",
+          "B17"
+        ],
+        "edge_refs": [
+          "E16",
+          "E17"
+        ],
+        "id": "R13",
+        "risk_refs": [
+          "RK10"
+        ],
+        "seam_refs": [
+          "OBS07"
+        ],
+        "state_refs": [
+          "S08",
+          "S14",
+          "S15"
+        ],
+        "statement": "cache invalidation and backend/version fallback require decision evidence; IDB is never inferred as the default source"
+      }
+    ],
+    "semantic_binding_contract": {
+      "cache": {
+        "branch_refs": [
+          "B15",
+          "B16",
+          "B17"
+        ],
+        "edge_refs": [
+          "E12",
+          "E13",
+          "E14",
+          "E15",
+          "E16",
+          "E17"
+        ],
+        "mapping_refs": [
+          "MAP-S13",
+          "MAP-S14",
+          "MAP-S15",
+          "MAP-B15",
+          "MAP-B16",
+          "MAP-B17",
+          "MAP-R12",
+          "MAP-R13"
+        ],
+        "risk_refs": [
+          "RK09",
+          "RK10"
+        ],
+        "rule_refs": [
+          "R12",
+          "R13"
+        ],
+        "seam_refs": [
+          "OBS06",
+          "OBS07"
+        ],
+        "state_refs": [
+          "S13",
+          "S14",
+          "S15"
+        ]
+      },
+      "persistence": {
+        "algorithm_refs": [
+          "ALG-07"
+        ],
+        "branch_refs": [
+          "B11"
+        ],
+        "edge_refs": [
+          "E05",
+          "E06"
+        ],
+        "mapping_refs": [
+          "MAP-R06",
+          "MAP-R07",
+          "MAP-B11"
+        ],
+        "rule_refs": [
+          "R06",
+          "R07"
+        ]
+      },
+      "retry": {
+        "branch_refs": [
+          "B13",
+          "B14"
+        ],
+        "mapping_refs": [
+          "MAP-S11",
+          "MAP-S12",
+          "MAP-B13",
+          "MAP-B14",
+          "MAP-R11"
+        ],
+        "risk_refs": [
+          "RK08"
+        ],
+        "rule_refs": [
+          "R11"
+        ],
+        "seam_refs": [
+          "OBS05"
+        ],
+        "state_refs": [
+          "S11",
+          "S12"
+        ]
+      }
+    },
+    "side_effects": [
+      {
+        "effect": "in-memory item mutation and initFlag toggle",
+        "id": "SE01"
+      },
+      {
+        "effect": "save may clean IndexedDB after success",
+        "id": "SE02"
+      },
+      {
+        "effect": "DB version increment and api_rest/name/slides_num update or new row/link creation",
+        "id": "SE03"
+      },
+      {
+        "effect": "best-effort Mongo version write",
+        "id": "SE04"
+      },
+      {
+        "effect": "folder creation and possible template update",
+        "id": "SE05"
+      },
+      {
+        "effect": "load clears selection and replaces hydrated stores",
+        "id": "SE06"
+      }
+    ],
+    "states": [
+      {
+        "edge_refs": [
+          "E01"
+        ],
+        "id": "S01",
+        "kind": "ACCEPTED_FROM",
+        "name": "SHAPE_SELECTED"
+      },
+      {
+        "edge_refs": [
+          "E01",
+          "E02",
+          "E03"
+        ],
+        "id": "S02",
+        "kind": "CURRENT_TRANSIENT",
+        "name": "FONT_CHANGED_IN_MEMORY"
+      },
+      {
+        "edge_refs": [
+          "E02"
+        ],
+        "id": "S03",
+        "kind": "CURRENT_POSSIBLE",
+        "name": "SAVE_NOT_INVOKED"
+      },
+      {
+        "edge_refs": [
+          "E03",
+          "E04"
+        ],
+        "id": "S04",
+        "kind": "CURRENT_CANDIDATE",
+        "name": "SAVE_PAYLOAD_ASSEMBLED"
+      },
+      {
+        "edge_refs": [
+          "E04",
+          "E05",
+          "E10"
+        ],
+        "id": "S05",
+        "kind": "CURRENT_CANDIDATE",
+        "name": "REST_SET_ACCEPTED"
+      },
+      {
+        "edge_refs": [
+          "E05",
+          "E06"
+        ],
+        "id": "S06",
+        "kind": "DURABLE_CANDIDATE",
+        "name": "API_REST_JSON_COMMITTED"
+      },
+      {
+        "edge_refs": [
+          "E06",
+          "E07",
+          "E12"
+        ],
+        "id": "S07",
+        "kind": "READBACK_CANDIDATE",
+        "name": "REST_GET_RETURNED"
+      },
+      {
+        "edge_refs": [
+          "E07",
+          "E08",
+          "E15",
+          "E16",
+          "E17"
+        ],
+        "id": "S08",
+        "kind": "IDB_BACKEND_VERSION_BRANCH",
+        "name": "HYDRATION_SOURCE_SELECTED"
+      },
+      {
+        "edge_refs": [
+          "E08",
+          "E09"
+        ],
+        "id": "S09",
+        "kind": "OBSERVABLE_CANDIDATE",
+        "name": "FONT_READ_BACK"
+      },
+      {
+        "edge_refs": [
+          "E09"
+        ],
+        "id": "S10",
+        "kind": "ACCEPTED_TO_NOT_RUNTIME_PROVEN",
+        "name": "FONT_PERSISTED"
+      },
+      {
+        "edge_refs": [
+          "E10",
+          "E11"
+        ],
+        "id": "S11",
+        "kind": "FAILURE_CANDIDATE",
+        "name": "SAVE_FAILED_RETRY_POLICY_UNKNOWN"
+      },
+      {
+        "edge_refs": [
+          "E11"
+        ],
+        "id": "S12",
+        "kind": "RECOVERY_UNKNOWN",
+        "name": "RETRY_ATTEMPT_UNPROVEN"
+      },
+      {
+        "edge_refs": [
+          "E12",
+          "E13",
+          "E14",
+          "E15"
+        ],
+        "id": "S13",
+        "kind": "SOURCE_SELECTION_UNKNOWN",
+        "name": "CACHE_FRESHNESS_UNKNOWN"
+      },
+      {
+        "edge_refs": [
+          "E13",
+          "E16"
+        ],
+        "id": "S14",
+        "kind": "IDB_STALE_CANDIDATE",
+        "name": "CACHE_STALE_CANDIDATE"
+      },
+      {
+        "edge_refs": [
+          "E14",
+          "E17"
+        ],
+        "id": "S15",
+        "kind": "IDB_FRESH_CANDIDATE",
+        "name": "CACHE_FRESH_CANDIDATE"
+      }
+    ],
+    "typed_reference_graph_v1": {
+      "node_keys": [
+        "ALGORITHM:ALG-01",
+        "ALGORITHM:ALG-02",
+        "ALGORITHM:ALG-03",
+        "ALGORITHM:ALG-04",
+        "ALGORITHM:ALG-05",
+        "ALGORITHM:ALG-06",
+        "ALGORITHM:ALG-07",
+        "ALGORITHM:ALG-08",
+        "BRANCH:B01",
+        "BRANCH:B02",
+        "BRANCH:B03",
+        "BRANCH:B04",
+        "BRANCH:B05",
+        "BRANCH:B06",
+        "BRANCH:B07",
+        "BRANCH:B08",
+        "BRANCH:B09",
+        "BRANCH:B10",
+        "BRANCH:B11",
+        "BRANCH:B12",
+        "BRANCH:B13",
+        "BRANCH:B14",
+        "BRANCH:B15",
+        "BRANCH:B16",
+        "BRANCH:B17",
+        "CANDIDATE:TC-B01",
+        "CANDIDATE:TC-B02",
+        "CANDIDATE:TC-B03",
+        "CANDIDATE:TC-B04",
+        "CANDIDATE:TC-B05",
+        "CANDIDATE:TC-B06",
+        "CANDIDATE:TC-B07",
+        "CANDIDATE:TC-B08",
+        "CANDIDATE:TC-B09",
+        "CANDIDATE:TC-B10",
+        "CANDIDATE:TC-B11",
+        "CANDIDATE:TC-B12",
+        "CANDIDATE:TC-B13",
+        "CANDIDATE:TC-B14",
+        "CANDIDATE:TC-B15",
+        "CANDIDATE:TC-B16",
+        "CANDIDATE:TC-B17",
+        "CANDIDATE:TC-R01",
+        "CANDIDATE:TC-R02",
+        "CANDIDATE:TC-R03",
+        "CANDIDATE:TC-R04",
+        "CANDIDATE:TC-R05",
+        "CANDIDATE:TC-R06",
+        "CANDIDATE:TC-R07",
+        "CANDIDATE:TC-R08",
+        "CANDIDATE:TC-R09",
+        "CANDIDATE:TC-R10",
+        "CANDIDATE:TC-R11",
+        "CANDIDATE:TC-R12",
+        "CANDIDATE:TC-R13",
+        "CANDIDATE:TC-S01",
+        "CANDIDATE:TC-S02",
+        "CANDIDATE:TC-S03",
+        "CANDIDATE:TC-S04",
+        "CANDIDATE:TC-S05",
+        "CANDIDATE:TC-S06",
+        "CANDIDATE:TC-S07",
+        "CANDIDATE:TC-S08",
+        "CANDIDATE:TC-S09",
+        "CANDIDATE:TC-S10",
+        "CANDIDATE:TC-S11",
+        "CANDIDATE:TC-S12",
+        "CANDIDATE:TC-S13",
+        "CANDIDATE:TC-S14",
+        "CANDIDATE:TC-S15",
+        "EDGE:E01",
+        "EDGE:E02",
+        "EDGE:E03",
+        "EDGE:E04",
+        "EDGE:E05",
+        "EDGE:E06",
+        "EDGE:E07",
+        "EDGE:E08",
+        "EDGE:E09",
+        "EDGE:E10",
+        "EDGE:E11",
+        "EDGE:E12",
+        "EDGE:E13",
+        "EDGE:E14",
+        "EDGE:E15",
+        "EDGE:E16",
+        "EDGE:E17",
+        "MAPPING:MAP-B01",
+        "MAPPING:MAP-B02",
+        "MAPPING:MAP-B03",
+        "MAPPING:MAP-B04",
+        "MAPPING:MAP-B05",
+        "MAPPING:MAP-B06",
+        "MAPPING:MAP-B07",
+        "MAPPING:MAP-B08",
+        "MAPPING:MAP-B09",
+        "MAPPING:MAP-B10",
+        "MAPPING:MAP-B11",
+        "MAPPING:MAP-B12",
+        "MAPPING:MAP-B13",
+        "MAPPING:MAP-B14",
+        "MAPPING:MAP-B15",
+        "MAPPING:MAP-B16",
+        "MAPPING:MAP-B17",
+        "MAPPING:MAP-R01",
+        "MAPPING:MAP-R02",
+        "MAPPING:MAP-R03",
+        "MAPPING:MAP-R04",
+        "MAPPING:MAP-R05",
+        "MAPPING:MAP-R06",
+        "MAPPING:MAP-R07",
+        "MAPPING:MAP-R08",
+        "MAPPING:MAP-R09",
+        "MAPPING:MAP-R10",
+        "MAPPING:MAP-R11",
+        "MAPPING:MAP-R12",
+        "MAPPING:MAP-R13",
+        "MAPPING:MAP-S01",
+        "MAPPING:MAP-S02",
+        "MAPPING:MAP-S03",
+        "MAPPING:MAP-S04",
+        "MAPPING:MAP-S05",
+        "MAPPING:MAP-S06",
+        "MAPPING:MAP-S07",
+        "MAPPING:MAP-S08",
+        "MAPPING:MAP-S09",
+        "MAPPING:MAP-S10",
+        "MAPPING:MAP-S11",
+        "MAPPING:MAP-S12",
+        "MAPPING:MAP-S13",
+        "MAPPING:MAP-S14",
+        "MAPPING:MAP-S15",
+        "RISK:RK01",
+        "RISK:RK02",
+        "RISK:RK03",
+        "RISK:RK04",
+        "RISK:RK05",
+        "RISK:RK06",
+        "RISK:RK07",
+        "RISK:RK08",
+        "RISK:RK09",
+        "RISK:RK10",
+        "RULE:R01",
+        "RULE:R02",
+        "RULE:R03",
+        "RULE:R04",
+        "RULE:R05",
+        "RULE:R06",
+        "RULE:R07",
+        "RULE:R08",
+        "RULE:R09",
+        "RULE:R10",
+        "RULE:R11",
+        "RULE:R12",
+        "RULE:R13",
+        "SEAM:OBS01",
+        "SEAM:OBS02",
+        "SEAM:OBS03",
+        "SEAM:OBS04",
+        "SEAM:OBS05",
+        "SEAM:OBS06",
+        "SEAM:OBS07",
+        "STATE:S01",
+        "STATE:S02",
+        "STATE:S03",
+        "STATE:S04",
+        "STATE:S05",
+        "STATE:S06",
+        "STATE:S07",
+        "STATE:S08",
+        "STATE:S09",
+        "STATE:S10",
+        "STATE:S11",
+        "STATE:S12",
+        "STATE:S13",
+        "STATE:S14",
+        "STATE:S15"
+      ],
+      "references": [
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B01",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B01",
+          "target_key": "RULE:R01"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B01",
+          "target_key": "SEAM:OBS01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B01",
+          "target_key": "STATE:S01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B01",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B02",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B02",
+          "target_key": "RULE:R01"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B02",
+          "target_key": "SEAM:OBS01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B02",
+          "target_key": "STATE:S01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B02",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B03",
+          "target_key": "RISK:RK01"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B03",
+          "target_key": "RULE:R02"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B03",
+          "target_key": "SEAM:OBS01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B03",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B03",
+          "target_key": "STATE:S03"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B04",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B04",
+          "target_key": "RULE:R04"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B04",
+          "target_key": "SEAM:OBS02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B04",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B04",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B05",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B05",
+          "target_key": "RULE:R04"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B05",
+          "target_key": "SEAM:OBS02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B05",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B05",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B06",
+          "target_key": "RISK:RK03"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B06",
+          "target_key": "RULE:R05"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B06",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B06",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B06",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B07",
+          "target_key": "RISK:RK03"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B07",
+          "target_key": "RULE:R05"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B07",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B07",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B07",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B08",
+          "target_key": "RISK:RK03"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B08",
+          "target_key": "RULE:R06"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B08",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B08",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B08",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B09",
+          "target_key": "RISK:RK04"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B09",
+          "target_key": "RULE:R07"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B09",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B09",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B09",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B10",
+          "target_key": "RISK:RK04"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B10",
+          "target_key": "RULE:R08"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B10",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B10",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B10",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "RISK:RK05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "RULE:R09"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "SEAM:OBS04"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B11",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "RISK:RK05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "RULE:R09"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "SEAM:OBS04"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B12",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B13",
+          "target_key": "RISK:RK08"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B13",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B13",
+          "target_key": "SEAM:OBS05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B13",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B13",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B14",
+          "target_key": "RISK:RK08"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B14",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B14",
+          "target_key": "SEAM:OBS05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B14",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B14",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B15",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B15",
+          "target_key": "RULE:R12"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B15",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B15",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B15",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B15",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B16",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B16",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B16",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B16",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B16",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B16",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "BRANCH:B17",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "BRANCH:B17",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "BRANCH:B17",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B17",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B17",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "BRANCH:B17",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B01",
+          "target_key": "MAPPING:MAP-B01"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B01",
+          "target_key": "BRANCH:B01"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B02",
+          "target_key": "MAPPING:MAP-B02"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B02",
+          "target_key": "BRANCH:B02"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B03",
+          "target_key": "MAPPING:MAP-B03"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B03",
+          "target_key": "BRANCH:B03"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B04",
+          "target_key": "MAPPING:MAP-B04"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B04",
+          "target_key": "BRANCH:B04"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B05",
+          "target_key": "MAPPING:MAP-B05"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B05",
+          "target_key": "BRANCH:B05"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B06",
+          "target_key": "MAPPING:MAP-B06"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B06",
+          "target_key": "BRANCH:B06"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B07",
+          "target_key": "MAPPING:MAP-B07"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B07",
+          "target_key": "BRANCH:B07"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B08",
+          "target_key": "MAPPING:MAP-B08"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B08",
+          "target_key": "BRANCH:B08"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B09",
+          "target_key": "MAPPING:MAP-B09"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B09",
+          "target_key": "BRANCH:B09"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B10",
+          "target_key": "MAPPING:MAP-B10"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B10",
+          "target_key": "BRANCH:B10"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B11",
+          "target_key": "MAPPING:MAP-B11"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B11",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B12",
+          "target_key": "MAPPING:MAP-B12"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B12",
+          "target_key": "BRANCH:B12"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B13",
+          "target_key": "MAPPING:MAP-B13"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B13",
+          "target_key": "BRANCH:B13"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B14",
+          "target_key": "MAPPING:MAP-B14"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B14",
+          "target_key": "BRANCH:B14"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B15",
+          "target_key": "MAPPING:MAP-B15"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B15",
+          "target_key": "BRANCH:B15"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B16",
+          "target_key": "MAPPING:MAP-B16"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B16",
+          "target_key": "BRANCH:B16"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-B17",
+          "target_key": "MAPPING:MAP-B17"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-B17",
+          "target_key": "BRANCH:B17"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R01",
+          "target_key": "MAPPING:MAP-R01"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R01",
+          "target_key": "RULE:R01"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R02",
+          "target_key": "MAPPING:MAP-R02"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R02",
+          "target_key": "RULE:R02"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R03",
+          "target_key": "MAPPING:MAP-R03"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R03",
+          "target_key": "RULE:R03"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R04",
+          "target_key": "MAPPING:MAP-R04"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R04",
+          "target_key": "RULE:R04"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R05",
+          "target_key": "MAPPING:MAP-R05"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R05",
+          "target_key": "RULE:R05"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R06",
+          "target_key": "MAPPING:MAP-R06"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R06",
+          "target_key": "RULE:R06"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R07",
+          "target_key": "MAPPING:MAP-R07"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R07",
+          "target_key": "RULE:R07"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R08",
+          "target_key": "MAPPING:MAP-R08"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R08",
+          "target_key": "RULE:R08"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R09",
+          "target_key": "MAPPING:MAP-R09"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R09",
+          "target_key": "RULE:R09"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R10",
+          "target_key": "MAPPING:MAP-R10"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R10",
+          "target_key": "RULE:R10"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R11",
+          "target_key": "MAPPING:MAP-R11"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R11",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R12",
+          "target_key": "MAPPING:MAP-R12"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R12",
+          "target_key": "RULE:R12"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-R13",
+          "target_key": "MAPPING:MAP-R13"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-R13",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S01",
+          "target_key": "MAPPING:MAP-S01"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S01",
+          "target_key": "STATE:S01"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S02",
+          "target_key": "MAPPING:MAP-S02"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S02",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S03",
+          "target_key": "MAPPING:MAP-S03"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S03",
+          "target_key": "STATE:S03"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S04",
+          "target_key": "MAPPING:MAP-S04"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S04",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S05",
+          "target_key": "MAPPING:MAP-S05"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S05",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S06",
+          "target_key": "MAPPING:MAP-S06"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S06",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S07",
+          "target_key": "MAPPING:MAP-S07"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S07",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S08",
+          "target_key": "MAPPING:MAP-S08"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S08",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S09",
+          "target_key": "MAPPING:MAP-S09"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S09",
+          "target_key": "STATE:S09"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S10",
+          "target_key": "MAPPING:MAP-S10"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S10",
+          "target_key": "STATE:S10"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S11",
+          "target_key": "MAPPING:MAP-S11"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S11",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S12",
+          "target_key": "MAPPING:MAP-S12"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S12",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S13",
+          "target_key": "MAPPING:MAP-S13"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S13",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S14",
+          "target_key": "MAPPING:MAP-S14"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S14",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "owner_mapping",
+          "owner_key": "CANDIDATE:TC-S15",
+          "target_key": "MAPPING:MAP-S15"
+        },
+        {
+          "field": "owner_target_id",
+          "owner_key": "CANDIDATE:TC-S15",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "branches",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "BRANCH:B15"
+        },
+        {
+          "field": "branches",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "BRANCH:B16"
+        },
+        {
+          "field": "branches",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "BRANCH:B17"
+        },
+        {
+          "field": "risks",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "risks",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "rules",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "RULE:R12"
+        },
+        {
+          "field": "rules",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "seams",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "seams",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "states",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "states",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "states",
+          "owner_key": "CONTRACT:cache_freshness_model",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "branches",
+          "owner_key": "CONTRACT:retry_model",
+          "target_key": "BRANCH:B13"
+        },
+        {
+          "field": "branches",
+          "owner_key": "CONTRACT:retry_model",
+          "target_key": "BRANCH:B14"
+        },
+        {
+          "field": "risks",
+          "owner_key": "CONTRACT:retry_model",
+          "target_key": "RISK:RK08"
+        },
+        {
+          "field": "rules",
+          "owner_key": "CONTRACT:retry_model",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "seams",
+          "owner_key": "CONTRACT:retry_model",
+          "target_key": "SEAM:OBS05"
+        },
+        {
+          "field": "states",
+          "owner_key": "CONTRACT:retry_model",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "states",
+          "owner_key": "CONTRACT:retry_model",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "BRANCH:B15"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "BRANCH:B16"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "BRANCH:B17"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "EDGE:E12"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "EDGE:E13"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "EDGE:E14"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "EDGE:E15"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "EDGE:E16"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "EDGE:E17"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-B15"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-B16"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-B17"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-R12"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-R13"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-S13"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-S14"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "MAPPING:MAP-S15"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "RULE:R12"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.cache",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "algorithm_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "ALGORITHM:ALG-07"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "EDGE:E05"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "EDGE:E06"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "MAPPING:MAP-B11"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "MAPPING:MAP-R06"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "MAPPING:MAP-R07"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "RULE:R06"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.persistence",
+          "target_key": "RULE:R07"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "BRANCH:B13"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "BRANCH:B14"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "MAPPING:MAP-B13"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "MAPPING:MAP-B14"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "MAPPING:MAP-R11"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "MAPPING:MAP-S11"
+        },
+        {
+          "field": "mapping_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "MAPPING:MAP-S12"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "RISK:RK08"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "SEAM:OBS05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "CONTRACT:semantic_binding_contract.retry",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E01",
+          "target_key": "ALGORITHM:ALG-01"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E01",
+          "target_key": "STATE:S01"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E01",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E02",
+          "target_key": "ALGORITHM:ALG-02"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E02",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E02",
+          "target_key": "STATE:S03"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E03",
+          "target_key": "ALGORITHM:ALG-03"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E03",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E03",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E04",
+          "target_key": "ALGORITHM:ALG-04"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E04",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E04",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E05",
+          "target_key": "ALGORITHM:ALG-05"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E05",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E05",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E06",
+          "target_key": "ALGORITHM:ALG-06"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E06",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E06",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E07",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E07",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E07",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E08",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E08",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E08",
+          "target_key": "STATE:S09"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E09",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E09",
+          "target_key": "STATE:S09"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E09",
+          "target_key": "STATE:S10"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E10",
+          "target_key": "ALGORITHM:ALG-04"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E10",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E10",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E11",
+          "target_key": "ALGORITHM:ALG-04"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E11",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E11",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E12",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E12",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E12",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E13",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E13",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E13",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E14",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E14",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E14",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E15",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E15",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E15",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E16",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E16",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E16",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "algorithm",
+          "owner_key": "EDGE:E17",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "from",
+          "owner_key": "EDGE:E17",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "to",
+          "owner_key": "EDGE:E17",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B01",
+          "target_key": "BRANCH:B01"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B02",
+          "target_key": "BRANCH:B02"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B03",
+          "target_key": "BRANCH:B03"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B04",
+          "target_key": "BRANCH:B04"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B05",
+          "target_key": "BRANCH:B05"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B06",
+          "target_key": "BRANCH:B06"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B07",
+          "target_key": "BRANCH:B07"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B08",
+          "target_key": "BRANCH:B08"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B09",
+          "target_key": "BRANCH:B09"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B10",
+          "target_key": "BRANCH:B10"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B11",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B12",
+          "target_key": "BRANCH:B12"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B13",
+          "target_key": "BRANCH:B13"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B14",
+          "target_key": "BRANCH:B14"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B15",
+          "target_key": "BRANCH:B15"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B16",
+          "target_key": "BRANCH:B16"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-B17",
+          "target_key": "BRANCH:B17"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R01",
+          "target_key": "RULE:R01"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R02",
+          "target_key": "RULE:R02"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R03",
+          "target_key": "RULE:R03"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R04",
+          "target_key": "RULE:R04"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R05",
+          "target_key": "RULE:R05"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R06",
+          "target_key": "RULE:R06"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R07",
+          "target_key": "RULE:R07"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R08",
+          "target_key": "RULE:R08"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R09",
+          "target_key": "RULE:R09"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R10",
+          "target_key": "RULE:R10"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R11",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R12",
+          "target_key": "RULE:R12"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-R13",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S01",
+          "target_key": "STATE:S01"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S02",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S03",
+          "target_key": "STATE:S03"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S04",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S05",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S06",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S07",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S08",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S09",
+          "target_key": "STATE:S09"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S10",
+          "target_key": "STATE:S10"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S11",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S12",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S13",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S14",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "target_id",
+          "owner_key": "MAPPING:MAP-S15",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK01",
+          "target_key": "BRANCH:B03"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK01",
+          "target_key": "RULE:R02"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK01",
+          "target_key": "SEAM:OBS01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK01",
+          "target_key": "STATE:S03"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK02",
+          "target_key": "BRANCH:B03"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK02",
+          "target_key": "RULE:R03"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK02",
+          "target_key": "SEAM:OBS02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK02",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK03",
+          "target_key": "BRANCH:B08"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK03",
+          "target_key": "RULE:R06"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK03",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK03",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK04",
+          "target_key": "BRANCH:B09"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK04",
+          "target_key": "RULE:R07"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK04",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK04",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK05",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK05",
+          "target_key": "RULE:R09"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK05",
+          "target_key": "SEAM:OBS04"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK05",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK06",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK06",
+          "target_key": "RULE:R10"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK06",
+          "target_key": "SEAM:OBS04"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK06",
+          "target_key": "STATE:S09"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK07",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK07",
+          "target_key": "RULE:R10"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK07",
+          "target_key": "SEAM:OBS04"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK07",
+          "target_key": "STATE:S10"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK08",
+          "target_key": "BRANCH:B13"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK08",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK08",
+          "target_key": "SEAM:OBS05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK08",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK09",
+          "target_key": "BRANCH:B15"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK09",
+          "target_key": "RULE:R12"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK09",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK09",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RISK:RK10",
+          "target_key": "BRANCH:B16"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "RISK:RK10",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RISK:RK10",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RISK:RK10",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R01",
+          "target_key": "ALGORITHM:ALG-01"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R01",
+          "target_key": "BRANCH:B01"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R01",
+          "target_key": "EDGE:E01"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R01",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R01",
+          "target_key": "SEAM:OBS01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R01",
+          "target_key": "STATE:S01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R01",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R02",
+          "target_key": "ALGORITHM:ALG-01"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R02",
+          "target_key": "ALGORITHM:ALG-02"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R02",
+          "target_key": "BRANCH:B03"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R02",
+          "target_key": "EDGE:E01"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R02",
+          "target_key": "EDGE:E02"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R02",
+          "target_key": "RISK:RK01"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R02",
+          "target_key": "SEAM:OBS01"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R02",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R02",
+          "target_key": "STATE:S03"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R03",
+          "target_key": "ALGORITHM:ALG-03"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R03",
+          "target_key": "BRANCH:B03"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R03",
+          "target_key": "EDGE:E03"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R03",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R03",
+          "target_key": "SEAM:OBS02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R03",
+          "target_key": "STATE:S02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R03",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R04",
+          "target_key": "ALGORITHM:ALG-03"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R04",
+          "target_key": "ALGORITHM:ALG-04"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R04",
+          "target_key": "BRANCH:B04"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R04",
+          "target_key": "BRANCH:B05"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R04",
+          "target_key": "EDGE:E04"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R04",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R04",
+          "target_key": "SEAM:OBS02"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R04",
+          "target_key": "STATE:S04"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R04",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R05",
+          "target_key": "ALGORITHM:ALG-05"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R05",
+          "target_key": "ALGORITHM:ALG-06"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R05",
+          "target_key": "BRANCH:B06"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R05",
+          "target_key": "BRANCH:B07"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R05",
+          "target_key": "EDGE:E05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R05",
+          "target_key": "RISK:RK03"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R05",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R05",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R05",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R06",
+          "target_key": "ALGORITHM:ALG-06"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R06",
+          "target_key": "ALGORITHM:ALG-07"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R06",
+          "target_key": "BRANCH:B08"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R06",
+          "target_key": "EDGE:E05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R06",
+          "target_key": "RISK:RK03"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R06",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R06",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R06",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R07",
+          "target_key": "ALGORITHM:ALG-06"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R07",
+          "target_key": "ALGORITHM:ALG-07"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R07",
+          "target_key": "BRANCH:B09"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R07",
+          "target_key": "EDGE:E05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R07",
+          "target_key": "RISK:RK04"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R07",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R07",
+          "target_key": "STATE:S05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R07",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R08",
+          "target_key": "ALGORITHM:ALG-06"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R08",
+          "target_key": "BRANCH:B10"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R08",
+          "target_key": "EDGE:E06"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R08",
+          "target_key": "RISK:RK04"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R08",
+          "target_key": "SEAM:OBS03"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R08",
+          "target_key": "STATE:S06"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R08",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R09",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "BRANCH:B12"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "BRANCH:B15"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "BRANCH:B16"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "BRANCH:B17"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "EDGE:E07"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "EDGE:E12"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "EDGE:E13"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "EDGE:E14"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "EDGE:E15"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "EDGE:E16"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "EDGE:E17"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "RISK:RK05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "SEAM:OBS04"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "STATE:S07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R09",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R10",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "BRANCH:B11"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "EDGE:E08"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "EDGE:E09"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "RISK:RK06"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "RISK:RK07"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "SEAM:OBS04"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "STATE:S09"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R10",
+          "target_key": "STATE:S10"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R11",
+          "target_key": "ALGORITHM:ALG-04"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R11",
+          "target_key": "ALGORITHM:ALG-06"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "BRANCH:B13"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "BRANCH:B14"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "EDGE:E10"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "EDGE:E11"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "RISK:RK08"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "SEAM:OBS05"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "STATE:S11"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R11",
+          "target_key": "STATE:S12"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R12",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "BRANCH:B15"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "EDGE:E12"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "EDGE:E13"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "EDGE:E14"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "EDGE:E15"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "SEAM:OBS06"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "STATE:S13"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R12",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "algorithms",
+          "owner_key": "RULE:R13",
+          "target_key": "ALGORITHM:ALG-08"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "BRANCH:B16"
+        },
+        {
+          "field": "branch_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "BRANCH:B17"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "EDGE:E16"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "EDGE:E17"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "seam_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "SEAM:OBS07"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "STATE:S08"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "STATE:S14"
+        },
+        {
+          "field": "state_refs",
+          "owner_key": "RULE:R13",
+          "target_key": "STATE:S15"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS01",
+          "target_key": "RISK:RK01"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS01",
+          "target_key": "RULE:R02"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS02",
+          "target_key": "RISK:RK02"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS02",
+          "target_key": "RULE:R03"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS03",
+          "target_key": "RISK:RK03"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS03",
+          "target_key": "RISK:RK04"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS03",
+          "target_key": "RULE:R06"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS03",
+          "target_key": "RULE:R07"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS04",
+          "target_key": "RISK:RK05"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS04",
+          "target_key": "RISK:RK06"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS04",
+          "target_key": "RISK:RK07"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS04",
+          "target_key": "RULE:R09"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS04",
+          "target_key": "RULE:R10"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS05",
+          "target_key": "RISK:RK08"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS05",
+          "target_key": "RULE:R11"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS06",
+          "target_key": "RISK:RK09"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS06",
+          "target_key": "RULE:R12"
+        },
+        {
+          "field": "risk_refs",
+          "owner_key": "SEAM:OBS07",
+          "target_key": "RISK:RK10"
+        },
+        {
+          "field": "rule_refs",
+          "owner_key": "SEAM:OBS07",
+          "target_key": "RULE:R13"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S01",
+          "target_key": "EDGE:E01"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S02",
+          "target_key": "EDGE:E01"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S02",
+          "target_key": "EDGE:E02"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S02",
+          "target_key": "EDGE:E03"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S03",
+          "target_key": "EDGE:E02"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S04",
+          "target_key": "EDGE:E03"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S04",
+          "target_key": "EDGE:E04"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S05",
+          "target_key": "EDGE:E04"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S05",
+          "target_key": "EDGE:E05"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S05",
+          "target_key": "EDGE:E10"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S06",
+          "target_key": "EDGE:E05"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S06",
+          "target_key": "EDGE:E06"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S07",
+          "target_key": "EDGE:E06"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S07",
+          "target_key": "EDGE:E07"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S07",
+          "target_key": "EDGE:E12"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S08",
+          "target_key": "EDGE:E07"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S08",
+          "target_key": "EDGE:E08"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S08",
+          "target_key": "EDGE:E15"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S08",
+          "target_key": "EDGE:E16"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S08",
+          "target_key": "EDGE:E17"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S09",
+          "target_key": "EDGE:E08"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S09",
+          "target_key": "EDGE:E09"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S10",
+          "target_key": "EDGE:E09"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S11",
+          "target_key": "EDGE:E10"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S11",
+          "target_key": "EDGE:E11"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S12",
+          "target_key": "EDGE:E11"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S13",
+          "target_key": "EDGE:E12"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S13",
+          "target_key": "EDGE:E13"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S13",
+          "target_key": "EDGE:E14"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S13",
+          "target_key": "EDGE:E15"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S14",
+          "target_key": "EDGE:E13"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S14",
+          "target_key": "EDGE:E16"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S15",
+          "target_key": "EDGE:E14"
+        },
+        {
+          "field": "edge_refs",
+          "owner_key": "STATE:S15",
+          "target_key": "EDGE:E17"
+        }
+      ]
+    },
+    "unknowns": [
+      {
+        "id": "U01",
+        "question": "which explicit save trigger follows the current font-family callback",
+        "status": "UNKNOWN_NOT_INFERRED"
+      },
+      {
+        "id": "U02",
+        "question": "whether current FontFamilyOption no-history group operation schedules persistence",
+        "status": "UNKNOWN_NOT_INFERRED"
+      },
+      {
+        "id": "U03",
+        "question": "which source wins on the target reopen run",
+        "status": "UNKNOWN_NOT_INFERRED"
+      },
+      {
+        "id": "U04",
+        "question": "whether repair/hydration preserves exact family for the selected shape at runtime",
+        "status": "UNKNOWN_NOT_INFERRED"
+      },
+      {
+        "id": "U05",
+        "question": "PowerPoint parity",
+        "status": "UNKNOWN_NOT_INFERRED"
+      },
+      {
+        "id": "U06",
+        "question": "retryable versus nonretryable SET failure policy and attempt count",
+        "status": "UNKNOWN_NOT_INFERRED"
+      },
+      {
+        "id": "U07",
+        "question": "IDB freshness, invalidation and fallback decision on target reopen",
+        "status": "UNKNOWN_NOT_INFERRED"
+      }
+    ]
+  },
+  "metrics": {
+    "automation": {
+      "current": 3,
+      "delta": 0,
+      "total": 12
+    },
+    "oracle_provenance": {
+      "current": 103,
+      "delta": 0,
+      "total": 171
+    },
+    "product": {
+      "current": 0,
+      "delta": 0,
+      "total": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "current": 5,
+      "delta": 0,
+      "total": 29
+    }
+  },
+  "selector": {
+    "accepted_record_pointer": "/rows/EF-SHAPE-FONT-PERSISTENCE-001/accepted_record",
+    "accepted_record_sha256": "aecfdd28a000054c71b2e3755a6cd70e99cc3a318fa7d5f76ea63a6283c4d793",
+    "basis_commit": "b917ca13664f850fd08fe2ab9a85c072853b84ed",
+    "predecessor": "EF-SHAPE-FONT-FAMILY-SYNC-001",
+    "result": "SELECTED_NEXT_REAL_ACCEPTED_UNRESOLVED_P1",
+    "selected": "EF-SHAPE-FONT-PERSISTENCE-001",
+    "successor": "EF-SHAPE-FONT-WEIGHT-SYNC-001"
+  }
+}

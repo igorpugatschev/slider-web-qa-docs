@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_cases": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "credit_allowed": {
+            "type": "boolean"
+          },
+          "expected_evidence": {
+            "type": "string"
+          },
+          "product_oracle_status": {
+            "type": "string"
+          },
+          "product_verdict_allowed": {
+            "type": "boolean"
+          },
+          "provenance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "credit_allowed",
+          "expected_evidence",
+          "product_oracle_status",
+          "product_verdict_allowed",
+          "provenance"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "parent_oracle_inheritance_allowed": {
+          "type": "boolean"
+        },
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "credit": {
+              "type": "integer"
+            },
+            "pass": {
+              "type": "boolean"
+            },
+            "verdict": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit",
+            "pass",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "product_verdict_issued": {
+          "type": "boolean"
+        },
+        "source_equivalence": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "parent_oracle_inheritance_allowed",
+        "product",
+        "product_verdict_issued",
+        "source_equivalence"
+      ],
+      "type": "object"
+    },
+    "current_surface": {
+      "additionalProperties": false,
+      "properties": {
+        "editor_v3": {
+          "type": "object"
+        },
+        "legacy_business_gate": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "editor_v3",
+        "legacy_business_gate"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "arbitration_sha256": {
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "type": "string"
+        },
+        "package_path": {
+          "type": "string"
+        },
+        "package_schema_sha256": {
+          "type": "string"
+        },
+        "results_sha256": {
+          "type": "string"
+        },
+        "validator_sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "arbitration_sha256",
+        "manifest_sha256",
+        "package_path",
+        "package_schema_sha256",
+        "results_sha256",
+        "validator_sha256"
+      ],
+      "type": "object"
+    },
+    "inventory": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "type": "string"
+        },
+        "preserved": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "classification",
+        "preserved"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "prohibitions": {
+      "additionalProperties": false,
+      "properties": {
+        "false_exact_mapping": {
+          "type": "string"
+        },
+        "legacy_business_gate_credit_for_v3": {
+          "type": "string"
+        },
+        "source_equivalence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "false_exact_mapping",
+        "legacy_business_gate_credit_for_v3",
+        "source_equivalence"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "accepted_cases",
+    "authority",
+    "current_surface",
+    "evidence",
+    "inventory",
+    "metrics",
+    "prohibitions",
+    "schema_version",
+    "status"
+  ],
+  "type": "object"
+}

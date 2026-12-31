@@ -1,0 +1,576 @@
+{
+  "$id": "urn:slider-ai:qa:ef-exp-002-current-surface-arbitration:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adjacent_exclusions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "behavior_pattern": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "behavior_pattern",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "arbitration": {
+      "additionalProperties": false,
+      "properties": {
+        "credit_allowed": {
+          "type": "boolean"
+        },
+        "default_surface": {
+          "type": "null"
+        },
+        "exact_mapping_allowed": {
+          "type": "boolean"
+        },
+        "product_oracle": {
+          "type": "string"
+        },
+        "product_verdict": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "scenario_oracle_inheritance": {
+          "type": "boolean"
+        },
+        "transition_disposition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "credit_allowed",
+        "default_surface",
+        "exact_mapping_allowed",
+        "product_oracle",
+        "product_verdict",
+        "result",
+        "scenario_oracle_inheritance",
+        "transition_disposition"
+      ],
+      "type": "object"
+    },
+    "artifact_kind": {
+      "type": "string"
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "authoritative_exact_case_id": {
+          "type": "string"
+        },
+        "authoritative_parent_id": {
+          "type": "string"
+        },
+        "behavior_id": {
+          "type": "string"
+        },
+        "case_authority": {
+          "type": "string"
+        },
+        "parent_oracle_status": {
+          "type": "string"
+        },
+        "source_index_pointer": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "authoritative_exact_case_id",
+        "authoritative_parent_id",
+        "behavior_id",
+        "case_authority",
+        "parent_oracle_status",
+        "source_index_pointer"
+      ],
+      "type": "object"
+    },
+    "behavior_id": {
+      "type": "string"
+    },
+    "context_gate_v1": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "type": "string"
+        },
+        "context7": {
+          "type": "string"
+        },
+        "direct_exact_reads": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "fragment": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "fragment",
+              "path",
+              "purpose"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "fallback_reason": {
+          "type": "null"
+        },
+        "indexed_evidence": {
+          "type": "string"
+        },
+        "receipt_set_sha256": {
+          "type": "string"
+        },
+        "receipts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "project": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string"
+              },
+              "symbol": {
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "id",
+              "project",
+              "query",
+              "result",
+              "symbol",
+              "tool"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "repositories": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "branch": {
+                "type": "string"
+              },
+              "git_sha": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "worktree": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "branch",
+              "git_sha",
+              "path",
+              "worktree"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "channel",
+        "context7",
+        "direct_exact_reads",
+        "fallback_reason",
+        "indexed_evidence",
+        "receipt_set_sha256",
+        "receipts",
+        "repositories"
+      ],
+      "type": "object"
+    },
+    "current_surface_candidates": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "independent_readback": {
+            "type": "string"
+          },
+          "mapping_eligibility": {
+            "type": "string"
+          },
+          "primary_layer": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "settlement": {
+            "type": "string"
+          },
+          "surface_id": {
+            "type": "string"
+          },
+          "symbols": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "transition": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "classification",
+          "entry",
+          "independent_readback",
+          "mapping_eligibility",
+          "primary_layer",
+          "repository",
+          "settlement",
+          "surface_id",
+          "symbols",
+          "transition",
+          "trigger"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "frozen_parent": {
+      "additionalProperties": false,
+      "properties": {
+        "behavior_id": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "design_status": {
+          "type": "string"
+        },
+        "exact_case_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "from_state": {
+          "type": "string"
+        },
+        "inventory_from_state": {
+          "type": "string"
+        },
+        "inventory_to_state": {
+          "type": "string"
+        },
+        "oracle_status": {
+          "type": "string"
+        },
+        "parent_id": {
+          "type": "string"
+        },
+        "to_state": {
+          "type": "string"
+        },
+        "transition_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "behavior_id",
+        "classification",
+        "design_status",
+        "exact_case_ids",
+        "from_state",
+        "inventory_from_state",
+        "inventory_to_state",
+        "oracle_status",
+        "parent_id",
+        "to_state",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "automation": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "type": "number"
+            },
+            "delta": {
+              "type": "number"
+            },
+            "denominator": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "oracle_provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "type": "number"
+            },
+            "delta": {
+              "type": "number"
+            },
+            "denominator": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "product_parity": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "type": "number"
+            },
+            "delta": {
+              "type": "number"
+            },
+            "denominator": {
+              "type": "number"
+            },
+            "verdict": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "denominator",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "runtime": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "type": "number"
+            },
+            "delta": {
+              "type": "number"
+            },
+            "denominator": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "automation",
+        "oracle_provenance",
+        "product_parity",
+        "runtime"
+      ],
+      "type": "object"
+    },
+    "non_equivalence": {
+      "additionalProperties": false,
+      "properties": {
+        "assertion": {
+          "type": "string"
+        },
+        "default_forbidden": {
+          "type": "boolean"
+        },
+        "inheritance_forbidden": {
+          "type": "boolean"
+        },
+        "pairwise_comparison_required_before_mapping": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "assertion",
+        "default_forbidden",
+        "inheritance_forbidden",
+        "pairwise_comparison_required_before_mapping"
+      ],
+      "type": "object"
+    },
+    "proposed_nested_case": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "credit_allowed": {
+          "type": "boolean"
+        },
+        "exact_mapping_allowed": {
+          "type": "boolean"
+        },
+        "primary_layer": {
+          "type": "string"
+        },
+        "product_oracle_status": {
+          "type": "string"
+        },
+        "product_verdict_allowed": {
+          "type": "boolean"
+        },
+        "scenario_oracle_inheritance": {
+          "type": "boolean"
+        },
+        "surface_selection": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "credit_allowed",
+        "exact_mapping_allowed",
+        "primary_layer",
+        "product_oracle_status",
+        "product_verdict_allowed",
+        "scenario_oracle_inheritance",
+        "surface_selection"
+      ],
+      "type": "object"
+    },
+    "relocation": {
+      "additionalProperties": false,
+      "properties": {
+        "package_relative_only": {
+          "type": "boolean"
+        },
+        "remove_after": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "package_relative_only",
+        "remove_after",
+        "required"
+      ],
+      "type": "object"
+    },
+    "review_status": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "number"
+    },
+    "state_machine_catalog": {
+      "additionalProperties": false,
+      "properties": {
+        "exact_membership_matches": {
+          "type": "number"
+        },
+        "path": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "transition_disposition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "exact_membership_matches",
+        "path",
+        "status",
+        "transition_disposition"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "adjacent_exclusions",
+    "arbitration",
+    "artifact_kind",
+    "authority",
+    "behavior_id",
+    "context_gate_v1",
+    "current_surface_candidates",
+    "frozen_parent",
+    "metrics",
+    "non_equivalence",
+    "proposed_nested_case",
+    "relocation",
+    "review_status",
+    "risk",
+    "schema_version",
+    "state_machine_catalog"
+  ],
+  "type": "object"
+}

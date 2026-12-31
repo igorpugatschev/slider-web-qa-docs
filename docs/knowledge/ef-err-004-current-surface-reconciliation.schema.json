@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "const": {
+    "accepted_case": {
+      "behavior_id": "EF-ERR-004",
+      "case_id": "B7-CASE-EF-ERR-004-01-TESTABILITY",
+      "credit_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "provenance": "ACCEPTED_QA_CURRENT_SURFACE_ARBITRATION",
+      "scenario_oracle_inheritance": false
+    },
+    "authority": {
+      "automation_mapping_created": false,
+      "exact_case_mapping_created": false,
+      "parent_oracle_inheritance_allowed": false,
+      "parent_product_oracle_status": "UNKNOWN",
+      "product": {
+        "credit": 0,
+        "pass": false,
+        "verdict": "NOT_ISSUED"
+      },
+      "product_verdict_issued": false,
+      "runtime_executed": false,
+      "source_equivalence": false
+    },
+    "candidate_selection": {
+      "candidates": [
+        {
+          "credit_allowed": false,
+          "exact_case_mapping": false,
+          "id": "CAND-EDITOR-UISTORE-SHOWERROR",
+          "source_pointers": [
+            "slider-web-editor/src/store/UiStore.ts::UiStore.showError"
+          ],
+          "summary": "Current Editor UI error store surface returned by SocratiCode; no exact EF-ERR-004 binding."
+        },
+        {
+          "credit_allowed": false,
+          "exact_case_mapping": false,
+          "id": "CAND-EDITOR-GIGACHAT-SHOWERROR",
+          "source_pointers": [
+            "slider-web-editor/src/lib/AI/useGigachat.jsx::showError"
+          ],
+          "summary": "Current AI-specific error display surface returned by SocratiCode; no exact EF-ERR-004 binding."
+        },
+        {
+          "credit_allowed": false,
+          "exact_case_mapping": false,
+          "id": "CAND-FLASK-MIDDLEWARE-EXCEPTION",
+          "source_pointers": [
+            "flask-slider-webeditor/libs/middleware/logger.py::Middleware"
+          ],
+          "summary": "Current Flask middleware exception surface returned by SocratiCode; no exact EF-ERR-004 binding."
+        },
+        {
+          "credit_allowed": false,
+          "exact_case_mapping": false,
+          "id": "CAND-FLASK-VLM-EXCEPTION-RESPONSE",
+          "source_pointers": [
+            "flask-slider-webeditor/libs/models_api/api_vlm.py::_vlm_exception_response"
+          ],
+          "summary": "Current VLM exception-response helper returned by SocratiCode; no exact EF-ERR-004 binding."
+        }
+      ],
+      "default_candidate": null,
+      "selection_forbidden_without_evidence": true
+    },
+    "durable_guards": {
+      "mutually_exclusive_candidates": true,
+      "no_default_candidate": true,
+      "source_mapping": "FORBIDDEN"
+    },
+    "evidence": {
+      "adversarial_cases_sha256": "80c39949792f5e1ed9fa335fbafb24520847a240675d943478fbbcb9cff2af0e",
+      "adversarial_result": "PASS_20_OF_20",
+      "arbitration_sha256": "769cf300e8f51079754dfa0c44b4b9848822a835f66dc971d94258188ac04f11",
+      "manifest_sha256": "bca0362e1c0aeecc9b45ad62d82403e6095196fd8a8dc869d5879d6cac88dc1c",
+      "package_path": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-20/ef-err-004-current-surface-arbitration",
+      "package_schema_sha256": "35e1ea78674fa8f51c8f739046bd2c94eee6ec9c96628cb81532790e96659287",
+      "receipt_set_sha256": "81da9141755c9d8fe33ae7fb024b9d32eec737daa804665e153c5a955e2bd92b",
+      "results_sha256": "8146074d0b4c40ae651e988b44db679f67fbc0852cde6ef851a8e93f29a25367",
+      "validator_sha256": "1803f2df6dfdcab1c55a7ec3122dfe55f73870cad5b4da744aaae618f1fafb39"
+    },
+    "inventory": {
+      "classification": "TERMINAL",
+      "disposition": "GAP",
+      "preserved": true
+    },
+    "metrics": {
+      "after": {
+        "automation": {
+          "denominator": 12,
+          "numerator": 3
+        },
+        "oracle_provenance": {
+          "denominator": 171,
+          "numerator": 103
+        },
+        "runtime": {
+          "denominator": 29,
+          "numerator": 5
+        }
+      },
+      "before": {
+        "automation": {
+          "denominator": 12,
+          "numerator": 3
+        },
+        "oracle_provenance": {
+          "denominator": 171,
+          "numerator": 103
+        },
+        "runtime": {
+          "denominator": 29,
+          "numerator": 5
+        }
+      },
+      "delta": {
+        "automation": 0,
+        "oracle_provenance": 0,
+        "product_credit": 0,
+        "runtime": 0
+      }
+    },
+    "package_prohibitions": {
+      "adjacent_test_mapping": "FORBIDDEN",
+      "candidate_defaulting": "FORBIDDEN",
+      "parent_inheritance": "FORBIDDEN",
+      "product_credit": "FORBIDDEN",
+      "product_oracle_inference": "FORBIDDEN",
+      "source_equivalence": "FORBIDDEN"
+    },
+    "repository_binding": {
+      "docs_committed_base": "82adf3",
+      "flask_slider_webeditor": {
+        "branch": "stage",
+        "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+        "worktree": "clean"
+      },
+      "slider_web_editor": {
+        "branch": "stage",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "worktree": "clean"
+      }
+    },
+    "schema_version": "ef-err-004-current-surface-reconciliation-v1",
+    "source_intelligence": {
+      "channel": "socraticode",
+      "direct_product_read_count": 0,
+      "freshness_evidence": {
+        "editor": {
+          "changes": "+22 added/74 updated/5 removed",
+          "graph": "1736/5022",
+          "sha": "f52d09198fdd4144d3efb086554f0119638e927d"
+        },
+        "flask": {
+          "graph": "11587 chunks",
+          "refresh": "successful update",
+          "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220"
+        }
+      },
+      "receipt_set_sha256": "81da9141755c9d8fe33ae7fb024b9d32eec737daa804665e153c5a955e2bd92b",
+      "socraticode_receipts": [
+        {
+          "id": "SC-01",
+          "project": "slider-web-editor",
+          "result": {
+            "returned_item_count": 12,
+            "source_pointers": [
+              "src/store/UiStore.ts::UiStore.showError",
+              "src/lib/AI/useGigachat.jsx::showError"
+            ]
+          },
+          "tool": "codebase_search"
+        },
+        {
+          "id": "SC-02",
+          "project": "flask-slider-webeditor",
+          "result": {
+            "returned_item_count": 12,
+            "source_pointers": [
+              "libs/middleware/logger.py::Middleware",
+              "libs/models_api/api_vlm.py::_invalid_vlm_response",
+              "libs/models_api/api_vlm.py::_vlm_exception_response"
+            ]
+          },
+          "tool": "codebase_search"
+        },
+        {
+          "id": "SC-03",
+          "project": "slider-web-editor",
+          "result": {
+            "returned_item_count": 8,
+            "source_pointers": [
+              "src/store/UiStore.ts::UiStore.showError",
+              "src/lib/AI/useGigachat.jsx::showError"
+            ]
+          },
+          "tool": "codebase_symbol"
+        },
+        {
+          "id": "SC-04",
+          "project": "flask-slider-webeditor",
+          "result": {
+            "returned_item_count": 1,
+            "source_pointers": [
+              "libs/middleware/logger.py::Middleware"
+            ]
+          },
+          "tool": "codebase_symbol"
+        },
+        {
+          "id": "SC-05",
+          "project": "flask-slider-webeditor",
+          "result": {
+            "returned_item_count": 1,
+            "source_pointers": [
+              "libs/models_api/api_vlm.py::_vlm_exception_response"
+            ]
+          },
+          "tool": "codebase_symbol"
+        }
+      ]
+    },
+    "status": "ACCEPTED_QA_ORACLE_REQUIRED_NOT_PRODUCT_VERDICT"
+  }
+}

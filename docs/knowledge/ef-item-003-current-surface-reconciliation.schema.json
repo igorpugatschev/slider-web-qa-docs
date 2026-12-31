@@ -1,0 +1,1301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Рекурсивно закрытая exact-схема неизменяемого arbitration artifact.",
+  "properties": {
+    "adjacent_exclusions": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Создание презентаций и слайдов с ИИ исключено из текущего scope."
+            },
+            "surface": {
+              "const": "EF-AI-*"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Диаграммы и графики перенесены в отдельный backlog."
+            },
+            "surface": {
+              "const": "*DIAG*|*CHART*"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Smart-repeat является отдельным design scope и не доказывает accepted identity EF-ITEM-003."
+            },
+            "surface": {
+              "const": "smart-repeat specification and actions"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Crop commit относится к отдельному media subflow."
+            },
+            "surface": {
+              "const": "CropComponent.commitCrop"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "3D/embed реализации не являются accepted authority текущей строки."
+            },
+            "surface": {
+              "const": "3D model and embed item paths"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "PowerPoint row задаёт применимость, но не Product oracle и не exact source mapping."
+            },
+            "surface": {
+              "const": "B6-PPT-MAP-EF-ITEM-003"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "arbitration": {
+      "additionalProperties": false,
+      "properties": {
+        "credit_allowed": {
+          "const": false
+        },
+        "default_surface": {
+          "const": null
+        },
+        "exact_mapping_allowed": {
+          "const": false
+        },
+        "product_oracle": {
+          "const": "UNKNOWN"
+        },
+        "product_verdict": {
+          "const": "NOT_ISSUED"
+        },
+        "result": {
+          "const": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED"
+        },
+        "runtime_executed": {
+          "const": false
+        },
+        "scenario_oracle_inheritance": {
+          "const": false
+        },
+        "transition_disposition": {
+          "const": "NO_CANONICAL_ENTRY"
+        }
+      },
+      "required": [
+        "credit_allowed",
+        "default_surface",
+        "exact_mapping_allowed",
+        "product_oracle",
+        "product_verdict",
+        "result",
+        "runtime_executed",
+        "scenario_oracle_inheritance",
+        "transition_disposition"
+      ],
+      "type": "object"
+    },
+    "artifact_cleanup": {
+      "additionalProperties": false,
+      "properties": {
+        "durable_transfer_status": {
+          "const": "NOT_AUTHORIZED"
+        },
+        "foreign_watcher_action": {
+          "const": "UNTOUCHED"
+        },
+        "ignored_package_only": {
+          "const": true
+        },
+        "live_actions": {
+          "const": false
+        },
+        "tracked_edits": {
+          "const": false
+        }
+      },
+      "required": [
+        "durable_transfer_status",
+        "foreign_watcher_action",
+        "ignored_package_only",
+        "live_actions",
+        "tracked_edits"
+      ],
+      "type": "object"
+    },
+    "artifact_kind": {
+      "const": "EF_ITEM_003_CURRENT_SURFACE_ARBITRATION"
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_behavior_oracle_status": {
+          "const": "ORACLE_REQUIRED"
+        },
+        "accepted_source_sha": {
+          "const": "3cbc20fd5aa3187378766b2b59793a8793de8358"
+        },
+        "authoritative_parent_id": {
+          "const": null
+        },
+        "case_authority": {
+          "const": "ACCEPTED_QA_SOURCE_CHARACTERIZATION_ONLY"
+        },
+        "exact_case_ids": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "B3-CASE-EF-ITEM-003-01"
+            }
+          ],
+          "type": "array"
+        },
+        "parent_authority": {
+          "const": "NO_ACCEPTED_PARENT_ID"
+        },
+        "parent_oracle_status": {
+          "const": "UNKNOWN"
+        },
+        "requirement_provenance": {
+          "const": "INFERRED"
+        },
+        "scenario_id": {
+          "const": "B3-SCN-EF-ITEM-003"
+        },
+        "source_index_pointer": {
+          "const": "/rows/EF-ITEM-003/accepted_record"
+        },
+        "source_provenance": {
+          "const": "UNKNOWN"
+        },
+        "transition_id": {
+          "const": "EF-ITEM-003-T01"
+        }
+      },
+      "required": [
+        "accepted_behavior_oracle_status",
+        "accepted_source_sha",
+        "authoritative_parent_id",
+        "case_authority",
+        "exact_case_ids",
+        "parent_authority",
+        "parent_oracle_status",
+        "requirement_provenance",
+        "scenario_id",
+        "source_index_pointer",
+        "source_provenance",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "behavior_id": {
+      "const": "EF-ITEM-003"
+    },
+    "context_gate_v1": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "const": "SOCRATICODE_FIRST"
+        },
+        "context7": {
+          "const": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION"
+        },
+        "direct_exact_reads": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "/rows/EF-ITEM-003/accepted_record plus accepted order @ clean base"
+                },
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-source-index.json"
+                },
+                "purpose": {
+                  "const": "selector, authority, provenance, exact case, transition and subtree hash"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "/behaviors/55 EF-ITEM-003 @ clean base"
+                },
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-ledger.json"
+                },
+                "purpose": {
+                  "const": "confirm P1 unresolved oracle/testability, runtime membership and PowerPoint applicability"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "exact EF-ITEM-003 and EF-ITEM-003-T01 membership @ clean base"
+                },
+                "path": {
+                  "const": "docs/models/state-machines/state-machines.json"
+                },
+                "purpose": {
+                  "const": "prove zero canonical transition entries"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "docs_basis": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_record_canonicalization": {
+              "const": "JSON.stringify(canonical(value))"
+            },
+            "clean_base_commit": {
+              "const": "c2912ba3d8c68e0959b0dd0872fd005795b4d3db"
+            },
+            "concurrent_dirty_transfer": {
+              "additionalProperties": false,
+              "properties": {
+                "behavior_id": {
+                  "const": "DASH-AUTH-003"
+                },
+                "dirty_paths": {
+                  "items": false,
+                  "maxItems": 11,
+                  "minItems": 11,
+                  "prefixItems": [
+                    {
+                      "const": "docs/codemap/codemap.html"
+                    },
+                    {
+                      "const": "docs/codemap/codemap.json"
+                    },
+                    {
+                      "const": "docs/codemap/codemap.lock"
+                    },
+                    {
+                      "const": "docs/knowledge/baseline-renewal-ledger.json"
+                    },
+                    {
+                      "const": "docs/knowledge/baseline-renewal-source-index.json"
+                    },
+                    {
+                      "const": "docs/knowledge/dash-auth-003-current-surface-reconciliation.json"
+                    },
+                    {
+                      "const": "docs/knowledge/dash-auth-003-current-surface-reconciliation.schema.json"
+                    },
+                    {
+                      "const": "scripts/check-qa-docs.js"
+                    },
+                    {
+                      "const": "scripts/dash-auth-003-current-surface-reconciliation.js"
+                    },
+                    {
+                      "const": "scripts/tests/check-qa-docs.test.js"
+                    },
+                    {
+                      "const": "scripts/tests/dash-auth-003-current-surface-reconciliation.test.js"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "disposition": {
+                  "const": "EXCLUDED_CONCURRENT_DURABLE_TRANSFER"
+                },
+                "source_basis_includes_concurrent_drift": {
+                  "const": false
+                },
+                "whole_dirty_file_not_used": {
+                  "const": true
+                }
+              },
+              "required": [
+                "behavior_id",
+                "dirty_paths",
+                "disposition",
+                "source_basis_includes_concurrent_drift",
+                "whole_dirty_file_not_used"
+              ],
+              "type": "object"
+            },
+            "exact_accepted_subtree_sha256": {
+              "const": "4675e6f9ff89f599cd01eba9258be31948abb0e872216479e2271a3cf6a7b89b"
+            },
+            "exact_pointer": {
+              "const": "/rows/EF-ITEM-003/accepted_record"
+            },
+            "ledger_sha256_at_clean_base": {
+              "const": "28909650267fb935316fc4075bcf4225bad7668eee90c2de894440a2549f887e"
+            },
+            "source_index_sha256_at_clean_base": {
+              "const": "c578a42b28d63d72dce65d19534220c877c01d68c37f74ec0a1b34ba796732de"
+            },
+            "state_machine_catalog_sha256_at_clean_base": {
+              "const": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+            }
+          },
+          "required": [
+            "accepted_record_canonicalization",
+            "clean_base_commit",
+            "concurrent_dirty_transfer",
+            "exact_accepted_subtree_sha256",
+            "exact_pointer",
+            "ledger_sha256_at_clean_base",
+            "source_index_sha256_at_clean_base",
+            "state_machine_catalog_sha256_at_clean_base"
+          ],
+          "type": "object"
+        },
+        "fallback_reason": {
+          "const": null
+        },
+        "indexed_evidence": {
+          "const": "Фактические SocratiCode receipts дали selector, catalog и product pointers. Docs clean-base закреплён отдельно; concurrent DASH-AUTH-003 drift исключён. Indexed SHA API не раскрывает, равенство с Git SHA не выводится."
+        },
+        "qa_memory": {
+          "const": "PASS_NO_MATCHING_ENTRIES"
+        },
+        "receipt_set_sha256": {
+          "const": "ee47a7029bc9fac77447f05b00214fa233a615f4fb6af99805fbb989bec0a716"
+        },
+        "receipts": {
+          "items": false,
+          "maxItems": 5,
+          "minItems": 5,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DOCS-STATUS"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "result": {
+                  "const": "GREEN; 2081 chunks; incremental update active during observation."
+                },
+                "tool": {
+                  "const": "codebase_status"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DOCS-SELECTOR"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "query": {
+                  "const": "next real unresolved P1 after EF-ITEM-002 excluding AI generation diagrams charts and reconciled rows"
+                },
+                "result": {
+                  "const": "Accepted-order pointers; exact clean-base read selected immediate next row EF-ITEM-003."
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DOCS-CATALOG"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "query": {
+                  "const": "state-machines exact canonical membership EF-ITEM-003 transition EF-ITEM-003-T01"
+                },
+                "result": {
+                  "const": "No canonical EF-ITEM-003 entry returned; exact clean-base catalog check confirmed zero matches."
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-EDITOR-STATUS"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor"
+                },
+                "result": {
+                  "const": "GREEN; 7289 chunks."
+                },
+                "tool": {
+                  "const": "codebase_status"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-EDITOR-SURFACES"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor"
+                },
+                "query": {
+                  "const": "EF-ITEM-003 ItemStore item-specific components actions delete duplicate select move resize rotate lock visibility group ungroup persistence recovery exact current non-equivalent surfaces"
+                },
+                "result": {
+                  "const": "Pointers to ItemStore, ItemActions, paste, operation guards, selection, history recovery, resize and item repair seams; no EF-ITEM-003 mapping."
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "repositories": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "const": "main"
+                },
+                "git_sha": {
+                  "const": "c2912ba3d8c68e0959b0dd0872fd005795b4d3db"
+                },
+                "path": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "worktree": {
+                  "const": "DIRTY_CONCURRENT_TRANSFER_EXCLUDED"
+                }
+              },
+              "required": [
+                "branch",
+                "git_sha",
+                "path",
+                "worktree"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "const": "stage"
+                },
+                "git_sha": {
+                  "const": "f52d09198fdd4144d3efb086554f0119638e927d"
+                },
+                "path": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor"
+                },
+                "worktree": {
+                  "const": "CLEAN"
+                }
+              },
+              "required": [
+                "branch",
+                "git_sha",
+                "path",
+                "worktree"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "source_intelligence_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "channel",
+        "context7",
+        "direct_exact_reads",
+        "docs_basis",
+        "fallback_reason",
+        "indexed_evidence",
+        "qa_memory",
+        "receipt_set_sha256",
+        "receipts",
+        "repositories",
+        "source_intelligence_required"
+      ],
+      "type": "object"
+    },
+    "current_surface_candidates": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_GENERIC_COLLECTION_PROJECTION"
+            },
+            "observable_state": {
+              "const": "current-slide item collection and projections"
+            },
+            "path": {
+              "const": "src/store/ItemStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S01-CURRENT-COLLECTION"
+            },
+            "symbol": {
+              "const": "ItemStore"
+            },
+            "trigger": {
+              "const": "current item collection access or mutation"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_TAXONOMY_NOT_ACCEPTED_ACTION"
+            },
+            "observable_state": {
+              "const": "item action name and payload taxonomy"
+            },
+            "path": {
+              "const": "src/model/Item/actions.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S02-ACTION-TAXONOMY"
+            },
+            "symbol": {
+              "const": "ItemActions"
+            },
+            "trigger": {
+              "const": "item-specific action dispatch"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_COPY_PASTE_SUBFLOW_ONLY"
+            },
+            "observable_state": {
+              "const": "copied item data is inserted and remapped"
+            },
+            "path": {
+              "const": "src/store/ItemStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S03-PASTE"
+            },
+            "symbol": {
+              "const": "pasteItem/pasteSomeItem"
+            },
+            "trigger": {
+              "const": "paste one or multiple items"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_GUARD_FAMILY_NOT_SINGLE_BEHAVIOR"
+            },
+            "observable_state": {
+              "const": "selection move resize and delete eligibility decisions"
+            },
+            "path": {
+              "const": "src/services/utils/config.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S04-OPERATION-GUARDS"
+            },
+            "symbol": {
+              "const": "canParticipateInAreaSelection/canMoveItem/canResizeItem/canDeleteItem"
+            },
+            "trigger": {
+              "const": "item operation eligibility check"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_SELECTION_SUBSET_ONLY"
+            },
+            "observable_state": {
+              "const": "visible unlocked items become selection candidates"
+            },
+            "path": {
+              "const": "src/components/Editor/Board/selectionArea.test.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S05-AREA-SELECTION"
+            },
+            "symbol": {
+              "const": "getVisibleSelectionAreaItems"
+            },
+            "trigger": {
+              "const": "selection rectangle intersects eligible items"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_HISTORY_RECOVERY_SUBFLOW_ONLY"
+            },
+            "observable_state": {
+              "const": "selection references are filtered during undo recovery"
+            },
+            "path": {
+              "const": "src/store/ActionRegisterStore.test.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S06-UNDO-SELECTION-RECOVERY"
+            },
+            "symbol": {
+              "const": "ActionRegisterStore selection restoration"
+            },
+            "trigger": {
+              "const": "undo/redo restores item selection state"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_RESIZE_SUBFLOW_ONLY"
+            },
+            "observable_state": {
+              "const": "single-item or group resize path is selected"
+            },
+            "path": {
+              "const": "src/components/Items/ResizeComponent.test.jsx"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S07-RESIZE-DISPATCH"
+            },
+            "symbol": {
+              "const": "ResizeComponent"
+            },
+            "trigger": {
+              "const": "resize handle pointer action"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_HYDRATION_REPAIR_SUBFLOW_ONLY"
+            },
+            "observable_state": {
+              "const": "persisted item data is normalized during hydration"
+            },
+            "path": {
+              "const": "src/services/utils/itemRepairs.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "ITEM3-S08-ITEM-REPAIRS"
+            },
+            "symbol": {
+              "const": "itemRepairs/itemRepairsTemplateHydrate"
+            },
+            "trigger": {
+              "const": "load or template hydration repair pipeline"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "observable_state",
+            "path",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "frozen_transition": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "UNCLASSIFIED"
+        },
+        "expected_semantics": {
+          "const": "ORACLE_REQUIRED"
+        },
+        "from_state": {
+          "const": "UNKNOWN_FROM"
+        },
+        "status": {
+          "const": "UNKNOWN"
+        },
+        "to_state": {
+          "const": "UNKNOWN_TO"
+        },
+        "transition_id": {
+          "const": "EF-ITEM-003-T01"
+        }
+      },
+      "required": [
+        "classification",
+        "expected_semantics",
+        "from_state",
+        "status",
+        "to_state",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "automation": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 3
+            },
+            "current": {
+              "const": 3
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 12
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "oracle_provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 103
+            },
+            "current": {
+              "const": 103
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 171
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "product_parity": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 0
+            },
+            "current": {
+              "const": 0
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 52
+            },
+            "verdict": {
+              "const": "NOT_ISSUED"
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "runtime": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 5
+            },
+            "current": {
+              "const": 5
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 29
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "automation",
+        "oracle_provenance",
+        "product_parity",
+        "runtime"
+      ],
+      "type": "object"
+    },
+    "powerpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "const": "APPLICABLE"
+        },
+        "implementation_oracle": {
+          "const": false
+        },
+        "mapping_allowed": {
+          "const": false
+        },
+        "mapping_reference": {
+          "const": "B6-PPT-MAP-EF-ITEM-003"
+        },
+        "parity": {
+          "const": "ORACLE_REQUIRED"
+        }
+      },
+      "required": [
+        "applicability",
+        "implementation_oracle",
+        "mapping_allowed",
+        "mapping_reference",
+        "parity"
+      ],
+      "type": "object"
+    },
+    "proposed_nested_cases": {
+      "items": false,
+      "maxItems": 1,
+      "minItems": 1,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B3-CASE-EF-ITEM-003-01"
+            },
+            "credit_allowed": {
+              "const": false
+            },
+            "exact_mapping_allowed": {
+              "const": false
+            },
+            "product_oracle_status": {
+              "const": "ORACLE_REQUIRED"
+            },
+            "product_verdict_allowed": {
+              "const": false
+            },
+            "scenario_oracle_inheritance": {
+              "const": false
+            },
+            "surface_selection": {
+              "const": "UNRESOLVED_NO_DEFAULT"
+            }
+          },
+          "required": [
+            "case_id",
+            "credit_allowed",
+            "exact_mapping_allowed",
+            "product_oracle_status",
+            "product_verdict_allowed",
+            "scenario_oracle_inheritance",
+            "surface_selection"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "relocation": {
+      "additionalProperties": false,
+      "properties": {
+        "package_relative_only": {
+          "const": true
+        },
+        "required": {
+          "const": true
+        }
+      },
+      "required": [
+        "package_relative_only",
+        "required"
+      ],
+      "type": "object"
+    },
+    "selector": {
+      "additionalProperties": false,
+      "properties": {
+        "excluded_scopes": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "EF-AI-* (создание с ИИ)"
+            },
+            {
+              "const": "*DIAG*|*CHART* (backlog)"
+            },
+            {
+              "const": "accepted/reconciled rows through EF-ITEM-002"
+            }
+          ],
+          "type": "array"
+        },
+        "predecessor": {
+          "const": "EF-ITEM-002"
+        },
+        "result": {
+          "const": "SELECTED_NEXT_REAL_UNRESOLVED_P1"
+        },
+        "selection_basis": {
+          "const": "Непосредственно следующая существующая P1 строка в принятом порядке; AI/DIAG и accepted/reconciled строки исключены."
+        }
+      },
+      "required": [
+        "excluded_scopes",
+        "predecessor",
+        "result",
+        "selection_basis"
+      ],
+      "type": "object"
+    },
+    "state_machine_catalog": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_transition_inference_allowed": {
+          "const": false
+        },
+        "exact_membership_matches": {
+          "const": 0
+        },
+        "status": {
+          "const": "NO_CANONICAL_ENTRY"
+        }
+      },
+      "required": [
+        "accepted_transition_inference_allowed",
+        "exact_membership_matches",
+        "status"
+      ],
+      "type": "object"
+    },
+    "surface_semantic_sha256": {
+      "const": "54216c9330d8535c16031a11b87745b10f0009acf7533c0eb131bcb32d502e00"
+    }
+  },
+  "required": [
+    "adjacent_exclusions",
+    "arbitration",
+    "artifact_cleanup",
+    "artifact_kind",
+    "authority",
+    "behavior_id",
+    "context_gate_v1",
+    "current_surface_candidates",
+    "frozen_transition",
+    "metrics",
+    "powerpoint",
+    "proposed_nested_cases",
+    "relocation",
+    "selector",
+    "state_machine_catalog",
+    "surface_semantic_sha256"
+  ],
+  "title": "EF-ITEM-003 immutable current-surface arbitration",
+  "type": "object"
+}

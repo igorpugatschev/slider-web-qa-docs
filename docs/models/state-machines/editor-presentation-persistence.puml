@@ -1,0 +1,30 @@
+@startuml SM-EDITOR-PRESENTATION-PERSISTENCE
+title SM-EDITOR-PRESENTATION-PERSISTENCE — save и hydration презентации
+hide empty description
+skinparam shadowing false
+
+state "Load pending" as LoadPending
+state "New presentation" as New
+state "Hydrated editor" as Hydrated
+state "Dirty local state" as Dirty
+state "Serialization" as Serializing
+state "Save pending" as Saving
+state "Save error" as SaveError
+state "Version recovery" as Recovery
+state "Fixture restored" as Restored
+
+[*] --> LoadPending : TR-EDITOR-PRESENTATION-PERSISTENCE-001\ntrigger: открыть Editor/reload\nguard: route parsed\nhandler/store: LoadSlidesStore.fetchPresentation\nAPI: POST /api/rest_presentation mode=get\npersistence: read presentation payload\nhydration/render: status PENDING\noracle: TC-DASH-012/017\nerror/race/cleanup: delayed response не считать empty presentation
+LoadPending --> New : TR-EDITOR-PRESENTATION-PERSISTENCE-002\ntrigger: presentation_id отсутствует или 0\nguard: new route\nhandler/store: setIsNewPresentation -> initNewPresentation\nAPI: GET отсутствует до save\npersistence: entity ещё не создана\nhydration/render: blank slide initialized\noracle: source behavior; product creation oracle требует отдельный flow\nerror/race/cleanup: abandoned new entity не оставляет server artifact
+LoadPending --> Hydrated : TR-EDITOR-PRESENTATION-PERSISTENCE-003\ntrigger: mode=get success\nguard: response structure valid\nhandler/store: handlePresentationResponse -> stores\nAPI: POST mode=get response\npersistence: server payload loaded\nhydration/render: status SUCCESS, slides/items render\noracle: TC-DASH-017 structure read-back\nerror/race/cleanup: isRefetch/wasOffline ветви классифицировать
+Hydrated --> Dirty : TR-EDITOR-PRESENTATION-PERSISTENCE-004\ntrigger: user edit/autosave event\nguard: Editor writable\nhandler/store: SlideStore actionStack update\nAPI: request ещё не отправлен\npersistence: local state dirty\nhydration/render: optimistic edit visible\noracle: TESTABILITY_GAP atomic autosave trigger matrix\nerror/race/cleanup: duplicate events may coalesce
+Dirty --> Serializing : TR-EDITOR-PRESENTATION-PERSISTENCE-005\ntrigger: savePresentation\nguard: не /rest/preview\nhandler/store: getSaveObj serializes settings/slides/items\nAPI: до serialization network отсутствует\npersistence: normalized mode=set payload\nhydration/render: current UI retained\noracle: source behavior, needs-refresh product oracle\nerror/race/cleanup: invalid local fields normalized or rejected
+Serializing --> Saving : TR-EDITOR-PRESENTATION-PERSISTENCE-006\ntrigger: local media detected\nguard: isLocalImageUrl(media)\nhandler/store: syncUploadedMedia/uploadLocalMedia(max 3) -> exportPresentation\nAPI: media upload, затем POST /api/rest_presentation mode=set\npersistence: remote src replaces local URL в payload\nhydration/render: local preview remains until terminal response\noracle: REQ-EDITOR-OFFLINE-MEDIA-001 where applicable\nerror/race/cleanup: exhausted upload must not claim persisted media
+Serializing --> Saving : TR-EDITOR-PRESENTATION-PERSISTENCE-007\ntrigger: payload ready without local media\nguard: getSaveObj complete\nhandler/store: exportPresentation\nAPI: POST /api/rest_presentation mode=set\npersistence: api/slides/items/groupedItems/settings\nhydration/render: pending save state\noracle: TC-DASH-012\nerror/race/cleanup: concurrent request ordering has TESTABILITY_GAP
+Saving --> Hydrated : TR-EDITOR-PRESENTATION-PERSISTENCE-008\ntrigger: save success\nguard: response.success + presentation_id\nhandler/store: cleanIdb -> GlobalSettingsStore.setId -> history.replaceState\nAPI: POST mode=set response\npersistence: server id/current payload\nhydration/render: route gains presentation_id\noracle: TC-DASH-012\nerror/race/cleanup: stale response race не имеет accepted oracle
+Saving --> SaveError : TR-EDITOR-PRESENTATION-PERSISTENCE-009\ntrigger: network/backend error\nguard: exception либо success=false\nhandler/store: savePresentation returns status=false\nAPI: failed POST mode=set\npersistence: server commit неизвестен до read-back\nhydration/render: local UI не является PASS\noracle: TESTABILITY_GAP retry/no-retry and reconciliation\nerror/race/cleanup: explicit reload/read-back before retry
+LoadPending --> Recovery : TR-EDITOR-PRESENTATION-PERSISTENCE-010\ntrigger: type/structure load error\nguard: normal payload invalid\nhandler/store: loadLastAvailablePres\nAPI: GET versions -> GET version/detail in order\npersistence: candidate historical version\nhydration/render: first parseable version loaded\noracle: source behavior; runtime recovery oracle missing\nerror/race/cleanup: all versions invalid -> ErrorModal
+Recovery --> Hydrated : TR-EDITOR-PRESENTATION-PERSISTENCE-011\ntrigger: parseable version found\nguard: handlePresentationResponse succeeds\nhandler/store: versionRestore fire-and-catch\nAPI: POST /api/v1/presentation/version/restore\npersistence: restored version requested\nhydration/render: recovered slides visible\noracle: TESTABILITY_GAP restore completion/read-back\nerror/race/cleanup: eventual consistency must be verified by reload
+Hydrated --> Restored : TR-EDITOR-PRESENTATION-PERSISTENCE-012\ntrigger: cleanup/restore baseline\nguard: original payload/version captured\nhandler/store: POST baseline mode=set or version restore\nAPI: restore -> mode=get read-back\npersistence: fixture baseline\nhydration/render: reload equals baseline observable state\noracle: MANUAL/fixture cleanup evidence\nerror/race/cleanup: cleanup failure is separate debt
+
+Restored --> [*]
+@enduml

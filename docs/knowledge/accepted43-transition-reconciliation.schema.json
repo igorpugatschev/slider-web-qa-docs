@@ -1,0 +1,1385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "counts": {
+      "const": {
+        "after_inventory_numerator": 89,
+        "denominator": 171,
+        "newly_classified": 39,
+        "oracle_required": 4,
+        "prior_inventory_numerator": 50,
+        "prior_unclassified_in_subset": 43,
+        "rows": 43,
+        "terminal": 30,
+        "testability_gap": 9
+      }
+    },
+    "product": {
+      "const": {
+        "credit": 0,
+        "pass": false,
+        "verdict": "NOT_ISSUED"
+      }
+    },
+    "provenance": {
+      "const": {
+        "manifest_sha256": "f5ae50bd063493b4c241ddfe776ec52b7b6f1ce390f7b4e5fa5db67dcc42bf69",
+        "package_sha256": "04f6f2676a40cf961687988a7f0e8186dd5ba6a291e67945a0d0da621a41b33b"
+      }
+    },
+    "rows": {
+      "const": [
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-SHAPE-ALIGN-BOUNDS-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Выбрать фигуры и выровнять",
+          "behavior_id": "EF-SHAPE-ALIGN-BOUNDS-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "MULTI_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "ALIGN-GROUP-CANDIDATE-001:ALIGN-BOUNDS",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-SHAPE-ALIGN-BOUNDS-001",
+          "to_state": "ALIGNED",
+          "transition_id": "TR-EF-SHAPE-ALIGN-BOUNDS-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-SHAPE-SELECTION-INVARIANT-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Shift-click добавляет объект",
+          "behavior_id": "EF-SHAPE-SELECTION-INVARIANT-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "ONE_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "ALIGN-GROUP-CANDIDATE-001:SELECTION-INVARIANT",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-SHAPE-SELECTION-INVARIANT-001",
+          "to_state": "MULTI_SELECTED",
+          "transition_id": "TR-EF-SHAPE-SELECTION-INVARIANT-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-SHAPE-GROUP-BOUNDS-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Сгруппировать выбранные объекты",
+          "behavior_id": "EF-SHAPE-GROUP-BOUNDS-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "MULTI_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "ALIGN-GROUP-CANDIDATE-001:GROUP-BOUNDS",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-SHAPE-GROUP-BOUNDS-001",
+          "to_state": "GROUP_CREATED",
+          "transition_id": "TR-EF-SHAPE-GROUP-BOUNDS-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-SHAPE-GROUP-HISTORY-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Undo/Redo группировки и выравнивания",
+          "behavior_id": "EF-SHAPE-GROUP-HISTORY-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "GROUP_CREATED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "ALIGN-GROUP-CANDIDATE-001:HISTORY-PERSISTENCE",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-SHAPE-GROUP-HISTORY-001",
+          "to_state": "HISTORY_RESTORED",
+          "transition_id": "TR-EF-SHAPE-GROUP-HISTORY-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-CURVE-HANDLE-CLASSIFICATION-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Создать curve/line/arrow",
+          "behavior_id": "EF-CURVE-HANDLE-CLASSIFICATION-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "SHAPE_CREATED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "CURVE-RESIZE-CANDIDATE-001:HANDLE-CLASSIFICATION",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-CURVE-HANDLE-CLASSIFICATION-001",
+          "to_state": "HANDLE_CLASSIFIED",
+          "transition_id": "TR-EF-CURVE-HANDLE-CLASSIFICATION-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-CURVE-HANDLE-VISIBILITY-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Выбрать и resize",
+          "behavior_id": "EF-CURVE-HANDLE-VISIBILITY-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "HANDLE_CLASSIFIED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "CURVE-RESIZE-CANDIDATE-001:HANDLE-VISIBILITY",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-CURVE-HANDLE-VISIBILITY-001",
+          "to_state": "RESIZED",
+          "transition_id": "TR-EF-CURVE-HANDLE-VISIBILITY-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-CURVE-GEOMETRY-PERSISTENCE-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Сохранить и reload resized curve",
+          "behavior_id": "EF-CURVE-GEOMETRY-PERSISTENCE-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "RESIZED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "CURVE-RESIZE-CANDIDATE-001:GEOMETRY-PERSISTENCE",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-CURVE-GEOMETRY-PERSISTENCE-001",
+          "to_state": "RELOADED_STABLE",
+          "transition_id": "TR-EF-CURVE-GEOMETRY-PERSISTENCE-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-CURVE-ANIMATION-PREVIEW-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Добавить animation и preview",
+          "behavior_id": "EF-CURVE-ANIMATION-PREVIEW-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "RESIZED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "CURVE-RESIZE-CANDIDATE-001:ANIMATION-PREVIEW",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-CURVE-ANIMATION-PREVIEW-001",
+          "to_state": "PREVIEW_RENDERED",
+          "transition_id": "TR-EF-CURVE-ANIMATION-PREVIEW-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-SHAPE-FONT-FAMILY-SYNC-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Изменить family",
+          "behavior_id": "EF-SHAPE-FONT-FAMILY-SYNC-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "SHAPE_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "SHAPE-FONT-SYNC-001:FAMILY-SYNC",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-SHAPE-FONT-FAMILY-SYNC-001",
+          "to_state": "FAMILY_SYNCED",
+          "transition_id": "TR-EF-SHAPE-FONT-FAMILY-SYNC-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-SHAPE-FONT-WEIGHT-SYNC-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Изменить weight",
+          "behavior_id": "EF-SHAPE-FONT-WEIGHT-SYNC-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "SHAPE_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "SHAPE-FONT-SYNC-001:WEIGHT-SYNC",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-SHAPE-FONT-WEIGHT-SYNC-001",
+          "to_state": "WEIGHT_SYNCED",
+          "transition_id": "TR-EF-SHAPE-FONT-WEIGHT-SYNC-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-GROUP-FONT-PANEL-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "EF-GROUP-FONT-PANEL-001",
+          "blocker": "NONE",
+          "classification": "ORACLE_REQUIRED",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 0,
+            "current_version": null,
+            "current_version_cardinality": 0,
+            "key": "GROUP-FONT-PANEL-001:GROUP-FONT-PANEL",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-GROUP-FONT-PANEL-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-EF-GROUP-FONT-PANEL-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-GROUP-FONT-HISTORY-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "EF-GROUP-FONT-HISTORY-001",
+          "blocker": "NONE",
+          "classification": "ORACLE_REQUIRED",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 0,
+            "current_version": null,
+            "current_version_cardinality": 0,
+            "key": "GROUP-FONT-HISTORY-001:GROUP-FONT-HISTORY",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-GROUP-FONT-HISTORY-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-EF-GROUP-FONT-HISTORY-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-SHAPE-FONT-PERSISTENCE-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "EF-SHAPE-FONT-PERSISTENCE-001",
+          "blocker": "NONE",
+          "classification": "ORACLE_REQUIRED",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Материализовать independently reviewed test package и только затем выполнять runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product/Editor + QA automation",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 0,
+            "current_version": null,
+            "current_version_cardinality": 0,
+            "key": "SHAPE-FONT-PERSISTENCE-001:SHAPE-FONT-PERSISTENCE",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-SHAPE-FONT-PERSISTENCE-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-EF-SHAPE-FONT-PERSISTENCE-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-AUTH-SAVE-REFRESH-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "PRA-AUTH-SAVE-REFRESH-001",
+          "blocker": "AUTH_FIXTURE_REQUIRED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve named blocker before package/runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Auth + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 2,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-AUTH-SAVE-REFRESH-001",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "AUTH_FIXTURE_REQUIRED",
+          "scenario_id": "PRA-SCN-AUTH-SAVE-REFRESH-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-PRA-AUTH-SAVE-REFRESH-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-INITIAL-LOADER-CANDIDATE-001-HTML-FIRST-THEME",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Открыть editor URL",
+          "behavior_id": "PRA-INITIAL-LOADER-CANDIDATE-001-HTML-FIRST-THEME",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "NAVIGATION_START",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-INITIAL-LOADER-CANDIDATE-001-HTML-FIRST-THEME",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-INITIAL-LOADER-CANDIDATE-001-HTML-FIRST-THEME",
+          "to_state": "LOADER_FIRST_PAINT",
+          "transition_id": "TR-PRA-INITIAL-LOADER-CANDIDATE-001-HTML-FIRST-THEME"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-INITIAL-LOADER-CANDIDATE-001-STARTUP-SETTLEMENT",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "PRA-INITIAL-LOADER-CANDIDATE-001-STARTUP-SETTLEMENT",
+          "blocker": "ROUTE_SESSION_FIXTURE_REQUIRED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve named blocker before package/runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-INITIAL-LOADER-CANDIDATE-001-STARTUP-SETTLEMENT",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "ROUTE_SESSION_FIXTURE_REQUIRED",
+          "scenario_id": "PRA-SCN-INITIAL-LOADER-CANDIDATE-001-STARTUP-SETTLEMENT",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-PRA-INITIAL-LOADER-CANDIDATE-001-STARTUP-SETTLEMENT"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-INITIAL-LOADER-CANDIDATE-001-ERROR-A11Y-SCROLL",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Вызвать terminal startup error",
+          "behavior_id": "PRA-INITIAL-LOADER-CANDIDATE-001-ERROR-A11Y-SCROLL",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "LOADER_VISIBLE",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-INITIAL-LOADER-CANDIDATE-001-ERROR-A11Y-SCROLL",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-INITIAL-LOADER-CANDIDATE-001-ERROR-A11Y-SCROLL",
+          "to_state": "ERROR_ACCESSIBLE",
+          "transition_id": "TR-PRA-INITIAL-LOADER-CANDIDATE-001-ERROR-A11Y-SCROLL"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-MODE-VISIBILITY",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Открыть comment control by mode",
+          "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-MODE-VISIBILITY",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "MODE_LOADED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product AI + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-AI-COMMENT-MODE-CANDIDATE-001-MODE-VISIBILITY",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-AI-COMMENT-MODE-CANDIDATE-001-MODE-VISIBILITY",
+          "to_state": "CONTROL_MATRIX_SHOWN",
+          "transition_id": "TR-PRA-AI-COMMENT-MODE-CANDIDATE-001-MODE-VISIBILITY"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-CRUD-HISTORY",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Создать/edit/delete comment",
+          "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-CRUD-HISTORY",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "CONTROL_VISIBLE",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product AI + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-AI-COMMENT-MODE-CANDIDATE-001-CRUD-HISTORY",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-AI-COMMENT-MODE-CANDIDATE-001-CRUD-HISTORY",
+          "to_state": "COMMENT_SETTLED",
+          "transition_id": "TR-PRA-AI-COMMENT-MODE-CANDIDATE-001-CRUD-HISTORY"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-PERSISTENCE-GENERATION",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-PERSISTENCE-GENERATION",
+          "blocker": "EXPENSIVE_NONDETERMINISTIC_AI_AUTHORITY_REQUIRED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve named blocker before package/runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product AI + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-AI-COMMENT-MODE-CANDIDATE-001-PERSISTENCE-GENERATION",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "EXPENSIVE_NONDETERMINISTIC_AI_AUTHORITY_REQUIRED",
+          "scenario_id": "PRA-SCN-AI-COMMENT-MODE-CANDIDATE-001-PERSISTENCE-GENERATION",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-PRA-AI-COMMENT-MODE-CANDIDATE-001-PERSISTENCE-GENERATION"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-SMART-LOCKED",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Открыть smart object modes",
+          "behavior_id": "PRA-AI-COMMENT-MODE-CANDIDATE-001-SMART-LOCKED",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "SMART_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product AI + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-AI-COMMENT-MODE-CANDIDATE-001-SMART-LOCKED",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-AI-COMMENT-MODE-CANDIDATE-001-SMART-LOCKED",
+          "to_state": "SMART_CONTROL_MATRIX",
+          "transition_id": "TR-PRA-AI-COMMENT-MODE-CANDIDATE-001-SMART-LOCKED"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-NUM-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Включить global/current numbering",
+          "behavior_id": "EF-NUM-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "SLIDES_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-SLIDE-NUMERATION-CANDIDATE-001-CONTENT-SCOPE",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "B8-SCN-EF-NUM-001",
+          "to_state": "NUMBER_SCOPE_APPLIED",
+          "transition_id": "TR-EF-NUM-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-NUM-002",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Применить hide-title rule",
+          "behavior_id": "EF-NUM-002",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "NUMBER_SCOPE_APPLIED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-SLIDE-NUMERATION-CANDIDATE-001-TITLE-VISIBILITY",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "B8-SCN-EF-NUM-002",
+          "to_state": "TITLE_RULE_APPLIED",
+          "transition_id": "TR-EF-NUM-002"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-STRUCTURAL-ORDER",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "add/delete/move/duplicate",
+          "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-STRUCTURAL-ORDER",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "NUMBERED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-SLIDE-NUMERATION-CANDIDATE-001-STRUCTURAL-ORDER",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-SLIDE-NUMERATION-CANDIDATE-001-STRUCTURAL-ORDER",
+          "to_state": "ORDER_RENUMBERED",
+          "transition_id": "TR-PRA-SLIDE-NUMERATION-CANDIDATE-001-STRUCTURAL-ORDER"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-LOCAL-OVERRIDE",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Blank/override selected slide",
+          "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-LOCAL-OVERRIDE",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "NUMBERED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-SLIDE-NUMERATION-CANDIDATE-001-LOCAL-OVERRIDE",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-SLIDE-NUMERATION-CANDIDATE-001-LOCAL-OVERRIDE",
+          "to_state": "OVERRIDE_APPLIED",
+          "transition_id": "TR-PRA-SLIDE-NUMERATION-CANDIDATE-001-LOCAL-OVERRIDE"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-HISTORY-PERSISTENCE",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Save undo redo reload",
+          "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-HISTORY-PERSISTENCE",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "OVERRIDE_APPLIED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-SLIDE-NUMERATION-CANDIDATE-001-HISTORY-PERSISTENCE",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-SLIDE-NUMERATION-CANDIDATE-001-HISTORY-PERSISTENCE",
+          "to_state": "RELOADED_STABLE",
+          "transition_id": "TR-PRA-SLIDE-NUMERATION-CANDIDATE-001-HISTORY-PERSISTENCE"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-EXPORT-PARITY",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "PRA-SLIDE-NUMERATION-CANDIDATE-001-EXPORT-PARITY",
+          "blocker": "ARTIFACT_ORACLE_AND_PPT_TOLERANCE_REQUIRED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve named blocker before package/runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-SLIDE-NUMERATION-CANDIDATE-001-EXPORT-PARITY",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "ARTIFACT_ORACLE_AND_PPT_TOLERANCE_REQUIRED",
+          "scenario_id": "PRA-SCN-SLIDE-NUMERATION-CANDIDATE-001-EXPORT-PARITY",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-PRA-SLIDE-NUMERATION-CANDIDATE-001-EXPORT-PARITY"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-CREATE-TYPES",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Создать title/body/list/legacy-migrated",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-CREATE-TYPES",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "EDITOR_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-CREATE-TYPES",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-CREATE-TYPES",
+          "to_state": "TEXT_TYPES_CREATED",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-CREATE-TYPES"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-EDIT-SYNC",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Редактировать text",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-EDIT-SYNC",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "TEXT_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-EDIT-SYNC",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-EDIT-SYNC",
+          "to_state": "TEXT_SYNCED",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-EDIT-SYNC"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-FORMATTING-HISTORY",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Применить format",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-FORMATTING-HISTORY",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "TEXT_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-FORMATTING-HISTORY",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-FORMATTING-HISTORY",
+          "to_state": "FORMAT_SETTLED",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-FORMATTING-HISTORY"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-LIST-KEYBOARD",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Tab/Enter/softbreak/delete",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-LIST-KEYBOARD",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "LIST_ACTIVE",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-LIST-KEYBOARD",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-LIST-KEYBOARD",
+          "to_state": "LIST_STATE_SETTLED",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-LIST-KEYBOARD"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-LINKS",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Создать/edit/remove link",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-LINKS",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "TEXT_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-LINKS",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-LINKS",
+          "to_state": "LINK_SETTLED",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-LINKS"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-PERSISTENCE-MIGRATION",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Reload legacy/current docs",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-PERSISTENCE-MIGRATION",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "DOC_SAVED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-PERSISTENCE-MIGRATION",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-PERSISTENCE-MIGRATION",
+          "to_state": "DOC_RELOADED",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-PERSISTENCE-MIGRATION"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-EXPORT-PPT",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-EXPORT-PPT",
+          "blocker": "ARTIFACT_ORACLE_AND_PPT_TOLERANCE_REQUIRED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve named blocker before package/runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-EXPORT-PPT",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "ARTIFACT_ORACLE_AND_PPT_TOLERANCE_REQUIRED",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-EXPORT-PPT",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-EXPORT-PPT"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-A11Y",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Navigate/edit via semantics",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-A11Y",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "TEXT_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package design and source seam review",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Editor + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-A11Y",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-A11Y",
+          "to_state": "A11Y_OPERABLE",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-A11Y"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "PRA-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS",
+          "blocker": "EXPENSIVE_NONDETERMINISTIC_AI_AUTHORITY_REQUIRED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve named blocker before package/runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product AI + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "REQ-EDITOR-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "EXPENSIVE_NONDETERMINISTIC_AI_AUTHORITY_REQUIRED",
+          "scenario_id": "PRA-SCN-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-PRA-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-LIB-FOLDER-NAME-LIMIT-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "EF-LIB-FOLDER-NAME-LIMIT-001",
+          "blocker": "NONE",
+          "classification": "ORACLE_REQUIRED",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package review before runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Library + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 0,
+            "current_version": null,
+            "current_version_cardinality": 0,
+            "key": "LIBRARY-NAME-LIMIT-001:FOLDER-NAME-LIMIT",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-LIB-FOLDER-NAME-LIMIT-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-EF-LIB-FOLDER-NAME-LIMIT-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-LIB-FILE-NAME-LIMIT-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Rename file",
+          "behavior_id": "EF-LIB-FILE-NAME-LIMIT-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "FILE_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package review before runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Library + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "LIBRARY-NAME-LIMIT-002:FILE-NAME-LIMIT",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-LIB-FILE-NAME-LIMIT-001",
+          "to_state": "FILE_RENAMED_OR_REJECTED",
+          "transition_id": "TR-EF-LIB-FILE-NAME-LIMIT-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-LIB-FILE-NAME-NORMALIZATION-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "EF-LIB-FILE-NAME-NORMALIZATION-001",
+          "blocker": "NORMALIZATION_POLICY_NOT_ACCEPTED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Product Library chooses trim/preserve and counting unit",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Library + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "LIBRARY-NAME-LIMIT-002:FILE-NAME-NORMALIZATION",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "NORMALIZATION_POLICY_NOT_ACCEPTED",
+          "scenario_id": "SCN-EF-LIB-FILE-NAME-NORMALIZATION-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-EF-LIB-FILE-NAME-NORMALIZATION-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-MEDIA-LOCAL-FILENAME-MAPPING-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Drop named File or paste unnamed Blob",
+          "behavior_id": "EF-MEDIA-LOCAL-FILENAME-MAPPING-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "SOURCE_RECEIVED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package review before runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Library + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "MEDIA-FILENAME-001:LOCAL-FILENAME-MAPPING",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-MEDIA-LOCAL-FILENAME-MAPPING-001",
+          "to_state": "UPLOAD_FILE_BUILT",
+          "transition_id": "TR-EF-MEDIA-LOCAL-FILENAME-MAPPING-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-MEDIA-SERVER-FILENAME-READBACK-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "EF-MEDIA-SERVER-FILENAME-READBACK-001",
+          "blocker": "SERVER_STORED_FILENAME_PUBLIC_PROJECTION_MISSING",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Product Media API supplies closed complete owner-scoped schema and cleanup endpoint",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Library + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "MEDIA-FILENAME-001:SERVER-FILENAME-READBACK",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "SERVER_STORED_FILENAME_PUBLIC_PROJECTION_MISSING",
+          "scenario_id": "SCN-EF-MEDIA-SERVER-FILENAME-READBACK-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-EF-MEDIA-SERVER-FILENAME-READBACK-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-OFFLINE-MEDIA-LOCAL-CREATION-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "Paste one image while offline",
+          "behavior_id": "EF-OFFLINE-MEDIA-LOCAL-CREATION-001",
+          "blocker": "NONE",
+          "classification": "TERMINAL",
+          "credit": 0,
+          "from_state": "OFFLINE_EDITOR_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Independent package review before runtime",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Library + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "OFFLINE-MEDIA-002:OFFLINE-LOCAL-CREATION",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "Implementation NOT_RUN; Product PASS не выдан",
+          "scenario_id": "SCN-EF-OFFLINE-MEDIA-LOCAL-CREATION-001",
+          "to_state": "LOCAL_MEDIA_CREATED",
+          "transition_id": "TR-EF-OFFLINE-MEDIA-LOCAL-CREATION-001"
+        },
+        {
+          "accepted43_pointer": {
+            "behavior_id": "EF-OFFLINE-MEDIA-RECONNECT-READBACK-001",
+            "cardinality": 1,
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/accepted43-design-linkage.json"
+          },
+          "action": "UNKNOWN_ACTION",
+          "behavior_id": "EF-OFFLINE-MEDIA-RECONNECT-READBACK-001",
+          "blocker": "RECONNECT_RETRY_BUDGET_AND_REQUEST_ATTRIBUTION_REQUIRED",
+          "classification": "TESTABILITY_GAP",
+          "credit": 0,
+          "from_state": "UNKNOWN_FROM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Product sets retry budget; QA binds one terminal per request and exact item correlation",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "Product Library + QA",
+          "prior_cardinality": 1,
+          "prior_inventory": "UNCLASSIFIED",
+          "product_pass": false,
+          "requirement_pointer": {
+            "cardinality": 1,
+            "current_version": 1,
+            "current_version_cardinality": 1,
+            "key": "OFFLINE-MEDIA-002:OFFLINE-RECONNECT-READBACK",
+            "path": "/home/qa/slider/slider-qa-docs/docs/knowledge/requirements.json"
+          },
+          "residual_risk": "RECONNECT_RETRY_BUDGET_AND_REQUEST_ATTRIBUTION_REQUIRED",
+          "scenario_id": "SCN-EF-OFFLINE-MEDIA-RECONNECT-READBACK-001",
+          "to_state": "UNKNOWN_TO",
+          "transition_id": "TR-EF-OFFLINE-MEDIA-RECONNECT-READBACK-001"
+        }
+      ]
+    },
+    "schema_version": {
+      "const": "accepted43-transition-reconciliation-v1"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_INVENTORY_RECONCILIATION_NOT_PRODUCT_PASS"
+    }
+  },
+  "required": [
+    "counts",
+    "product",
+    "provenance",
+    "rows",
+    "schema_version",
+    "status"
+  ],
+  "title": "Принятая сверка переходов accepted43",
+  "type": "object"
+}

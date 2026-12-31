@@ -1,0 +1,37 @@
+@startuml SM-PPTX-JOB
+title SM-PPTX-JOB — PPTX import/export job lifecycle
+hide empty description
+skinparam shadowing false
+
+state "File selected" as Selected
+state "Validation rejected" as Rejected
+state "Upload pending" as Uploading
+state "Queued" as Pending
+state "Processing" as Processing
+state "Done with content" as Done
+state "Failed" as Failed
+state "Outdated/not-found" as Missing
+state "Confirm read" as Confirming
+state "Dashboard artifact gap" as ArtifactGap
+state "Cleanup complete" as Clean
+
+[*] --> Selected : TR-PPTX-JOB-001\ntrigger: Dashboard import/file select\nguard: user authenticated\nhandler/store: ImportPresentation/dropzone stores File\nAPI: request ещё не отправлен\npersistence: local selection only\nhydration/render: filename/progress UI\noracle: TC-DASHUI-008\nerror/race/cleanup: replace selection revokes prior local state
+Selected --> Rejected : TR-PPTX-JOB-002\ntrigger: invalid MIME/body/zip или boundary fixture\nguard: client/service validation fails\nhandler/store: handleFile или convert route validation\nAPI: POST /pptx_to_web/api/convert returns 400/validation error\npersistence: Redis job/result не создаётся\nhydration/render: error visible; no dashboard card\noracle: TC-PPTX-005/006/013, TC-DASHUI-009/010\nerror/race/cleanup: uploaded temp file absent/deleted
+Selected --> Uploading : TR-PPTX-JOB-003\ntrigger: valid PPTX submit\nguard: Bearer token + PPTX Content-Type\nhandler/store: ImportPresentation -> converter /api/convert\nAPI: POST convert binary body, optional x-title\npersistence: new uid + Redis Pending with TTL\nhydration/render: upload/progress pending\noracle: TC-PPTX-001..003\nerror/race/cleanup: temp source path deleted in finally
+Uploading --> Rejected : TR-PPTX-JOB-004\ntrigger: missing/invalid authorization\nguard: checkAuthorized != 200\nhandler/store: convert rejects request\nAPI: POST convert returns 401; status/confirm auth validation 400 by deployed contract\npersistence: job state unavailable\nhydration/render: auth error\noracle: TC-PPTX-007/015/016\nerror/race/cleanup: no status disclosure without auth
+Uploading --> Pending : TR-PPTX-JOB-005\ntrigger: convert accepted\nguard: valid zip and no conflicting active job\nhandler/store: setProcessingStatus(Pending) -> processPromise\nAPI: POST response success + uid\npersistence: Redis user record {uid,pending,time}\nhydration/render: poll scheduled\noracle: TC-PPTX-001\nerror/race/cleanup: source saved only when worker concurrency full
+Uploading --> Rejected : TR-PPTX-JOB-006\ntrigger: duplicate upload while active\nguard: current status active/outdated policy\nhandler/store: getProcessingStatus + expireTime\nAPI: POST convert returns 429\npersistence: existing job retained\nhydration/render: retry timing exposed by error\noracle: AUTO-014 / TESTABILITY_GAP performance budget\nerror/race/cleanup: no blind retry; retry after explicit bounded policy
+Pending --> Processing : TR-PPTX-JOB-007\ntrigger: worker pre-processing callback\nguard: queued prom starts\nhandler/store: loadPptx callback -> setProcessingStatus(Processing)\nAPI: GET status polling observes processing\npersistence: Redis Processing\nhydration/render: progress continues\noracle: TC-PPTX-001\nerror/race/cleanup: polling interval configurable; no unbounded loop
+Processing --> Processing : TR-PPTX-JOB-008\ntrigger: status poll before terminal result\nguard: status pending/processing\nhandler/store: getProcessingStatus/getResult\nAPI: GET /pptx_to_web/api/status\npersistence: status record unchanged\nhydration/render: current status rendered\noracle: TC-PPTX-001/AUTO-014\nerror/race/cleanup: timeout/429 classified, not product FAIL
+Processing --> Done : TR-PPTX-JOB-009\ntrigger: loadPptx success + result saved\nguard: stored result readable\nhandler/store: saveResult -> setProcessingStatus(Done)\nAPI: next GET status returns done + content\npersistence: serialized content + hasErrors + TTL\nhydration/render: data.content.slides available\noracle: TB-PPTX-001/TC-PPTX-001\nerror/race/cleanup: Done without result falls back to processing
+Processing --> Failed : TR-PPTX-JOB-010\ntrigger: converter exception\nguard: loadPptx rejects\nhandler/store: setProcessingStatus(Failed) + alert/log\nAPI: GET status returns failed\npersistence: failed status; failed source may be retained operationally\nhydration/render: terminal error\noracle: TC-PPTX-005/006\nerror/race/cleanup: no implicit retry; new explicit upload creates new uid
+Pending --> Missing : TR-PPTX-JOB-011\ntrigger: status with absent/foreign/stale uid\nguard: not-found или outdated\nhandler/store: getProcessingStatus\nAPI: GET status returns 404\npersistence: unrelated job not exposed\nhydration/render: terminal missing state\noracle: TC-PPTX-008..010\nerror/race/cleanup: user isolation preserved
+Done --> Confirming : TR-PPTX-JOB-012\ntrigger: consumer read complete\nguard: uid matches current record\nhandler/store: confirm-read\nAPI: POST /pptx_to_web/api/confirm-read\npersistence: Redis status/result/hasErrors deleted\nhydration/render: success response\noracle: TC-PPTX-011/014\nerror/race/cleanup: repeated confirm is idempotent 200 or accepted 404 contract
+Confirming --> ArtifactGap : TR-PPTX-JOB-013\ntrigger: Dashboard expects created presentation\nguard: conversion content accepted\nhandler/store: dashboard import consumption chain\nAPI: dashboard artifact create/read-back endpoint order not proven here\npersistence: created presentation identity not fully traced\nhydration/render: card appearance requires UI read-back\noracle: GAP-PPTX-001/TC-DASHUI-008\nerror/race/cleanup: TESTABILITY_GAP, flow status needs-refresh
+ArtifactGap --> Clean : TR-PPTX-JOB-014\ntrigger: cleanup/restore\nguard: created artifact id known and QA-owned\nhandler/store: dashboard delete/restore strategy\nAPI: cleanup endpoint + GET list read-back\npersistence: no residual QA artifact\nhydration/render: baseline dashboard list\noracle: TG-PPTX-001\nerror/race/cleanup: unknown artifact id blocks destructive cleanup
+
+Rejected --> [*]
+Failed --> [*]
+Missing --> [*]
+Clean --> [*]
+@enduml

@@ -1,0 +1,1436 @@
+{
+  "artifact_cleanup": {
+    "index_updates": false,
+    "lifecycle": "ignored immutable until independent review; delete after accepted durable transfer",
+    "live_actions": false,
+    "product_edits": false,
+    "runtime_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "IGNORED_IMMUTABLE_TEST_DESIGN_FROM_ACCEPTED_LOGIC_MODEL_V1",
+  "basis": {
+    "autotests_commit": "88ceaee648d3a6bcece89477249e240d9c89183e",
+    "codexcli_commit": "b3c797fc5f977ca58f35e4497816f77e41335a12",
+    "docs_commit": "9aee42ff94fe0590e93d7cce651a088aeff268f2",
+    "docs_worktree": "CLEAN",
+    "durable_artifact": "docs/knowledge/ef-shape-font-family-sync-001-logic-model-reconciliation.json",
+    "durable_artifact_sha256": "f53055804dac1bd4f799355de758950f37689bf2884eb75529016e8f61b9ef8c",
+    "editor_commit": "f52d09198fdd4144d3efb086554f0119638e927d",
+    "logic_model_sha256": "57b0aa0c12bf23a451c7d3fb28442498b77b5a9654f2ba8cb057dd1a7fc1cf75",
+    "sole_rule_branch_state_basis": true
+  },
+  "behavior_id": "EF-SHAPE-FONT-FAMILY-SYNC-001",
+  "cases": [
+    {
+      "action": "render component and capture FontFamily context",
+      "blocker": "NONE_DESIGN",
+      "case_id": "TD-SHAPE-FONT-C01-FALLBACK",
+      "covers": {
+        "edges": [
+          "EDGE-01",
+          "EDGE-02"
+        ],
+        "inputs": [
+          "IN-01"
+        ],
+        "outputs": [
+          "FontFamily control receives current family context"
+        ],
+        "risks": [],
+        "rules": [
+          "RULE-01-CURRENT-FALLBACK"
+        ],
+        "states": []
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [
+          "ItemStore.getItemForUpdate",
+          "GlobalSettingsStore.fonts",
+          "FontFamily render boundary"
+        ],
+        "real": []
+      },
+      "design_status": "DESIGN_READY",
+      "execution": "automated",
+      "layer_reason": "component boundary is the fastest layer exposing store-backed context fallback",
+      "oracle": {
+        "expected": "explicit item family wins; otherwise current text-type global family is supplied",
+        "independent_readback": "NOT_APPLICABLE_COMPONENT",
+        "persistence": "NOT_APPLICABLE_COMPONENT",
+        "scope": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_NOT_PRODUCT",
+        "source": "logic_model_v1 RULE-01/EDGE-01/EDGE-02"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "isolated FontFamilyOption component with controlled ItemStore and GlobalSettingsStore"
+      ],
+      "primary_layer": "component",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "component harness can inject stores without browser/network"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-DERIVATION",
+      "side_effects_cleanup": {
+        "cleanup": "reset isolated stores",
+        "expected": []
+      },
+      "technique": [
+        "equivalence-partitioning"
+      ],
+      "test_data": {
+        "lifecycle": "disposable",
+        "ownership": "task-owned in-memory",
+        "rows": [
+          {
+            "expected_context": "Inter",
+            "global_font_family": "Roboto",
+            "item_font_family": "Inter",
+            "name": "explicit"
+          },
+          {
+            "expected_context": "Roboto",
+            "global_font_family": "Roboto",
+            "item_font_family": null,
+            "name": "fallback"
+          }
+        ]
+      }
+    },
+    {
+      "action": "invoke font-family callback once per decision row",
+      "blocker": "NONE_DESIGN",
+      "case_id": "TD-SHAPE-FONT-C02-DECISION",
+      "covers": {
+        "edges": [
+          "EDGE-03",
+          "EDGE-04",
+          "EDGE-05",
+          "EDGE-06"
+        ],
+        "inputs": [
+          "IN-02",
+          "IN-03",
+          "IN-04"
+        ],
+        "outputs": [
+          "fontFamily mutation tuples",
+          "conditional fontWeight 400 tuples"
+        ],
+        "risks": [
+          "RISK-01"
+        ],
+        "rules": [
+          "RULE-02-SELECTION-TYPE",
+          "RULE-03-ALL-SELECTED-SYNC",
+          "RULE-04-CUSTOM-FONT"
+        ],
+        "states": [
+          "FONT_CONTROL_READY",
+          "FAMILY_GROUP_MUTATION_REQUESTED",
+          "CUSTOM_FAMILY_MATCHED",
+          "WEIGHT_400_GROUP_MUTATION_REQUESTED"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [
+          "SelectHelperStore.allSelected",
+          "ItemStore.isType",
+          "ItemStore.groupOperation",
+          "GlobalSettingsStore.customFontFamilies"
+        ],
+        "real": [
+          "FontFamilyOption handler"
+        ]
+      },
+      "design_status": "DESIGN_READY",
+      "execution": "automated",
+      "layer_reason": "component test observes branching and tuples without duplicating the accepted UI path",
+      "oracle": {
+        "expected": "all selected items receive the requested family; action type follows all-text versus shape/mixed; weight 400 operation exists only for custom family",
+        "independent_readback": "captured groupOperation calls",
+        "persistence": "NOT_APPLICABLE_COMPONENT",
+        "scope": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_NOT_PRODUCT",
+        "source": "logic_model_v1 RULE-02/03/04 and EDGE-03..06"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "isolated component handler reachable with exact selected item types and custom-font catalog"
+      ],
+      "primary_layer": "component",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "testability adapter exposes callback or renders component"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-TRANSFORM",
+      "side_effects_cleanup": {
+        "cleanup": "restore store mocks and selected items",
+        "expected": [
+          "captured calls only"
+        ]
+      },
+      "technique": [
+        "decision-table",
+        "combinatorial-testing"
+      ],
+      "test_data": {
+        "lifecycle": "disposable",
+        "ownership": "task-owned in-memory",
+        "requested_family": "TaskOwnedFont",
+        "rows": [
+          {
+            "action_type": "textStore.updateFont",
+            "cardinality": "single",
+            "custom": false,
+            "family_operation": true,
+            "id": "D1",
+            "selection_type": "all-text",
+            "weight_operation": false
+          },
+          {
+            "action_type": "textStore.updateFont",
+            "cardinality": "multi",
+            "custom": true,
+            "family_operation": true,
+            "id": "D2",
+            "selection_type": "all-text",
+            "weight_operation": true
+          },
+          {
+            "action_type": "updateFont",
+            "cardinality": "multi",
+            "custom": false,
+            "family_operation": true,
+            "id": "D3",
+            "selection_type": "shape-or-mixed",
+            "weight_operation": false
+          },
+          {
+            "action_type": "updateFont",
+            "cardinality": "single",
+            "custom": true,
+            "family_operation": true,
+            "id": "D4",
+            "selection_type": "shape-or-mixed",
+            "weight_operation": true
+          }
+        ]
+      }
+    },
+    {
+      "action": "invoke current two-argument entry calls and inspect resolved call shape and store events",
+      "blocker": "NONE_DESIGN",
+      "case_id": "TD-SHAPE-FONT-U01-NO-HISTORY",
+      "covers": {
+        "edges": [
+          "EDGE-05",
+          "EDGE-06",
+          "EDGE-07",
+          "EDGE-08",
+          "EDGE-09",
+          "EDGE-10"
+        ],
+        "inputs": [
+          "IN-05"
+        ],
+        "outputs": [
+          "addAction NOT_REACHED"
+        ],
+        "risks": [],
+        "rules": [
+          "RULE-05-NO-HISTORY-NORMAL-LOCK"
+        ],
+        "states": [
+          "lock true",
+          "normal mutation",
+          "lock false"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [
+          "resolved store mutation",
+          "toggleLockActions",
+          "addAction"
+        ],
+        "real": [
+          "groupOperation control flow"
+        ]
+      },
+      "design_status": "DESIGN_READY",
+      "execution": "automated",
+      "layer_reason": "deterministic state rule has no browser/network dependency",
+      "oracle": {
+        "expected": "map booleans act only as Array.map thisArg; isHistory defaults false; lock true and normal lock false occur; addAction is not reached",
+        "independent_readback": "event ledger of lock/mutation/addAction",
+        "persistence": "NOT_APPLICABLE_UNIT",
+        "scope": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_NOT_PRODUCT",
+        "source": "logic_model_v1 history_entry_contract and RULE-05"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "isolated groupOperation spy and deterministic selected item"
+      ],
+      "primary_layer": "unit",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "unit adapter can call groupOperation with controlled store methods"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-STORE-CONTRACT",
+      "side_effects_cleanup": {
+        "cleanup": "force isolated lock false and clear event ledger",
+        "expected": [
+          "temporary lock toggles in isolated store"
+        ]
+      },
+      "technique": [
+        "behavior-output-state-unit"
+      ],
+      "test_data": {
+        "lifecycle": "disposable",
+        "ownership": "task-owned in-memory",
+        "rows": [
+          {
+            "custom": false
+          },
+          {
+            "custom": true
+          }
+        ]
+      }
+    },
+    {
+      "action": "invoke callback for standard and custom family with zero selection",
+      "blocker": "NONE_DESIGN",
+      "case_id": "TD-SHAPE-FONT-U02-ZERO",
+      "covers": {
+        "edges": [
+          "EDGE-04",
+          "EDGE-05",
+          "EDGE-07",
+          "EDGE-09"
+        ],
+        "inputs": [
+          "IN-03"
+        ],
+        "outputs": [
+          "no item mutation"
+        ],
+        "risks": [
+          "RISK-06"
+        ],
+        "rules": [
+          "RULE-08-ZERO-SELECTION"
+        ],
+        "states": [
+          "ZERO_SELECTION",
+          "NO_ITEM_MUTATION_REQUESTED"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [
+          "selection store",
+          "groupOperation action resolution"
+        ],
+        "real": [
+          "empty-array branch semantics"
+        ]
+      },
+      "design_status": "DESIGN_READY",
+      "execution": "automated",
+      "layer_reason": "zero boundary is deterministic and cheapest at unit level",
+      "oracle": {
+        "expected": "every([]) chooses all-text branch; mapped tuple arrays are empty; no item mutation action executes",
+        "independent_readback": "zero mutation calls in event ledger",
+        "persistence": "NOT_APPLICABLE_UNIT",
+        "scope": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_NOT_PRODUCT",
+        "source": "logic_model_v1 RULE-08/CUR-SHAPE-FONT-T03"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "allSelected is exactly empty"
+      ],
+      "primary_layer": "unit",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "zero-selection handler seam callable without UI"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-ZERO-SELECTION",
+      "side_effects_cleanup": {
+        "cleanup": "force lock false and clear events",
+        "expected": [
+          "normal lock toggles may occur in isolated group operation"
+        ]
+      },
+      "technique": [
+        "boundary-value-analysis",
+        "state-transition-testing"
+      ],
+      "test_data": {
+        "lifecycle": "disposable",
+        "ownership": "task-owned in-memory",
+        "rows": [
+          {
+            "custom": false,
+            "selection": []
+          },
+          {
+            "custom": true,
+            "selection": []
+          }
+        ]
+      }
+    },
+    {
+      "action": "execute groupOperation and capture exception plus lock events",
+      "blocker": "NONE_DESIGN",
+      "case_id": "TD-SHAPE-FONT-U03-LOCK-EXCEPTION",
+      "covers": {
+        "edges": [
+          "EDGE-07",
+          "EDGE-08",
+          "EDGE-09"
+        ],
+        "inputs": [
+          "IN-05"
+        ],
+        "outputs": [
+          "mutation exception",
+          "unlock not reached"
+        ],
+        "risks": [
+          "RISK-07"
+        ],
+        "rules": [
+          "RULE-09-LOCK-EXCEPTION"
+        ],
+        "states": [
+          "MUTATION_LOCKED",
+          "MUTATION_EXCEPTION_LOCK_MAY_REMAIN_SET"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [
+          "throwing resolved store action",
+          "toggleLockActions"
+        ],
+        "real": [
+          "groupOperation control flow"
+        ]
+      },
+      "design_status": "DESIGN_READY",
+      "execution": "automated",
+      "layer_reason": "forced exception and lock-state observation require deterministic unit isolation",
+      "oracle": {
+        "expected": "exception propagates; lock true is observed; normal lock false edge is not reached; possible lock-stuck state is observable",
+        "independent_readback": "isolated lock flag after exception",
+        "persistence": "NOT_APPLICABLE_UNIT",
+        "scope": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_NOT_PRODUCT",
+        "source": "logic_model_v1 RULE-09/CUR-SHAPE-FONT-T04"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "isolated resolved mutation action throws after lock true"
+      ],
+      "primary_layer": "unit",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "throwing action seam and readable lock flag"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-LOCK-RECOVERY",
+      "side_effects_cleanup": {
+        "cleanup": "force lock false in test finally and assert restored state",
+        "expected": [
+          "lock may remain true"
+        ]
+      },
+      "technique": [
+        "state-transition-testing",
+        "recovery-testing"
+      ],
+      "test_data": {
+        "lifecycle": "disposable",
+        "ownership": "task-owned in-memory",
+        "throw_on_mutation_index": 0
+      }
+    },
+    {
+      "action": "invoke custom-family callback with controlled second-operation failure",
+      "blocker": "NONE_DESIGN",
+      "case_id": "TD-SHAPE-FONT-C03-NONATOMIC",
+      "covers": {
+        "edges": [
+          "EDGE-05",
+          "EDGE-06",
+          "EDGE-07",
+          "EDGE-08",
+          "EDGE-10"
+        ],
+        "inputs": [
+          "IN-04",
+          "IN-05"
+        ],
+        "outputs": [
+          "family applied before weight failure",
+          "no history action"
+        ],
+        "risks": [
+          "RISK-02",
+          "RISK-07"
+        ],
+        "rules": [
+          "RULE-04-CUSTOM-FONT",
+          "RULE-05-NO-HISTORY-NORMAL-LOCK",
+          "RULE-09-LOCK-EXCEPTION"
+        ],
+        "states": [
+          "CUSTOM_FAMILY_MATCHED",
+          "MUTATION_EXCEPTION_LOCK_MAY_REMAIN_SET"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [
+          "custom font catalog",
+          "throwing weight action",
+          "lock control",
+          "addAction spy"
+        ],
+        "real": [
+          "FontFamilyOption ordering plus groupOperation flow"
+        ]
+      },
+      "design_status": "DESIGN_READY",
+      "execution": "automated",
+      "layer_reason": "component layer proves ordering across two handler calls without duplicating full UI",
+      "oracle": {
+        "expected": "family operation completes before weight operation starts; weight failure can leave family-vs-weight partial state; neither call creates history; lock may remain set",
+        "independent_readback": "isolated item-state snapshot and event order",
+        "persistence": "NOT_APPLICABLE_COMPONENT",
+        "scope": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_NOT_PRODUCT",
+        "source": "logic_model_v1 RISK-02/RULE-04/05/09"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "two selected items",
+        "custom family match",
+        "family group succeeds",
+        "first weight mutation throws"
+      ],
+      "primary_layer": "component",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "component harness supports controlled failure on second group operation"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-PARTIAL-CUSTOM",
+      "side_effects_cleanup": {
+        "cleanup": "restore both item snapshots and force lock false",
+        "expected": [
+          "partial in-memory family mutation",
+          "possible lock true"
+        ]
+      },
+      "technique": [
+        "decision-table",
+        "state-transition-testing"
+      ],
+      "test_data": {
+        "lifecycle": "disposable",
+        "ownership": "task-owned in-memory",
+        "requested_family": "TaskOwnedCustom",
+        "selected": [
+          {
+            "family": "OldA",
+            "id": "A",
+            "weight": "700"
+          },
+          {
+            "family": "OldB",
+            "id": "B",
+            "weight": "600"
+          }
+        ]
+      }
+    },
+    {
+      "action": "do not execute until accepted validation policy exists; then invoke each proven class separately",
+      "blocker": "ORACLE_REQUIRED_EMPTY_AND_UNSUPPORTED_FAMILY",
+      "case_id": "TD-SHAPE-FONT-C04-INVALID-INPUT",
+      "covers": {
+        "edges": [
+          "EDGE-03",
+          "EDGE-05"
+        ],
+        "inputs": [
+          "IN-02"
+        ],
+        "outputs": [
+          "UNKNOWN"
+        ],
+        "risks": [
+          "RISK-03"
+        ],
+        "rules": [
+          "RULE-03-ALL-SELECTED-SYNC"
+        ],
+        "states": []
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [
+          "selection and store only after oracle acceptance"
+        ],
+        "real": []
+      },
+      "design_status": "BLOCKED_ORACLE_REQUIRED",
+      "execution": "automated",
+      "layer_reason": "component is the first boundary accepting callback values; Product outcome is currently undefined",
+      "oracle": {
+        "expected": "UNKNOWN_DO_NOT_INFER_FORWARD_OR_REJECT",
+        "independent_readback": "UNKNOWN_NOT_INFERRED",
+        "persistence": "UNKNOWN_NOT_INFERRED",
+        "scope": "ORACLE_REQUIRED",
+        "source": "logic_model_v1 RISK-03 and IN-02 unknowns"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "single selected shape",
+        "handler accepts a string at compile-time boundary"
+      ],
+      "primary_layer": "component",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "Product/QA accepted empty and unsupported family policy"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-INVALID-INPUT",
+      "side_effects_cleanup": {
+        "cleanup": "snapshot/restore item if runtime is later authorized",
+        "expected": [
+          "NONE_WHILE_BLOCKED"
+        ]
+      },
+      "technique": [
+        "equivalence-partitioning"
+      ],
+      "test_data": {
+        "excluded": [
+          {
+            "class": "null",
+            "reason": "outside typed string input evidence; no coercion contract"
+          }
+        ],
+        "lifecycle": "disposable",
+        "ownership": "task-owned in-memory",
+        "rows": [
+          {
+            "class": "empty-string",
+            "value": ""
+          },
+          {
+            "class": "unsupported-string",
+            "value": "__task_owned_missing_font__"
+          }
+        ]
+      }
+    },
+    {
+      "action": "through unique semantic FontFamily control select the known family using real pointer/keyboard input",
+      "blocker": "NONE_DESIGN_RUNTIME_PREFLIGHT_REQUIRED",
+      "case_id": "TD-SHAPE-FONT-UI01-ACCEPTED",
+      "covers": {
+        "edges": [
+          "EDGE-03",
+          "EDGE-05"
+        ],
+        "inputs": [
+          "IN-01",
+          "IN-02",
+          "IN-03"
+        ],
+        "outputs": [
+          "selected shape visibly uses chosen family"
+        ],
+        "risks": [
+          "RISK-01"
+        ],
+        "rules": [
+          "RULE-03-ALL-SELECTED-SYNC",
+          "RULE-06-ACCEPTED-TRANSITION"
+        ],
+        "states": [
+          "SHAPE_SELECTED",
+          "FAMILY_SYNCED"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [],
+        "real": [
+          "browser",
+          "Editor UI",
+          "FontFamily control",
+          "in-memory editor store"
+        ]
+      },
+      "design_status": "DESIGN_READY_WITH_RUNTIME_PREFLIGHT",
+      "execution": "automated",
+      "interaction": {
+        "initial_state": "SHAPE_SELECTED with exact one-item selection",
+        "reachability_oracle": "visible, unoccluded, unique and trial-click/actionable",
+        "resulting_state": "FAMILY_SYNCED visible state",
+        "target_semantics": "FontFamily control; exact accessible role/name must be bound before action"
+      },
+      "layer_reason": "UI is required for accepted user action and visible result but must not assert persistence",
+      "oracle": {
+        "expected": "selected shape reaches visible FAMILY_SYNCED state with the chosen family",
+        "independent_readback": "NOT_ASSERTED_IN_UI_CASE",
+        "persistence": "NOT_ASSERTED_IN_UI_CASE",
+        "scope": "ACCEPTED_PRODUCT_EXPECTED_NOT_EXECUTED",
+        "source": "accepted TR-EF-SHAPE-FONT-FAMILY-SYNC-001",
+        "supporting": "selection remains exact and current style observation matches chosen family"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "task-owned presentation",
+        "one regular text-bearing shape selected with observable selection",
+        "known available standard family different from initial"
+      ],
+      "primary_layer": "ui",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "olddev auth",
+        "task-owned presentation",
+        "unique role/name binding",
+        "available family fixture"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-ACCEPTED-UI",
+      "side_effects_cleanup": {
+        "cleanup": "discard disposable presentation or restore initial family through UI",
+        "expected": [
+          "in-memory style change"
+        ]
+      },
+      "technique": [
+        "scenario-testing"
+      ],
+      "test_data": {
+        "fixture": "task-owned presentation and standard installed family",
+        "lifecycle": "disposable",
+        "ownership": "task-owned"
+      }
+    },
+    {
+      "action": "future: change family, save, independently reopen/read back",
+      "blocker": "PERSISTENCE_AND_READBACK_CONTRACT_REQUIRED",
+      "case_id": "TD-SHAPE-FONT-E01-PERSISTENCE",
+      "covers": {
+        "edges": [],
+        "inputs": [],
+        "outputs": [
+          "UNKNOWN durable family state"
+        ],
+        "risks": [
+          "RISK-04"
+        ],
+        "rules": [
+          "RULE-07-DURABLE-READBACK"
+        ],
+        "states": [
+          "in-memory changed",
+          "saved",
+          "reopened"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [],
+        "real": [
+          "browser",
+          "save service",
+          "durable storage",
+          "reopen/readback boundary"
+        ]
+      },
+      "design_status": "BLOCKED_UNKNOWN_NOT_INFERRED",
+      "execution": "automated",
+      "layer_reason": "only E2E can prove durable cross-layer state, but current basis lacks its oracle and seam",
+      "oracle": {
+        "expected": "UNKNOWN_NOT_INFERRED_NOT_AN_EXPECTED_RESULT",
+        "independent_readback": "UNKNOWN_NOT_INFERRED",
+        "persistence": "UNKNOWN_NOT_INFERRED",
+        "scope": "BLOCKED",
+        "source": "logic_model_v1 RULE-07/RISK-04"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "not authorized until durable save endpoint, readback and cleanup contract are bound"
+      ],
+      "primary_layer": "e2e",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "accepted persistence oracle",
+        "exact save acknowledgement",
+        "independent reopen/readback",
+        "cleanup oracle"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-PERSISTENCE",
+      "side_effects_cleanup": {
+        "cleanup": "must be independently proven before execution",
+        "expected": [
+          "NONE_WHILE_BLOCKED"
+        ]
+      },
+      "technique": [
+        "state-transition-testing"
+      ],
+      "test_data": {
+        "fixture": "UNKNOWN",
+        "lifecycle": "disposable",
+        "ownership": "task-owned required"
+      }
+    },
+    {
+      "action": "future: export/open/edit/save/reopen with structural and visible readback",
+      "blocker": "POWERPOINT_FONT_FAMILY_PARITY_ORACLE_REQUIRED",
+      "case_id": "TD-SHAPE-FONT-E02-PPT",
+      "covers": {
+        "edges": [],
+        "inputs": [],
+        "outputs": [
+          "PowerPoint comparison UNKNOWN"
+        ],
+        "risks": [
+          "RISK-05"
+        ],
+        "rules": [],
+        "states": [
+          "exported",
+          "opened",
+          "reopened"
+        ]
+      },
+      "credit": {
+        "automation": false,
+        "product": false,
+        "reason": "DESIGN_ONLY_NOT_EXECUTED",
+        "runtime": false
+      },
+      "current_automation_mapping": {
+        "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+        "node": null,
+        "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING"
+      },
+      "dependencies": {
+        "mock": [],
+        "real": [
+          "PowerPoint",
+          "PPTX structural reader",
+          "font environment"
+        ]
+      },
+      "design_status": "BLOCKED_ORACLE_REQUIRED",
+      "execution": "automated",
+      "layer_reason": "cross-product round trip is E2E and explicitly deferred",
+      "oracle": {
+        "expected": "UNKNOWN_PARITY_NOT_PRODUCT_EXPECTED",
+        "independent_readback": "UNKNOWN",
+        "persistence": "UNKNOWN",
+        "scope": "BLOCKED_REFERENCE_ONLY",
+        "source": "PPT-REF-05 limited reference plus explicit reference gap"
+      },
+      "out_of_layer_assertions": [],
+      "preconditions": [
+        "deferred until PowerPoint parity scope is activated and exact font-family oracle accepted"
+      ],
+      "primary_layer": "e2e",
+      "quality_dimensions": [
+        "functional"
+      ],
+      "runtime_prerequisites": [
+        "exact parity decision",
+        "PowerPoint runtime",
+        "font environment binding"
+      ],
+      "scenario_id": "SCN-SHAPE-FONT-PPT-PARITY",
+      "side_effects_cleanup": {
+        "cleanup": "future disposable file cleanup",
+        "expected": [
+          "NONE_WHILE_BLOCKED"
+        ]
+      },
+      "technique": [
+        "scenario-testing"
+      ],
+      "test_data": {
+        "fixture": "future task-owned PPTX",
+        "lifecycle": "disposable",
+        "ownership": "task-owned"
+      }
+    }
+  ],
+  "category_coverage": {
+    "boundary": "C01/U02",
+    "negative": "C04 BLOCKED",
+    "persistence_reload": "E01 BLOCKED",
+    "positive": "C02/UI01",
+    "recovery": "U03",
+    "state_transition": "U03/UI01",
+    "unclassified": 0,
+    "visual_layout": "NOT_APPLICABLE_NO_LAYOUT_RULE"
+  },
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_LIBRARY_OR_API_IMPLEMENTATION_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "/logic_model_v1",
+        "path": "docs/knowledge/ef-shape-font-family-sync-001-logic-model-reconciliation.json@9aee42ff94fe0590e93d7cce651a088aeff268f2",
+        "purpose": "exact accepted rule/risk/transition basis and hash verification"
+      }
+    ],
+    "qa_memory": "PASS_PROCESS_ONLY_NO_PRODUCT_ORACLE_REUSE",
+    "receipt_set_sha256": "10bbdfcdf64805c0ac5376659c12cb042bfc3b7ae42e9f1fecaeb63b05692d7b",
+    "receipts": [
+      {
+        "id": "SC-DOCS-STATUS",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "green; 2813 chunks; latest incremental update complete",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DOCS-LOGIC",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "durable EF-SHAPE-FONT-FAMILY-SYNC-001 logic_model_v1 and schema/tests surfaced",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-CONTEXT-REGISTRY",
+        "project": "/home/qa/CodexCLI",
+        "result": "qa-methodology-knowledge 38 chunks and powerpoint-reference-knowledge 9 chunks indexed",
+        "tool": "codebase_context"
+      },
+      {
+        "id": "SC-METHODOLOGY-PRIMARY",
+        "project": "/home/qa/CodexCLI",
+        "result": "decision, state, persistence, layering and E2E methodology candidates surfaced",
+        "tool": "codebase_context_search"
+      },
+      {
+        "id": "SC-METHODOLOGY-GAP",
+        "project": "/home/qa/CodexCLI",
+        "result": "exact decision-table, equivalence, pairwise seed and invalid-state cards surfaced",
+        "tool": "codebase_context_search"
+      },
+      {
+        "id": "SC-PPT-PRIMARY",
+        "project": "/home/qa/CodexCLI",
+        "result": "PowerPoint text-bearing shape, persistence and font-environment reference surfaced",
+        "tool": "codebase_context_search"
+      },
+      {
+        "id": "SC-PPT-GAP",
+        "project": "/home/qa/CodexCLI",
+        "result": "no exact multi-selection font-family reference; PPT-REF-05 remains limited comparison reference",
+        "tool": "codebase_context_search"
+      },
+      {
+        "id": "SC-AUTOTESTS-MAPPING",
+        "project": "/home/qa/slider/slider-autotests",
+        "result": "no exact behavior/case mapping surfaced; adjacent editor font-curve node is non-equivalent",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-WATCHER-CLEANUP",
+        "project": "/home/qa/CodexCLI",
+        "result": "local stop PASS; status reports CodexCLI watched by another process, foreign watcher untouched",
+        "tool": "codebase_watch stop/status"
+      }
+    ]
+  },
+  "coverage_proof": {
+    "api_cases": 0,
+    "decision_reduction": {
+      "cartesian_size": 8,
+      "claim": "all 2-way pairs covered; state/error seeds remain separate because they have distinct failure causes",
+      "factors": {
+        "cardinality": [
+          "single",
+          "multi"
+        ],
+        "custom": [
+          false,
+          true
+        ],
+        "selection_type": [
+          "all-text",
+          "shape-or-mixed"
+        ]
+      },
+      "mandatory_seeds": [
+        "zero selection",
+        "lock exception",
+        "custom second-operation failure"
+      ],
+      "pairwise_pairs_covered": 12,
+      "pairwise_pairs_total": 12,
+      "selected_count": 4,
+      "selected_rows": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    "duplicate_credit_claims": 0,
+    "orphan_risks": [],
+    "orphan_rules": [],
+    "risk_count": 7,
+    "risk_to_cases": {
+      "RISK-01": [
+        "TD-SHAPE-FONT-C02-DECISION",
+        "TD-SHAPE-FONT-UI01-ACCEPTED"
+      ],
+      "RISK-02": [
+        "TD-SHAPE-FONT-C03-NONATOMIC"
+      ],
+      "RISK-03": [
+        "TD-SHAPE-FONT-C04-INVALID-INPUT"
+      ],
+      "RISK-04": [
+        "TD-SHAPE-FONT-E01-PERSISTENCE"
+      ],
+      "RISK-05": [
+        "TD-SHAPE-FONT-E02-PPT"
+      ],
+      "RISK-06": [
+        "TD-SHAPE-FONT-U02-ZERO"
+      ],
+      "RISK-07": [
+        "TD-SHAPE-FONT-U03-LOCK-EXCEPTION",
+        "TD-SHAPE-FONT-C03-NONATOMIC"
+      ]
+    },
+    "risks_covered": 7,
+    "rule_count": 9,
+    "rule_to_cases": {
+      "RULE-01-CURRENT-FALLBACK": [
+        "TD-SHAPE-FONT-C01-FALLBACK"
+      ],
+      "RULE-02-SELECTION-TYPE": [
+        "TD-SHAPE-FONT-C02-DECISION"
+      ],
+      "RULE-03-ALL-SELECTED-SYNC": [
+        "TD-SHAPE-FONT-C02-DECISION",
+        "TD-SHAPE-FONT-C04-INVALID-INPUT",
+        "TD-SHAPE-FONT-UI01-ACCEPTED"
+      ],
+      "RULE-04-CUSTOM-FONT": [
+        "TD-SHAPE-FONT-C02-DECISION",
+        "TD-SHAPE-FONT-C03-NONATOMIC"
+      ],
+      "RULE-05-NO-HISTORY-NORMAL-LOCK": [
+        "TD-SHAPE-FONT-U01-NO-HISTORY",
+        "TD-SHAPE-FONT-C03-NONATOMIC"
+      ],
+      "RULE-06-ACCEPTED-TRANSITION": [
+        "TD-SHAPE-FONT-UI01-ACCEPTED"
+      ],
+      "RULE-07-DURABLE-READBACK": [
+        "TD-SHAPE-FONT-E01-PERSISTENCE"
+      ],
+      "RULE-08-ZERO-SELECTION": [
+        "TD-SHAPE-FONT-U02-ZERO"
+      ],
+      "RULE-09-LOCK-EXCEPTION": [
+        "TD-SHAPE-FONT-U03-LOCK-EXCEPTION",
+        "TD-SHAPE-FONT-C03-NONATOMIC"
+      ]
+    },
+    "rules_covered": 9
+  },
+  "design_status": "READY_FOR_INDEPENDENT_REVIEW",
+  "exclusions": [
+    {
+      "combination": "null family input",
+      "reason": "typed string boundary contains no null/coercion evidence",
+      "residual_risk": "null policy remains outside design until authority exists"
+    },
+    {
+      "combination": "full browser x viewport x input-mode matrix",
+      "reason": "no environment-dependent rule is proven",
+      "residual_risk": "runtime preflight uses one production browser/viewport/input mode"
+    },
+    {
+      "combination": "API layer",
+      "reason": "no API boundary in accepted logic model",
+      "residual_risk": "future persistence discovery may add a separate API design"
+    },
+    {
+      "combination": "persistence/reopen expected result",
+      "reason": "UNKNOWN_NOT_INFERRED",
+      "residual_risk": "E2E case remains blocked, not credited"
+    },
+    {
+      "combination": "PowerPoint parity expected result",
+      "reason": "ORACLE_REQUIRED and later backlog",
+      "residual_risk": "comparison case remains blocked"
+    }
+  ],
+  "existing_coverage": {
+    "adjacent_non_equivalent_nodes": [
+      "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists"
+    ],
+    "credit": 0,
+    "exact_mapping_status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+    "exact_nodes": []
+  },
+  "handoff": {
+    "automation_target": "slider-autotests after independent design acceptance",
+    "next_step": "independent review only",
+    "product_verdict": "NOT_ISSUED",
+    "runtime_executed": false,
+    "testability_gaps": [
+      "unit/component adapter for TypeScript handler/store seams",
+      "accepted invalid-family policy",
+      "durable save/readback/cleanup contract",
+      "exact unique UI semantic target preflight",
+      "PowerPoint parity oracle"
+    ]
+  },
+  "methodology_selection": {
+    "artifact": "qa-methodology-knowledge",
+    "context_channel": "socraticode-context",
+    "context_registry_receipt_sha256": "481c58d6b6145b4747dadc35e64c7bee29f89a6ebb9059532209ab22e689d6e5",
+    "methodology_gaps": [],
+    "query_count": 2,
+    "rejected_knowledge_ids": [
+      {
+        "id": "K-COPELAND-BOUNDARY-TRIPLE",
+        "reason": "no numeric or ordered family limit is proven"
+      },
+      {
+        "id": "K-COPELAND-PAIRWISE-SEEDS",
+        "reason": "2x2x2 matrix is fully pair-covered by four explicit rows plus mandatory exception seeds; no larger combinatorial domain"
+      },
+      {
+        "id": "K-SAVIN-BROWSER-ENVIRONMENT",
+        "reason": "no browser/viewport-dependent font-family rule is proven"
+      },
+      {
+        "id": "K-TANG-E2E-USER-RESULT",
+        "reason": "accepted transition is sufficiently isolated at UI; E2E is reserved for blocked durable readback"
+      }
+    ],
+    "risk_fingerprint": {
+      "constraints": [
+        "logic-model-only",
+        "design-only",
+        "no-credit"
+      ],
+      "events": [
+        "choose-family",
+        "group-mutate",
+        "throw",
+        "save",
+        "reopen"
+      ],
+      "oracle_gaps": [
+        "invalid-family-policy",
+        "durable-readback",
+        "PowerPoint parity"
+      ],
+      "risk_tags": [
+        "decision-rules",
+        "boundaries",
+        "state-recovery",
+        "full-stack-layering",
+        "persistence"
+      ],
+      "states": [
+        "SHAPE_SELECTED",
+        "FAMILY_SYNCED",
+        "ZERO_SELECTION",
+        "MUTATION_LOCKED",
+        "LOCK_MAY_REMAIN_SET"
+      ],
+      "surface": [
+        "editor",
+        "shape",
+        "font-family"
+      ]
+    },
+    "selected_knowledge_ids": [
+      {
+        "applies_to": [
+          "TD-SHAPE-FONT-C02-DECISION"
+        ],
+        "criteria": [
+          "each-significant-decision-rule"
+        ],
+        "id": "K-COPELAND-DECISION-TABLE"
+      },
+      {
+        "applies_to": [
+          "TD-SHAPE-FONT-C01-FALLBACK",
+          "TD-SHAPE-FONT-C04-INVALID-INPUT"
+        ],
+        "criteria": [
+          "representative-per-equivalence-class"
+        ],
+        "id": "K-KULIKOV-EQUIVALENCE-REPRESENTATIVES"
+      },
+      {
+        "applies_to": [
+          "TD-SHAPE-FONT-U02-ZERO",
+          "TD-SHAPE-FONT-U03-LOCK-EXCEPTION"
+        ],
+        "criteria": [
+          "invalid-transition-coverage"
+        ],
+        "id": "K-COPELAND-STATE-INVALID"
+      },
+      {
+        "applies_to": [
+          "TD-SHAPE-FONT-UI01-ACCEPTED"
+        ],
+        "criteria": [
+          "fastest-sufficient-layer",
+          "vertical-user-flow"
+        ],
+        "id": "K-MOHAN-FRONTEND-VISUAL-LAYERS"
+      },
+      {
+        "applies_to": [
+          "TD-SHAPE-FONT-E01-PERSISTENCE"
+        ],
+        "criteria": [
+          "persistence-reload-readback or explicit blocker"
+        ],
+        "id": "K-TANG-STATE-INTEGRATION"
+      },
+      {
+        "applies_to": [
+          "TD-SHAPE-FONT-UI01-ACCEPTED",
+          "TD-SHAPE-FONT-E01-PERSISTENCE"
+        ],
+        "criteria": [
+          "task-owned cleanup"
+        ],
+        "id": "K-TANG-TEST-DATA-ISOLATION"
+      }
+    ],
+    "watcher_cleanup": {
+      "status": "FOREIGN_WATCHER_REMAINS_UNTOUCHED",
+      "stop": "PASS"
+    }
+  },
+  "metrics": {
+    "automation": {
+      "current": 3,
+      "delta": 0,
+      "total": 12
+    },
+    "oracle_provenance": {
+      "current": 103,
+      "delta": 0,
+      "total": 171
+    },
+    "product_parity": {
+      "current": 0,
+      "delta": 0,
+      "total": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "current": 5,
+      "delta": 0,
+      "total": 29
+    }
+  },
+  "powerpoint_reference_selection": {
+    "artifact": "powerpoint-reference-knowledge",
+    "comparison_rows": [
+      {
+        "entities": [
+          "text-bearing shape"
+        ],
+        "operations": [
+          "font-family comparison only after future exact parity decision"
+        ],
+        "oracle_channels": [
+          "visible",
+          "model",
+          "persistence",
+          "pptx_readback",
+          "PowerPoint runtime"
+        ],
+        "parity_status": "UNKNOWN",
+        "reference_id": "PPT-REF-05-TEXT-AUTOFIT",
+        "states": [
+          "exported",
+          "opened",
+          "reopened"
+        ]
+      }
+    ],
+    "context_channel": "socraticode-context",
+    "fallback_reason": null,
+    "query_count": 2,
+    "reference_gaps": [
+      "NO_EXACT_MULTI_SELECTION_FONT_FAMILY_REFERENCE_CARD"
+    ],
+    "rejected_reference_ids": [
+      {
+        "id": "PPT-REF-09-GROUP-TRANSFORM",
+        "reason": "group transform is not font-family synchronization"
+      }
+    ],
+    "selected_reference_ids": [
+      "PPT-REF-05-TEXT-AUTOFIT"
+    ],
+    "selected_source_roles": [
+      "normative-api",
+      "normative-standard"
+    ],
+    "watcher_cleanup": {
+      "status": "FOREIGN_WATCHER_REMAINS_UNTOUCHED",
+      "stop": "PASS"
+    }
+  },
+  "pyramid_allocation": {
+    "api": [],
+    "api_disposition": {
+      "reason": "accepted logic model exposes no HTTP/message/service contract",
+      "status": "NOT_APPLICABLE"
+    },
+    "component": [
+      "TD-SHAPE-FONT-C01-FALLBACK",
+      "TD-SHAPE-FONT-C02-DECISION",
+      "TD-SHAPE-FONT-C03-NONATOMIC",
+      "TD-SHAPE-FONT-C04-INVALID-INPUT"
+    ],
+    "e2e": [
+      "TD-SHAPE-FONT-E01-PERSISTENCE",
+      "TD-SHAPE-FONT-E02-PPT"
+    ],
+    "ui": [
+      "TD-SHAPE-FONT-UI01-ACCEPTED"
+    ],
+    "unit": [
+      "TD-SHAPE-FONT-U01-NO-HISTORY",
+      "TD-SHAPE-FONT-U02-ZERO",
+      "TD-SHAPE-FONT-U03-LOCK-EXCEPTION"
+    ]
+  }
+}

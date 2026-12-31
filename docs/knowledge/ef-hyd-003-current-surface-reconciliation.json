@@ -1,0 +1,408 @@
+{
+  "adjacent_tests": {
+    "editor_idb": {
+      "mapping_to_ef_hyd_003": false,
+      "path": "src/store/SlideStore.setUpIdb.test.ts",
+      "result": "PARTIAL_ADJACENT"
+    },
+    "editor_load_store": {
+      "mapping_to_ef_hyd_003": false,
+      "path": "src/store/LoadSlidesStore.test.ts",
+      "result": "PARTIAL_ADJACENT"
+    },
+    "exact_frozen_case": {
+      "mapping_to_ef_hyd_003": false,
+      "path": null,
+      "result": "RESULT_MISSING"
+    },
+    "flask_image_repair": {
+      "mapping_to_ef_hyd_003": false,
+      "path": "tests/presentation_test/test_presentation_image_repair.py",
+      "result": "ADJACENT_NON_EQUIVALENT"
+    }
+  },
+  "arbitration": {
+    "automation_mapping_created": false,
+    "exact_case_mapping_created": false,
+    "exact_parent_transition_bound": false,
+    "next_action": "Independent review may accept the non-equivalent nested partition; Product oracle remains required before any executable mapping or credit.",
+    "outcome": "NO_DEFAULT_SURFACE_PARENT_REMAINS_UNKNOWN",
+    "product_verdict_issued": false,
+    "runtime_authorized": false
+  },
+  "artifact_kind": "immutable-current-cycle-source-surface-arbitration",
+  "authority": {
+    "diagram_is_product_oracle": false,
+    "methodology_is_product_oracle": false,
+    "nested_to_parent_inheritance_allowed": false,
+    "parent_promotion_allowed": false,
+    "product_credit": 0,
+    "product_verdict": "NOT_ISSUED",
+    "runtime_executed": false,
+    "source_observation_is_product_oracle": false,
+    "test_is_product_oracle": false
+  },
+  "behavior_id": "EF-HYD-003",
+  "context_gate_v1": {
+    "channel": "socraticode",
+    "direct_product_source_fragments_read": 0,
+    "editor": {
+      "branch": "stage",
+      "indexed_source_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+      "project_path": "/Volumes/SliderCS/slider/slider-web-editor",
+      "target_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+      "worktree": "CLEAN"
+    },
+    "exact_verification_paths": [
+      {
+        "path": "route/api/route.py",
+        "repository": "flask",
+        "sha256": "388c476d8c805c3e47cbc253a9fe4cdc8c209e8076cc31042ce3c1524078f374"
+      },
+      {
+        "path": "src/store/LoadSlidesStore.ts",
+        "repository": "editor",
+        "sha256": "b4e7e8fa84540563594ff4d6162740310e5e4f92a541bec511b911a758c29889"
+      },
+      {
+        "path": "src/services/utils/handlersApi.ts",
+        "repository": "editor",
+        "sha256": "c9a7cbd655e126f6f77fbd215c6b6099f3e812a0cfb9281e41cbb6ad889050a7"
+      }
+    ],
+    "fallback_reason": null,
+    "flask": {
+      "branch": "stage",
+      "indexed_source_sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+      "project_path": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+      "target_sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+      "worktree": "CLEAN"
+    },
+    "freshness_evidence": "terminal-manual-refresh-current-run-from-controller",
+    "live_actions": 0,
+    "outcome": "SOURCE_READY",
+    "socraticode_calls": [
+      "codebase_search:flask:EF-HYD-003 broad hydration and recovery surfaces",
+      "codebase_search:editor:LoadSlidesStore hydration and repair surfaces",
+      "codebase_search:flask:/api/rest_presentation GET serialization",
+      "codebase_search:flask:RestPresentation_view response branches",
+      "codebase_search:flask:RestPresentation_view get_mode and result upload",
+      "codebase_search:editor:LoadSlidesStore current hydration paths",
+      "codebase_symbol:flask:api_rest_presentation",
+      "codebase_symbol:flask:RestPresentation_view",
+      "codebase_symbol:editor:LoadSlidesStore.fetchPresentation",
+      "codebase_symbol:editor:repairInstances",
+      "codebase_search:editor:#loadLastAvailablePres version recovery",
+      "codebase_search:flask:enqueue_missing_for_presentation caller linkage"
+    ],
+    "source_intelligence_required": true,
+    "watcher_cleanup": {
+      "codexcli_stop": "PASS",
+      "editor_stop": "PASS",
+      "flask_stop": "PASS",
+      "status": "CodexCLI watched by another process; resource observation only"
+    }
+  },
+  "current_surface_candidates": [
+    {
+      "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+      "entry": "POST /api/rest_presentation",
+      "independent_readback": "RESULT_MISSING_FOR_FROZEN_ID",
+      "mapping_eligibility": "ORACLE_REQUIRED",
+      "primary_layer": "api",
+      "repository": "flask",
+      "settlement": "RestPresentation_view.response_user result is passed to jsonify",
+      "surface_id": "HYD-SURFACE-FLASK-TRANSPORT",
+      "symbols": [
+        "route/api/route.py::api_rest_presentation",
+        "import_data/functions/include_func.py::RestPresentation_view.response_user"
+      ],
+      "transition": "SERIALIZED_DB_PRESENTATION_TO_HTTP_RESPONSE_ENVELOPE",
+      "trigger": "request body has mode=GET and id_pres"
+    },
+    {
+      "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+      "entry": "LoadSlidesStore.fetchPresentation -> #handlePresentationResponse",
+      "independent_readback": "NOT_PROVEN_BY_STORE_SETTLEMENT",
+      "mapping_eligibility": "ORACLE_REQUIRED",
+      "primary_layer": "component",
+      "repository": "editor",
+      "settlement": "source selection, nullable/instance repair, setPresentation and loader removal path",
+      "surface_id": "HYD-SURFACE-EDITOR-STORE",
+      "symbols": [
+        "src/store/LoadSlidesStore.ts::LoadSlidesStore.fetchPresentation",
+        "src/store/LoadSlidesStore.ts::#handlePresentationResponse",
+        "src/services/utils/handlersApi.ts::repairInstances"
+      ],
+      "transition": "BACKEND_OR_IDB_OR_EXPLICIT_VERSION_PAYLOAD_TO_EDITOR_STORES",
+      "trigger": "successful presentation response with a structurally usable api payload"
+    },
+    {
+      "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+      "entry": "LoadSlidesStore structure-error recovery",
+      "independent_readback": "RESTORE_COMPLETION_AND_RELOAD_RESULT_MISSING",
+      "mapping_eligibility": "ORACLE_REQUIRED",
+      "primary_layer": "component+api-must-be-split",
+      "repository": "editor+flask",
+      "settlement": "versions are paged and tried; versionRestore is dispatched after local hydrate, otherwise recovery throws",
+      "surface_id": "HYD-SURFACE-VERSION-RECOVERY",
+      "symbols": [
+        "src/store/LoadSlidesStore.ts::#loadLastAvailablePres",
+        "src/services/api/versions.ts::versionDetail",
+        "src/services/api/versions.ts::versionRestore"
+      ],
+      "transition": "STRUCTURE_ERROR_TO_FIRST_LOCALLY_HYDRATABLE_HISTORICAL_VERSION_OR_ERROR",
+      "trigger": "initial payload cannot be hydrated because its structure is invalid"
+    },
+    {
+      "classification": "ADJACENT_RESULT_MISSING_NOT_MAPPABLE",
+      "entry": "PresentationImageRepairService.enqueue_missing_for_presentation",
+      "independent_readback": "ENTRY_LINKAGE_TO_EXACT_EF_HYD_003_NOT_RETURNED_BY_SOCRATICODE",
+      "mapping_eligibility": "FORBIDDEN",
+      "primary_layer": "component",
+      "repository": "flask",
+      "settlement": "service-level result only",
+      "surface_id": "HYD-SURFACE-BACKEND-IMAGE-REPAIR",
+      "symbols": [
+        "libs/presentations/image_repair.py::PresentationImageRepairService.enqueue_missing_for_presentation"
+      ],
+      "transition": "MISSING_MEDIA_URLS_TO_RESTORED_OR_QUEUED_OR_COOLDOWN_STATUS",
+      "trigger": "api_rest contains missing local library URLs"
+    }
+  ],
+  "diagram_gate": {
+    "applicable_transition_ids": [
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-001",
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-003",
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-010",
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-011"
+    ],
+    "candidate_puml_created": false,
+    "flow_id": "SM-EDITOR-PRESENTATION-PERSISTENCE",
+    "flow_status": "needs-refresh",
+    "reason": "The accepted flow already separates ordinary hydration and version recovery and already marks recovery/read-back as needs-refresh; this package does not assert a source delta.",
+    "unclassified_transitions": 0
+  },
+  "docs_ownership_sync": {
+    "reason": "Ignored immutable arbitration package only; no accepted QA truth or tracked framework/control-plane file is changed.",
+    "status": "SKIP"
+  },
+  "durable_docs_basis": {
+    "commit": "509e12811e9b8d63f6c6a98f0779c8cef313a505",
+    "ledger_path": "docs/knowledge/baseline-renewal-ledger.json",
+    "ledger_pointer": "/behaviors[behavior_id=EF-HYD-003]",
+    "repository": "slider-qa-docs",
+    "source_index_path": "docs/knowledge/baseline-renewal-source-index.json",
+    "source_index_pointer": "/rows/EF-HYD-003/accepted_record"
+  },
+  "frozen_parent": {
+    "case_id": "B7-CASE-EF-HYD-003-01-TESTABILITY",
+    "classification": "TERMINAL_TESTABILITY",
+    "credit_allowed": false,
+    "from_state": "UNKNOWN_FROM",
+    "inventory_disposition": "GAP",
+    "oracle_inheritance_allowed": false,
+    "product_oracle_status": "UNKNOWN",
+    "repository": "flask",
+    "scenario_id": "B7-SCN-EF-HYD-003",
+    "source_action": "UNKNOWN",
+    "to_state": "UNKNOWN_TO"
+  },
+  "methodology_selection": {
+    "artifact": "qa-methodology-knowledge",
+    "context_channel": "socraticode-context",
+    "fallback_reason": null,
+    "methodology_gaps": [],
+    "product_oracle_created": false,
+    "query_count": 1,
+    "rejected_knowledge_ids": [
+      {
+        "id": "K-GOOGLE-EXPLORATORY-CHARTER",
+        "reason": "The task is exact source-surface arbitration, not a live exploratory session."
+      },
+      {
+        "id": "K-GOOGLE-TEST-SIZE-RISK",
+        "reason": "Layer allocation is recorded, but it cannot resolve the frozen Product oracle or select one surface."
+      }
+    ],
+    "risk_fingerprint": {
+      "constraints": [
+        "no-product-oracle-inference",
+        "no-default-surface"
+      ],
+      "events": [
+        "mode-get",
+        "load",
+        "repair",
+        "restore-version"
+      ],
+      "oracle_gaps": [
+        "exact-frozen-id-to-surface",
+        "durable-recovery-readback"
+      ],
+      "risk_tags": [
+        "lifecycle",
+        "persistence",
+        "recovery",
+        "false-mapping"
+      ],
+      "states": [
+        "serialized",
+        "backend-selected",
+        "idb-selected",
+        "hydrated",
+        "structure-error",
+        "version-recovery"
+      ],
+      "surface": [
+        "editor",
+        "flask",
+        "presentation-hydration"
+      ]
+    },
+    "selected_knowledge_ids": [
+      {
+        "applies_to": [
+          "HYD-SURFACE-EDITOR-STORE",
+          "HYD-SURFACE-VERSION-RECOVERY"
+        ],
+        "coverage_criteria": [
+          "persistence-reload-readback"
+        ],
+        "id": "K-TANG-STATE-INTEGRATION"
+      },
+      {
+        "applies_to": [
+          "HYD-SURFACE-VERSION-RECOVERY"
+        ],
+        "coverage_criteria": [
+          "async-convergence-recovery"
+        ],
+        "id": "K-KANER-ERROR-RECOVERY"
+      },
+      {
+        "applies_to": [
+          "HYD-SURFACE-EDITOR-STORE",
+          "HYD-SURFACE-VERSION-RECOVERY"
+        ],
+        "coverage_criteria": [
+          "invalid-transition-coverage"
+        ],
+        "id": "K-COPELAND-STATE-INVALID"
+      }
+    ]
+  },
+  "metrics": {
+    "after": {
+      "automation": {
+        "credited": 3,
+        "denominator": 12
+      },
+      "oracle": {
+        "credited": 103,
+        "denominator": 171
+      },
+      "product": {
+        "credited": 0,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "credited": 5,
+        "denominator": 29
+      }
+    },
+    "before": {
+      "automation": {
+        "credited": 3,
+        "denominator": 12
+      },
+      "oracle": {
+        "credited": 103,
+        "denominator": 171
+      },
+      "product": {
+        "credited": 0,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "credited": 5,
+        "denominator": 29
+      }
+    },
+    "delta": {
+      "automation": {
+        "credited": 0,
+        "denominator": 0
+      },
+      "oracle": {
+        "credited": 0,
+        "denominator": 0
+      },
+      "product": {
+        "credited": 0,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "credited": 0,
+        "denominator": 0
+      }
+    }
+  },
+  "non_equivalence": {
+    "all_candidates_equivalent": false,
+    "default_surface": null,
+    "pairwise_reasons": [
+      "Flask transport returns serialized data but does not prove client store hydration.",
+      "Editor store hydration may select IDB, backend or explicit version data and does not itself prove server persistence.",
+      "Version recovery is triggered only by structural failure and includes a separate restore mutation with missing completion read-back.",
+      "Backend image repair concerns media URL recovery and has no proven exact frozen-ID entry linkage."
+    ],
+    "source_equivalence": false
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "B7-CASE-EF-HYD-003-01-FLASK-TRANSPORT",
+      "credit_allowed": false,
+      "primary_layer": "api",
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_id": "HYD-SURFACE-FLASK-TRANSPORT"
+    },
+    {
+      "case_id": "B7-CASE-EF-HYD-003-02-EDITOR-STORE",
+      "credit_allowed": false,
+      "primary_layer": "component",
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_id": "HYD-SURFACE-EDITOR-STORE"
+    },
+    {
+      "case_id": "B7-CASE-EF-HYD-003-03-VERSION-RECOVERY-COMPONENT",
+      "credit_allowed": false,
+      "primary_layer": "component",
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_id": "HYD-SURFACE-VERSION-RECOVERY"
+    },
+    {
+      "case_id": "B7-CASE-EF-HYD-003-04-VERSION-RESTORE-API",
+      "credit_allowed": false,
+      "primary_layer": "api",
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_id": "HYD-SURFACE-VERSION-RECOVERY"
+    }
+  ],
+  "relocation": {
+    "package_path": ".reports/baseline-renewal/current-cycle-2026-08-20/ef-hyd-003-current-surface-arbitration",
+    "path_independent_validator": true,
+    "relocation_self_test_required": true
+  },
+  "review_status": "READY_FOR_INDEPENDENT_REVIEW",
+  "risk": "P0",
+  "schema_version": "ef-hyd-003-current-surface-arbitration-v1"
+}

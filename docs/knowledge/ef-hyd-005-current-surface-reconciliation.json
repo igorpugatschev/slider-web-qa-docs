@@ -1,0 +1,429 @@
+{
+  "artifact_cleanup": {
+    "accepted_docs_written": false,
+    "framework_modified": false,
+    "live_runtime_executed": false,
+    "ownership": "task-owned ignored evidence",
+    "product_source_modified": false,
+    "retention": "remove_after: accepted durable transfer or explicit supersession"
+  },
+  "authority": {
+    "automation_mapping_created": false,
+    "diagram_is_product_oracle": false,
+    "exact_case_mapping_created": false,
+    "methodology_is_product_oracle": false,
+    "parent_oracle_inheritance_allowed": false,
+    "parent_product_oracle_status": "UNKNOWN",
+    "product": {
+      "credit": 0,
+      "pass": false,
+      "verdict": "NOT_ISSUED"
+    },
+    "product_verdict_issued": false,
+    "runtime_executed": false,
+    "source_equivalence": false,
+    "source_observation_is_product_oracle": false
+  },
+  "candidate_selection": {
+    "candidates": [
+      {
+        "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+        "credit_allowed": false,
+        "exact_case_mapping": false,
+        "from_state": "PERSISTED_API_REST",
+        "id": "CAND-HYD5-FLASK-REST-GET-TRANSPORT",
+        "independent_readback": "RESULT_MISSING_FOR_FROZEN_ID",
+        "mapping_eligibility": "ORACLE_REQUIRED",
+        "source_pointers": [
+          "flask-slider-webeditor/route/api/route.py::api_rest_presentation",
+          "flask-slider-webeditor/import_data/functions/include_func.py::RestPresentation_view.response_user",
+          "flask-slider-webeditor/import_data/functions/include_func.py::RestPresentation_view.get_mode"
+        ],
+        "summary": "POST /api/rest_presentation in GET mode crosses the Flask serialization boundary; it does not prove Editor hydration or an EF-HYD-005 product expectation.",
+        "to_state": "HTTP_RESPONSE_ENVELOPE"
+      },
+      {
+        "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+        "credit_allowed": false,
+        "exact_case_mapping": false,
+        "from_state": "BACKEND_OR_IDB_OR_VERSION_PAYLOAD",
+        "id": "CAND-HYD5-EDITOR-STORE-HYDRATION",
+        "independent_readback": "NOT_PROVEN_BY_LOCAL_STORE_SETTLEMENT",
+        "mapping_eligibility": "ORACLE_REQUIRED",
+        "source_pointers": [
+          "slider-web-editor/src/store/LoadSlidesStore.ts::LoadSlidesStore.fetchPresentation",
+          "slider-web-editor/src/store/LoadSlidesStore.ts::LoadSlidesStore.#handlePresentationResponse",
+          "slider-web-editor/src/store/LoadSlidesStore.ts::LoadSlidesStore.setPresentation",
+          "slider-web-editor/src/services/utils/handlersApi.ts::repairInstances"
+        ],
+        "summary": "The Editor fetch path selects and repairs a payload before populating stores; local settlement is not a persistence read-back and cannot identify the frozen behavior by itself.",
+        "to_state": "EDITOR_STORES_HYDRATED"
+      },
+      {
+        "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+        "credit_allowed": false,
+        "exact_case_mapping": false,
+        "from_state": "STRUCTURALLY_INVALID_CURRENT_PAYLOAD",
+        "id": "CAND-HYD5-EDITOR-VERSION-RECOVERY",
+        "independent_readback": "RESTORE_COMPLETION_AND_RELOAD_RESULT_MISSING",
+        "mapping_eligibility": "ORACLE_REQUIRED",
+        "source_pointers": [
+          "slider-web-editor/src/store/LoadSlidesStore.ts::LoadSlidesStore.fetchPresentation",
+          "slider-web-editor/src/store/LoadSlidesStore.ts::LoadSlidesStore.#loadLastAvailablePres",
+          "slider-web-editor/src/services/api/versions.ts::versionDetail",
+          "slider-web-editor/src/services/api/versions.ts::versionRestore"
+        ],
+        "summary": "A type or structure error may hydrate the first usable historical version and dispatch a separate restore mutation; completion and subsequent reload are not proven.",
+        "to_state": "LOCAL_HISTORY_VERSION_HYDRATED_WITH_RESTORE_PENDING"
+      },
+      {
+        "classification": "ADJACENT_RESULT_MISSING_NOT_MAPPABLE",
+        "credit_allowed": false,
+        "exact_case_mapping": false,
+        "from_state": "API_REST_WITH_MISSING_MEDIA_URLS",
+        "id": "CAND-HYD5-FLASK-IMAGE-REPAIR",
+        "independent_readback": "EXACT_EF_HYD_005_CALLER_AND_ENTRY_LINKAGE_RESULT_MISSING",
+        "mapping_eligibility": "FORBIDDEN",
+        "source_pointers": [
+          "flask-slider-webeditor/libs/presentations/image_repair.py::PresentationImageRepairService.enqueue_missing_for_presentation",
+          "flask-slider-webeditor/import_data/functions/include_func.py::RestPresentation_view.response_user",
+          "flask-slider-webeditor/route/cron/route.py::UNKNOWN_CALLER"
+        ],
+        "summary": "Image URL repair mutates or queues media recovery under different triggers and settlement semantics; symbol callers do not establish exact EF-HYD-005 linkage.",
+        "to_state": "MEDIA_RESTORED_OR_QUEUED_OR_UNCHANGED"
+      }
+    ],
+    "default_candidate": null,
+    "selection_forbidden_without_evidence": true,
+    "selection_policy": "MUTUALLY_EXCLUSIVE_NO_DEFAULT"
+  },
+  "context_gate_v1": {
+    "channel": "socraticode",
+    "context7": "SKIP(external library/API knowledge not needed for read-only source arbitration)",
+    "direct_docs_fragments": 2,
+    "direct_product_fragments": 1,
+    "docs_fallback_reason": "result-missing",
+    "product_fallback_reason": "exact-content-after-socraticode-pointer",
+    "qa_memory": "NO_MATCHING_ENTRIES",
+    "target_repositories": [
+      {
+        "branch": "main",
+        "clean": true,
+        "indexed_evidence": "green; 1019 chunks; graph 48/50; exact EF-HYD-005 search result missing; watcher owned by another process",
+        "name": "slider-qa-docs",
+        "sha": "c454ea05b45c44ae5eb36c35fbfeb7d1b0e842bd"
+      },
+      {
+        "branch": "stage",
+        "clean": true,
+        "indexed_evidence": "green; 7289 chunks; graph 1736/5022; current-batch terminal manual refresh evidence binds the exact clean SHA",
+        "name": "slider-web-editor",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d"
+      },
+      {
+        "branch": "stage",
+        "clean": true,
+        "indexed_evidence": "green; 11587 chunks; graph 1089/1808; current-batch terminal manual refresh evidence binds the exact clean SHA; watcher owned by another process",
+        "name": "flask-slider-webeditor",
+        "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220"
+      }
+    ]
+  },
+  "diagram_gate": {
+    "accepted_diagram_modified": false,
+    "applicable_flow": "SM-EDITOR-PRESENTATION-PERSISTENCE",
+    "candidate_puml": "SKIP(no exact EF-HYD-005 transition selected; emitting a diagram delta would imply mapping)",
+    "flow_status": "needs-refresh",
+    "relevant_transition_ids": [
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-001",
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-003",
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-010",
+      "TR-EDITOR-PRESENTATION-PERSISTENCE-011"
+    ],
+    "result": "APPLICABLE_TRANSITIONS_ARE_ADJACENT_CANDIDATES_NOT_EXACT_FROZEN_ID_BINDINGS",
+    "unclassified_transitions": 0
+  },
+  "docs_ownership_sync": {
+    "reason": "Ignored immutable arbitration package only; no accepted QA truth, framework file, control-plane contract or accepted diagram is changed.",
+    "status": "SKIP"
+  },
+  "evidence": {
+    "baseline_ledger_sha256": "f131477abf056b7118dfe711ecbb83a4be101d0608f079314e9387d39287fdea",
+    "baseline_source_index_sha256": "ab1be975d8308b02c8892bb68ddce0078b81709553be139dfba9d7d86ed116ca",
+    "direct_read_limit": "3_OF_3",
+    "receipt_set_sha256": "e2f9591f344c43dfaf82a820f0829438e3fea7936fda654e379d9a211a6f47a2"
+  },
+  "exact_case": {
+    "behavior_id": "EF-HYD-005",
+    "case_id": "B7-CASE-EF-HYD-005-01-TESTABILITY",
+    "credit_allowed": false,
+    "frozen_source_index_pointer": "/rows/EF-HYD-005/accepted_record",
+    "nested_case_status": "ORACLE_REQUIRED",
+    "parent_id": "PARENT-FLASK-HYDRATION",
+    "parent_status": "UNKNOWN",
+    "product_verdict_allowed": false,
+    "risk": "P0",
+    "scenario_id": "B7-SCN-EF-HYD-005",
+    "scenario_oracle_inheritance": false,
+    "transition_id": "EF-HYD-005-T01"
+  },
+  "excluded_adjacent_branches": [
+    {
+      "branch": "LoadSlidesStore new-presentation local initialization",
+      "reason": "No serialized source payload exists, so this branch is not a candidate for SERIALIZED to HYDRATED."
+    },
+    {
+      "branch": "LoadSlidesStore presentation-link preview",
+      "reason": "A link-based read path has different ownership and lacks exact EF-HYD-005 identity."
+    },
+    {
+      "branch": "savePresentation mode=set success/error transitions",
+      "reason": "Persistence mutations and retry reconciliation are distinct from hydration and require separate action/read-back oracles."
+    }
+  ],
+  "immutable": true,
+  "inventory": {
+    "classification": "TERMINAL",
+    "disposition": "GAP",
+    "preserved": true
+  },
+  "metrics": {
+    "after": {
+      "automation": {
+        "denominator": 12,
+        "numerator": 3
+      },
+      "oracle_provenance": {
+        "denominator": 171,
+        "numerator": 103
+      },
+      "runtime": {
+        "denominator": 29,
+        "numerator": 5
+      }
+    },
+    "before": {
+      "automation": {
+        "denominator": 12,
+        "numerator": 3
+      },
+      "oracle_provenance": {
+        "denominator": 171,
+        "numerator": 103
+      },
+      "runtime": {
+        "denominator": 29,
+        "numerator": 5
+      }
+    },
+    "delta": {
+      "automation": 0,
+      "oracle_provenance": 0,
+      "product_credit": 0,
+      "runtime": 0
+    }
+  },
+  "non_equivalence": {
+    "adjacent_ef_hyd_002": "EF-HYD-002 has its own accepted exact nested case and cannot be inherited by shared parent or generic state labels.",
+    "adjacent_ef_hyd_003": "EF-HYD-003 has a separately accepted four-case partition and cannot supply EF-HYD-005 identity or oracle.",
+    "candidate_pairwise_distinct": true,
+    "generic_transition_not_a_mapping": true,
+    "reason": "Transport serialization, local store hydration, historical-version recovery and backend media repair differ in trigger, source of truth, mutation, settlement and required read-back."
+  },
+  "package_prohibitions": {
+    "adjacent_case_inheritance": "FORBIDDEN",
+    "candidate_defaulting": "FORBIDDEN",
+    "parent_inheritance": "FORBIDDEN",
+    "product_credit": "FORBIDDEN",
+    "product_oracle_inference": "FORBIDDEN",
+    "source_equivalence": "FORBIDDEN"
+  },
+  "package_type": "EF_HYD_005_CURRENT_SURFACE_ARBITRATION",
+  "package_version": "1.0.0",
+  "relocation": {
+    "forbidden_patterns": [
+      "absolute-host-path",
+      "file-uri",
+      "secret-value",
+      "runtime-cookie",
+      "credential"
+    ],
+    "package_root": "ef-hyd-005-current-surface-arbitration",
+    "relocatable": true,
+    "source_pointers_relative_to_logical_repository": true,
+    "version": "1.0.0"
+  },
+  "repository_binding": {
+    "docs": {
+      "branch": "main",
+      "sha": "c454ea05b45c44ae5eb36c35fbfeb7d1b0e842bd",
+      "worktree": "clean"
+    },
+    "flask_slider_webeditor": {
+      "branch": "stage",
+      "sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+      "worktree": "clean"
+    },
+    "slider_web_editor": {
+      "branch": "stage",
+      "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+      "worktree": "clean"
+    }
+  },
+  "schema_version": "ef-hyd-005-current-surface-arbitration-v1",
+  "source_intelligence": {
+    "methodology": {
+      "artifact": "qa-methodology-knowledge",
+      "selected_knowledge_ids": [
+        "K-TANG-STATE-INTEGRATION",
+        "K-TANG-ASYNC-WAIT",
+        "K-JAIN-API-DATA-INDEPENDENCE"
+      ],
+      "selection_reason": "Hydration and recovery require state integration, observable asynchronous settlement and independent owned-data read-back; methodology is not a Slider AI product oracle."
+    },
+    "receipt_set_sha256": "e2f9591f344c43dfaf82a820f0829438e3fea7936fda654e379d9a211a6f47a2",
+    "socraticode_receipts": [
+      {
+        "id": "SC-01",
+        "project": "slider-qa-docs",
+        "result": "green; 1019 indexed chunks; graph 48/50; watcher owned by another process",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-02",
+        "project": "slider-web-editor",
+        "result": "green; 7289 indexed chunks; graph 1736/5022; watcher active",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-03",
+        "project": "flask-slider-webeditor",
+        "result": "green; 11587 indexed chunks; graph 1089/1808; watcher owned by another process",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-04",
+        "project": "slider-qa-docs",
+        "result": "RESULT_MISSING for exact EF-HYD-005; adjacent durable HYD results returned",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-05",
+        "project": "slider-web-editor",
+        "result": "broad search returned LoadSlidesStore hydration, IDB selection, version recovery and save-payload candidates",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-06",
+        "project": "flask-slider-webeditor",
+        "result": "broad search returned presentation REST transport, image repair and version-restore candidates without exact frozen-ID binding",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-07",
+        "project": "slider-qa-docs",
+        "result": "result-missing fallback resolved exact source-index and ledger pointers at clean docs SHA",
+        "tool": "exact_docs_fallback"
+      },
+      {
+        "id": "SC-08",
+        "project": "slider-web-editor",
+        "result": "LoadSlidesStore.fetchPresentation at src/store/LoadSlidesStore.ts:221-313; 18 callers and 28 callees",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-09",
+        "project": "slider-web-editor",
+        "result": "LoadSlidesStore file exposes fetchPresentation, setPresentation and related symbols; private handlers are not symbol-addressable",
+        "tool": "codebase_symbols"
+      },
+      {
+        "id": "SC-10",
+        "project": "flask-slider-webeditor",
+        "result": "api_rest_presentation at route/api/route.py:1727-1757 is an entrypoint with RestPresentation_view and jsonify callees",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-11",
+        "project": "flask-slider-webeditor",
+        "result": "enqueue_missing_for_presentation at libs/presentations/image_repair.py:206-297; no exact symbol callers resolved",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-12",
+        "project": "slider-web-editor",
+        "result": "fetchPresentation flow reaches exportPresentation, local init, chart hydration, recovery UI and store calls",
+        "tool": "codebase_flow"
+      },
+      {
+        "id": "SC-13",
+        "project": "flask-slider-webeditor",
+        "result": "api_rest_presentation flow remains a route entrypoint; dynamic RestPresentation_view dispatch is unresolved",
+        "tool": "codebase_flow"
+      },
+      {
+        "id": "SC-14",
+        "project": "flask-slider-webeditor",
+        "result": "image_repair.py is imported by include_func.py and route/cron/route.py",
+        "tool": "codebase_graph_query"
+      },
+      {
+        "id": "SC-15",
+        "project": "CodexCLI:qa-methodology-knowledge",
+        "result": "selected state integration, async settlement and independent data/read-back guidance; none is product oracle",
+        "tool": "codebase_context_search"
+      },
+      {
+        "id": "SC-16",
+        "project": "slider-web-editor",
+        "result": "LoadSlidesStore imports API, repair, store and save-payload modules and is imported by app/editor/preview/reconnect/tests",
+        "tool": "codebase_graph_query"
+      },
+      {
+        "id": "SC-17",
+        "project": "flask-slider-webeditor",
+        "result": "RestPresentation_view response_user/get_mode/set_mode symbols are present in include_func.py",
+        "tool": "codebase_symbols"
+      },
+      {
+        "id": "SC-18",
+        "project": "flask-slider-webeditor",
+        "result": "enqueue_missing_for_presentation symbol impact resolved zero callers; graph-only import adjacency is not exact reachability",
+        "tool": "codebase_impact"
+      },
+      {
+        "id": "SC-19",
+        "project": "slider-qa-docs",
+        "result": "SM-EDITOR-PRESENTATION-PERSISTENCE is applicable but needs-refresh; transitions 001/003/010/011 remain adjacent and not exact EF-HYD-005 bindings",
+        "tool": "codebase_search"
+      }
+    ]
+  },
+  "state_transition_ambiguity": {
+    "accepted_transition": {
+      "from": "UNKNOWN_FROM",
+      "inventory_from": "SERIALIZED",
+      "inventory_to": "HYDRATED",
+      "status": "UNKNOWN",
+      "to": "UNKNOWN_TO",
+      "transition_id": "EF-HYD-005-T01"
+    },
+    "candidate_transition_count": 4,
+    "independent_readback": "UNKNOWN",
+    "public_action_or_request": "UNKNOWN",
+    "recovery_contract": "UNKNOWN",
+    "settlement": "UNKNOWN",
+    "unclassified_transitions": 0
+  },
+  "status": "READY_FOR_INDEPENDENT_REVIEW",
+  "terminal_disposition": {
+    "automation_mapping_created": false,
+    "credit_allowed": false,
+    "exact_case_oracle_status": "ORACLE_REQUIRED",
+    "parent_inheritance": false,
+    "parent_status": "UNKNOWN",
+    "product_verdict": "NOT_ISSUED",
+    "runtime_executed": false,
+    "status": "READY_FOR_INDEPENDENT_REVIEW"
+  }
+}

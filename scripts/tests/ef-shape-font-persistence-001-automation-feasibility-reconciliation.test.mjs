@@ -1,0 +1,20 @@
+import test from'node:test';import assert from'node:assert/strict';import{appendFileSync,cpSync,mkdtempSync,readFileSync,rmSync,writeFileSync}from'node:fs';import{tmpdir}from'node:os';import{resolve}from'node:path';import{validateDurable}from'../ef-shape-font-persistence-001-automation-feasibility-reconciliation.mjs';
+const root=resolve(import.meta.dirname,'../..'),A='docs/knowledge/ef-shape-font-persistence-001-automation-feasibility-reconciliation.json',S='docs/knowledge/ef-shape-font-persistence-001-automation-feasibility-reconciliation.schema.json',SRC='docs/knowledge/baseline-renewal-source-index.json',LED='docs/knowledge/baseline-renewal-ledger.json',canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])):v,pretty=v=>JSON.stringify(canon(v),null,2)+'\n',compact=v=>JSON.stringify(canon(v))+'\n';
+function mutate(fn,needle){const t=mkdtempSync(resolve(tmpdir(),'font-persist-feas-durable-'));try{cpSync(root,t,{recursive:true});const p=resolve(t,A),a=JSON.parse(readFileSync(p));fn(a);writeFileSync(p,pretty(a));const e=validateDurable(t);assert.ok(e.some(x=>x.includes(needle)),e.join(','));}finally{rmSync(t,{recursive:true,force:true})}}
+test('принимает durable automation feasibility',()=>assert.deepEqual(validateDurable(root),[]));
+test('отклоняет потерю mapping',()=>mutate(a=>a.case_mappings.pop(),'semantic'));
+test('отклоняет подмену owner targets',()=>mutate(a=>a.case_mappings[0].owner_targets=[],'semantic'));
+test('отклоняет лишний writable target',()=>mutate(a=>a.case_mappings[0].writable_targets=[{}],'semantic'));
+test('отклоняет wave без A04',()=>mutate(a=>a.recommended_wave.cases=['A01'],'semantic'));
+test('отклоняет implementation performed',()=>mutate(a=>a.recommended_wave.implementation_performed=true,'semantic'));
+test('отклоняет runtime',()=>mutate(a=>a.scope.runtime=true,'semantic'));
+test('отклоняет credit',()=>mutate(a=>a.case_mappings[3].credit=true,'semantic'));
+test('отклоняет exact existing node',()=>mutate(a=>a.existing_coverage.exact_automated_nodes=['fake'],'semantic'));
+test('отклоняет xfail credit',()=>mutate(a=>a.case_mappings.find(x=>x.id==='UI01').existing_nodes[0].relation='EXACT_CREDIT','semantic'));
+test('отклоняет cleanup soft delete',()=>mutate(a=>a.framework.cleanup.limitation='NONE','semantic'));
+test('отклоняет auth fixture',()=>mutate(a=>a.framework.auth.fixture='other','semantic'));
+test('отклоняет SET GET endpoint',()=>mutate(a=>a.framework.endpoint.modes=['get'],'semantic'));
+test('отклоняет forbidden locator',()=>mutate(a=>a.ui_locator_policy.selectors[0].action.force=true,'semantic'));
+test('отклоняет metric credit',()=>mutate(a=>a.frozen_metrics.automation.delta=1,'semantic'));
+test('отклоняет открытую schema',()=>{const t=mkdtempSync(resolve(tmpdir(),'font-persist-feas-schema-'));try{cpSync(root,t,{recursive:true});const p=resolve(t,S),s=JSON.parse(readFileSync(p));s.additionalProperties=true;writeFileSync(p,pretty(s));assert.ok(validateDurable(t).some(x=>x.includes('semantic:')))}finally{rmSync(t,{recursive:true,force:true})}});
+test('отклоняет noncanonical bytes',()=>{const t=mkdtempSync(resolve(tmpdir(),'font-persist-feas-bytes-'));try{cpSync(root,t,{recursive:true});appendFileSync(resolve(t,A),' ');assert.ok(validateDurable(t).includes('artifact:canonical bytes drift'))}finally{rmSync(t,{recursive:true,force:true})}});

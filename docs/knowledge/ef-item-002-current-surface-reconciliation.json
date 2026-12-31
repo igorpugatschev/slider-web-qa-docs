@@ -1,0 +1,311 @@
+{
+  "adjacent_exclusions": [
+    {
+      "reason": "Создание презентаций и слайдов с ИИ исключено из текущего scope.",
+      "surface": "EF-AI-*"
+    },
+    {
+      "reason": "Диаграммы и графики перенесены в отдельный backlog.",
+      "surface": "*DIAG*|*CHART*"
+    },
+    {
+      "reason": "Текущие model3d/embed поверхности не являются accepted authority EF-ITEM-002.",
+      "surface": "3D model and embed item paths"
+    },
+    {
+      "reason": "Smart-repeat specification является соседним design scope и не доказывает accepted mapping.",
+      "surface": "smart-repeat item specification"
+    },
+    {
+      "reason": "PowerPoint mapping row задаёт применимость, но не Product oracle и не точную source mapping.",
+      "surface": "B6-PPT-MAP-EF-ITEM-002"
+    }
+  ],
+  "arbitration": {
+    "credit_allowed": false,
+    "default_surface": null,
+    "exact_mapping_allowed": false,
+    "product_oracle": "UNKNOWN",
+    "product_verdict": "NOT_ISSUED",
+    "result": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED",
+    "runtime_executed": false,
+    "scenario_oracle_inheritance": false,
+    "transition_disposition": "NO_CANONICAL_ENTRY"
+  },
+  "artifact_cleanup": {
+    "durable_transfer_status": "NOT_AUTHORIZED",
+    "foreign_watcher_action": "UNTOUCHED",
+    "ignored_package_only": true,
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "EF_ITEM_002_CURRENT_SURFACE_ARBITRATION",
+  "authority": {
+    "accepted_behavior_oracle_status": "ORACLE_REQUIRED",
+    "accepted_source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+    "authoritative_parent_id": null,
+    "case_authority": "ACCEPTED_QA_SOURCE_CHARACTERIZATION_ONLY",
+    "exact_case_ids": [
+      "B3-CASE-EF-ITEM-002-01"
+    ],
+    "parent_authority": "NO_ACCEPTED_PARENT_ID",
+    "parent_oracle_status": "UNKNOWN",
+    "requirement_provenance": "INFERRED",
+    "scenario_id": "B3-SCN-EF-ITEM-002",
+    "source_index_pointer": "/rows/EF-ITEM-002/accepted_record",
+    "source_provenance": "UNKNOWN",
+    "transition_id": "EF-ITEM-002-T01"
+  },
+  "behavior_id": "EF-ITEM-002",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "/rows/EF-ITEM-002/accepted_record @ clean base",
+        "path": "docs/knowledge/baseline-renewal-source-index.json",
+        "purpose": "selector, exact authority, provenance, case, transition and subtree hash"
+      },
+      {
+        "fragment": "/behaviors/EF-ITEM-002 @ clean base",
+        "path": "docs/knowledge/baseline-renewal-ledger.json",
+        "purpose": "confirm P1 unresolved oracle/testability and PowerPoint applicability"
+      },
+      {
+        "fragment": "exact EF-ITEM-002 membership @ clean base",
+        "path": "docs/models/state-machines/state-machines.json",
+        "purpose": "prove zero canonical transition entries"
+      }
+    ],
+    "docs_basis": {
+      "accepted_record_canonicalization": "JSON.stringify(canonical(value))",
+      "clean_base_commit": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e",
+      "concurrent_dirty_transfer": {
+        "behavior_id": "DASH-AUTH-002",
+        "dirty_paths": [
+          "docs/codemap/codemap.html",
+          "docs/codemap/codemap.json",
+          "docs/codemap/codemap.lock",
+          "docs/knowledge/baseline-renewal-ledger.json",
+          "docs/knowledge/baseline-renewal-source-index.json",
+          "docs/knowledge/dash-auth-002-current-surface-reconciliation.json",
+          "docs/knowledge/dash-auth-002-current-surface-reconciliation.schema.json",
+          "scripts/check-qa-docs.js",
+          "scripts/dash-auth-002-current-surface-reconciliation.js",
+          "scripts/tests/check-qa-docs.test.js",
+          "scripts/tests/dash-auth-002-current-surface-reconciliation.test.js"
+        ],
+        "disposition": "EXCLUDED_CONCURRENT_DURABLE_TRANSFER",
+        "source_basis_includes_concurrent_drift": false,
+        "whole_dirty_file_not_used": true
+      },
+      "exact_accepted_subtree_sha256": "7580906f383bc03af5a304427327d05440f5fc5648c2cbc72c3d99f2659137c1",
+      "exact_pointer": "/rows/EF-ITEM-002/accepted_record",
+      "ledger_sha256_at_clean_base": "85de623a274c55358a5e2a20aad12af181d17e6fd21329633270b60071381779",
+      "source_index_sha256_at_clean_base": "9ec68c4295413362d62beb44d97225fa458e9087f9f892ed05c596a7160eec15",
+      "state_machine_catalog_sha256_at_clean_base": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+    },
+    "fallback_reason": null,
+    "indexed_evidence": "Фактические SocratiCode receipts дали selector и product pointers. Docs Git clean-base закреплён отдельно; concurrent DASH-AUTH-002 drift исключён. Indexed SHA API не раскрывает, равенство с Git SHA не выводится.",
+    "qa_memory": "PASS_NO_MATCHING_ENTRIES",
+    "receipt_set_sha256": "255cfc14c9c1bf8b24ec291a83a251a66c0023a110464c3d1c271a529f4a734a",
+    "receipts": [
+      {
+        "id": "SC-DOCS-STATUS",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "GREEN; 1277 chunks; latest incremental receipt 2 files/30 chunks.",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DOCS-SELECTOR",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "next real unresolved P1 after DASH-TPL-006 excluding AI generation DIAG CHART and reconciled rows",
+        "result": "Accepted-order pointers showed reconciled curve/font cohort, then EF-ITEM-002 as first eligible unresolved P1.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-EDITOR-STATUS",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "result": "GREEN; 7289 chunks.",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-EDITOR-SURFACES",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "ItemStore item-specific components current item actions add delete duplicate select move resize rotate lock visibility group ungroup persistence recovery",
+        "result": "Pointers to ItemStore, ItemActions, selectionArea, config guards, lock, paste, add and group seams; no exact EF-ITEM-002 mapping.",
+        "tool": "codebase_search"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "DIRTY_CONCURRENT_TRANSFER_EXCLUDED"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "path": "/Volumes/SliderCS/slider/slider-web-editor",
+        "worktree": "CLEAN"
+      }
+    ],
+    "source_intelligence_required": true
+  },
+  "current_surface_candidates": [
+    {
+      "mapping_eligibility": "FORBIDDEN_GENERIC_COLLECTION_PROJECTION",
+      "observable_state": "current-slide item collection and projections",
+      "path": "src/store/ItemStore.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S01-CURRENT-COLLECTION",
+      "symbol": "ItemStore",
+      "trigger": "current item collection access or mutation"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_TAXONOMY_NOT_ACCEPTED_ACTION",
+      "observable_state": "item action name and payload taxonomy",
+      "path": "src/model/Item/actions.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S02-ACTION-TAXONOMY",
+      "symbol": "ItemActions",
+      "trigger": "item-specific action dispatch"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_SELECTION_SUBSET_ONLY",
+      "observable_state": "visible unlocked items become area-selection candidates",
+      "path": "src/components/Editor/Board/selectionArea.test.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S03-AREA-SELECTION",
+      "symbol": "selection area helpers",
+      "trigger": "selection rectangle intersects eligible items"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_GUARD_FAMILY_NOT_SINGLE_BEHAVIOR",
+      "observable_state": "move resize and delete participation decisions",
+      "path": "src/services/utils/config.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S04-ITEM-GUARDS",
+      "symbol": "canParticipateInAreaSelection/canMoveItem/canResizeItem/canDeleteItem",
+      "trigger": "item operation eligibility check"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_LOCK_SUBFLOW_ONLY",
+      "observable_state": "lock state changes for one or several items",
+      "path": "src/store/ItemStore.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S05-LOCK-STATE",
+      "symbol": "toggleLock/setLockForItems",
+      "trigger": "lock state command"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_COPY_PASTE_SUBFLOW_ONLY",
+      "observable_state": "copied item data is inserted or remapped",
+      "path": "src/store/ItemStore.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S06-PASTE",
+      "symbol": "pasteItem/pasteSomeItem",
+      "trigger": "paste one or multiple items"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_GENERIC_INSERTION",
+      "observable_state": "item ID is inserted into store and slide ownership",
+      "path": "src/store/ItemStore.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S07-ADD",
+      "symbol": "addItem",
+      "trigger": "generic item insertion"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_GROUP_TREE_SUBFLOW_ONLY",
+      "observable_state": "item hierarchy is collected or regrouped",
+      "path": "src/store/ItemStore.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "ITEM2-S08-GROUP-TREE",
+      "symbol": "groupOperation/collectAllItems",
+      "trigger": "group or ungroup item tree"
+    }
+  ],
+  "frozen_transition": {
+    "classification": "UNCLASSIFIED",
+    "expected_semantics": "ORACLE_REQUIRED",
+    "from_state": "UNKNOWN_FROM",
+    "status": "UNKNOWN",
+    "to_state": "UNKNOWN_TO",
+    "transition_id": "EF-ITEM-002-T01"
+  },
+  "metrics": {
+    "automation": {
+      "before": 3,
+      "current": 3,
+      "delta": 0,
+      "denominator": 12
+    },
+    "oracle_provenance": {
+      "before": 103,
+      "current": 103,
+      "delta": 0,
+      "denominator": 171
+    },
+    "product_parity": {
+      "before": 0,
+      "current": 0,
+      "delta": 0,
+      "denominator": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "before": 5,
+      "current": 5,
+      "delta": 0,
+      "denominator": 29
+    }
+  },
+  "powerpoint": {
+    "applicability": "APPLICABLE",
+    "implementation_oracle": false,
+    "mapping_allowed": false,
+    "mapping_reference": "B6-PPT-MAP-EF-ITEM-002",
+    "parity": "ORACLE_REQUIRED"
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "B3-CASE-EF-ITEM-002-01",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    }
+  ],
+  "relocation": {
+    "package_relative_only": true,
+    "required": true
+  },
+  "selector": {
+    "excluded_scopes": [
+      "EF-AI-* (создание с ИИ)",
+      "*DIAG*|*CHART* (backlog)",
+      "accepted/reconciled rows through DASH-TPL-006 and accepted curve/font cohort"
+    ],
+    "predecessor": "DASH-TPL-006",
+    "result": "SELECTED_NEXT_REAL_UNRESOLVED_P1",
+    "selection_basis": "Первый следующий существующий P1 в принятом порядке после исключения AI/DIAG и уже reconciled/accepted строк."
+  },
+  "state_machine_catalog": {
+    "accepted_transition_inference_allowed": false,
+    "exact_membership_matches": 0,
+    "status": "NO_CANONICAL_ENTRY"
+  },
+  "surface_semantic_sha256": "0b641da173f794d29f3ee0a142397d727d3c9c04943233b9d054bca09e2ddd7d"
+}

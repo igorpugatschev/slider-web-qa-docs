@@ -1,0 +1,59 @@
+{
+  "artifacts": [
+    {
+      "name": "slider-qa-docs-overview",
+      "path": "./README.md",
+      "description": "Оглавление принятой командной QA-базы Slider AI и правила навигации."
+    },
+    {
+      "name": "slider-qa-test-basis",
+      "path": "./docs/test-basis",
+      "description": "Принятый test basis Slider AI: продуктовые контракты, функциональные области и основания тестирования."
+    },
+    {
+      "name": "slider-qa-test-cases",
+      "path": "./docs/test-cases",
+      "description": "Принятые тест-кейсы и тестовые данные Slider AI."
+    },
+    {
+      "name": "slider-qa-checklists",
+      "path": "./docs/checklists",
+      "description": "Функциональные, регрессионные, release, security и non-functional чек-листы."
+    },
+    {
+      "name": "slider-qa-traceability",
+      "path": "./docs/traceability",
+      "description": "Матрицы требований, покрытия, автоматизации и provenance."
+    },
+    {
+      "name": "slider-qa-requirements",
+      "path": "./docs/knowledge/requirements.json",
+      "description": "Канонические принятые требования Slider AI с версиями и provenance."
+    },
+    {
+      "name": "slider-qa-product-decisions",
+      "path": "./docs/knowledge/product-decisions.json",
+      "description": "Канонические принятые продуктовые решения Slider AI."
+    },
+    {
+      "name": "slider-qa-findings",
+      "path": "./docs/knowledge/findings.json",
+      "description": "Канонические дефекты, observations, automation drift и testability gaps."
+    },
+    {
+      "name": "slider-qa-coverage",
+      "path": "./docs/knowledge/coverage-ledger.json",
+      "description": "Канонические сценарии покрытия, test case IDs, automation refs и follow-up decisions."
+    },
+    {
+      "name": "slider-qa-gaps",
+      "path": "./docs/gaps",
+      "description": "Явно классифицированные gaps покрытия, автоматизации, ручного контроля и testability."
+    },
+    {
+      "name": "slider-qa-docs-codemap",
+      "path": "./docs/codemap/codemap.json",
+      "description": "Граф связей документации: узлы по разделам и доказуемые рёбра (markdown-ссылки, PlantUML include, общие requirement/test-case/automation ID)."
+    }
+  ]
+}

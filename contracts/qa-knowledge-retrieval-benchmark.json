@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "benchmark_kind": "qa_knowledge_semantic_retrieval",
+  "acceptance_top_k": 3,
+  "cases": [
+    {
+      "case_id": "RETRIEVAL-REQUIREMENT-001",
+      "artifact": "slider-qa-requirements",
+      "query": "Какое принятое требование действует для направления линий при изменении размера выделенной группы?",
+      "expected_ids": [
+        "REQ-EDITOR-GROUP-RESIZE-LINES-001"
+      ]
+    },
+    {
+      "case_id": "RETRIEVAL-DECISION-001",
+      "artifact": "slider-qa-product-decisions",
+      "query": "Какое продуктовое решение разрешает изменение наклона линий при непропорциональном resize по MS PowerPoint?",
+      "expected_ids": [
+        "DEC-EDITOR-GROUP-RESIZE-LINES-PPT-002"
+      ]
+    },
+    {
+      "case_id": "RETRIEVAL-FINDING-001",
+      "artifact": "slider-qa-findings",
+      "query": "Какой подтверждённый дефект менял направление линий при групповом вертикальном resize и чем завершился ретест?",
+      "expected_ids": [
+        "BUG-EDITOR-GROUP-RESIZE-DIRECTION-001"
+      ]
+    },
+    {
+      "case_id": "RETRIEVAL-COVERAGE-001",
+      "artifact": "slider-qa-coverage",
+      "query": "Какой автоматизированный сценарий проверяет сохранение направления линий при group resize с Shift selection?",
+      "expected_ids": [
+        "SCN-EDITOR-GROUP-RESIZE-LINES-SHIFT-001"
+      ]
+    }
+  ]
+}

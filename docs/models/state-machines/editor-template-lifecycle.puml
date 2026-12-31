@@ -1,0 +1,27 @@
+@startuml SM-EDITOR-TEMPLATE
+title SM-EDITOR-TEMPLATE — lifecycle презентации и шаблона
+hide empty description
+skinparam shadowing false
+
+state "Обычная презентация" as Presentation
+state "Новый шаблон" as NewTemplate
+state "Проверка данных" as Validating
+state "Сохранение template identity" as Saving
+state "Template editor" as TemplateEditor
+state "Dashboard / templates" as TemplateList
+state "Ошибка сохранения" as SaveError
+state "Cleanup pending" as Cleanup
+
+[*] --> NewTemplate : TR-EDITOR-TEMPLATE-001\ntrigger: Dashboard «Новый шаблон»\nguard: пользователь авторизован\nhandler/store: dashboard action -> Editor new-template state\nAPI: none; route entry до первого save\npersistence: entity ещё отсутствует\nhydration/render: edit_pres?type_presentation=template\noracle: TC-TEMPLATE-CREATE-NEW-001 route entry\nerror/race/cleanup: уход до save не создаёт template entity
+NewTemplate --> Saving : TR-EDITOR-TEMPLATE-010\ntrigger: первый save нового шаблона\nguard: new-template state и валидный save object\nhandler/store: savePresentation/getSaveObj\nAPI: POST /api/rest_presentation mode=set\npersistence: новая entity с isTemplate и presentation_id\nhydration/render: ожидание ответа перед template route\noracle: TC-TEMPLATE-CREATE-NEW-001 persistence/read-back\nerror/race/cleanup: cleanup разрешён только для QA-owned entity
+Presentation --> Validating : TR-EDITOR-TEMPLATE-002\ntrigger: «Сохранить как шаблон»\nguard: открыта сохранённая presentation\nhandler/store: checkAndExecuteCreateTemplate -> saveAsTemplate\nAPI: mutation ещё не отправлена\npersistence: без изменений до успешной validation\nhydration/render: остаётся edit_pres\noracle: REQ-TEMPLATE-CREATION-FLOW-001\nerror/race/cleanup: invalid/empty payload rejection требует отдельного oracle
+Validating --> Saving : TR-EDITOR-TEMPLATE-003\ntrigger: validation success\nguard: save object сформирован\nhandler/store: saveAsTemplate -> getSaveObj\nAPI: saveAsTemplate, затем POST /api/rest_presentation mode=set\npersistence: template identity + presentation_id\nhydration/render: ожидание ответа\noracle: TC-TEMPLATE-SAVE-AS-RELOAD-001\nerror/race/cleanup: повторный click блокировать либо классифицировать отдельно
+Saving --> TemplateEditor : TR-EDITOR-TEMPLATE-004\ntrigger: backend success\nguard: response.success и presentation_id\nhandler/store: GlobalSettingsStore.setId -> replacePresUrlWithTemplateUrl\nAPI: ответ POST mode=set\npersistence: entity остаётся template\nhydration/render: route edit_web_template без type_presentation\noracle: DEC-TEMPLATE-CREATION-FLOW-001\nerror/race/cleanup: stale response не должен вернуть presentation route
+Saving --> SaveError : TR-EDITOR-TEMPLATE-005\ntrigger: network/backend error\nguard: response unsuccessful либо exception\nhandler/store: savePresentation возвращает status=false\nAPI: failed POST /api/rest_presentation\npersistence: успешная запись не доказана\nhydration/render: route не является oracle сохранения\noracle: TESTABILITY_GAP для retry policy\nerror/race/cleanup: auto-retry не принят; пользовательский retry требует fixture
+SaveError --> Saving : TR-EDITOR-TEMPLATE-006\ntrigger: явный повтор save\nguard: пользователь подтвердил retry; данные не менялись\nhandler/store: повторный saveAsTemplate/getSaveObj\nAPI: повторный POST mode=set\npersistence: idempotency template entity не доказана\nhydration/render: один template после read-back — требуемый probe\noracle: TESTABILITY_GAP duplicate/idempotency\nerror/race/cleanup: удалить duplicate только при QA-owned fixture
+TemplateEditor --> TemplateEditor : TR-EDITOR-TEMPLATE-007\ntrigger: reload\nguard: URL содержит presentation_id\nhandler/store: LoadSlidesStore.fetchPresentation\nAPI: POST /api/rest_presentation mode=get\npersistence: читается та же template entity\nhydration/render: isTemplate + edit_web_template\noracle: TC-TEMPLATE-SAVE-AS-RELOAD-001\nerror/race/cleanup: delayed hydration ожидается до terminal load status
+TemplateEditor --> TemplateList : TR-EDITOR-TEMPLATE-008\ntrigger: выход в Dashboard\nguard: save завершён\nhandler/store: backToHome\nAPI: GET dashboard templates при hydration\npersistence: template доступен по тому же id\nhydration/render: /dashboard/templates?tab=my\noracle: TC-TEMPLATE-CREATE-NEW-001\nerror/race/cleanup: eventual consistency измеряется bounded wait, не sleep без oracle
+TemplateList --> Cleanup : TR-EDITOR-TEMPLATE-009\ntrigger: завершение теста\nguard: entity принадлежит QA fixture\nhandler/store: template delete action\nAPI: delete template endpoint только по fixture contract\npersistence: QA entity удалена\nhydration/render: read-back списка без id\noracle: TG-TMPL-001\nerror/race/cleanup: shared template deletion OUT_OF_SCOPE_WITH_REASON
+
+Cleanup --> [*]
+@enduml

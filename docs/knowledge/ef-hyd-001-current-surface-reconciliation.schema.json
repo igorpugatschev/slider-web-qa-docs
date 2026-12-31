@@ -1,0 +1,1420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Рекурсивно закрытая exact-схема неизменяемого arbitration artifact.",
+  "properties": {
+    "adjacent_exclusions": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Соседний префикс не доказывает идентичность действия, состояния или oracle EF-HYD-001."
+            },
+            "surface": {
+              "const": "EF-HYD-002..005"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "PowerPoint для родителя NOT_APPLICABLE; converter/import не наследуется."
+            },
+            "surface": {
+              "const": "PPTX import/conversion"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Явно исключено пользователем из текущего scope."
+            },
+            "surface": {
+              "const": "AI generation"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Явно отложено пользователем в backlog."
+            },
+            "surface": {
+              "const": "Диаграммы/графики"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "arbitration": {
+      "additionalProperties": false,
+      "properties": {
+        "credit_allowed": {
+          "const": false
+        },
+        "default_surface": {
+          "const": null
+        },
+        "exact_mapping_allowed": {
+          "const": false
+        },
+        "product_oracle": {
+          "const": "UNKNOWN"
+        },
+        "product_verdict": {
+          "const": "NOT_ISSUED"
+        },
+        "result": {
+          "const": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED"
+        },
+        "runtime_executed": {
+          "const": false
+        },
+        "scenario_oracle_inheritance": {
+          "const": false
+        },
+        "transition_disposition": {
+          "const": "NO_CANONICAL_ENTRY"
+        }
+      },
+      "required": [
+        "credit_allowed",
+        "default_surface",
+        "exact_mapping_allowed",
+        "product_oracle",
+        "product_verdict",
+        "result",
+        "runtime_executed",
+        "scenario_oracle_inheritance",
+        "transition_disposition"
+      ],
+      "type": "object"
+    },
+    "artifact_cleanup": {
+      "additionalProperties": false,
+      "properties": {
+        "durable_transfer_status": {
+          "const": "NOT_AUTHORIZED"
+        },
+        "foreign_watcher_action": {
+          "const": "UNTOUCHED"
+        },
+        "ignored_package_only": {
+          "const": true
+        },
+        "live_actions": {
+          "const": false
+        },
+        "tracked_edits": {
+          "const": false
+        }
+      },
+      "required": [
+        "durable_transfer_status",
+        "foreign_watcher_action",
+        "ignored_package_only",
+        "live_actions",
+        "tracked_edits"
+      ],
+      "type": "object"
+    },
+    "artifact_kind": {
+      "const": "EF_HYD_001_CURRENT_SURFACE_ARBITRATION"
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_behavior_oracle_status": {
+          "const": "ORACLE_REQUIRED"
+        },
+        "authoritative_parent_id": {
+          "const": "PARENT-FLASK-HYDRATION"
+        },
+        "case_authority": {
+          "const": "ACCEPTED_QA_SOURCE_CHARACTERIZATION_ONLY"
+        },
+        "exact_case_ids": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "B7-CASE-EF-HYD-001-01-TRANSITION"
+            },
+            {
+              "const": "B7-CASE-EF-HYD-001-02-BOUNDARY-NEGATIVE"
+            },
+            {
+              "const": "B7-CASE-EF-HYD-001-03-RECOVERY"
+            }
+          ],
+          "type": "array"
+        },
+        "parent_oracle_status": {
+          "const": "UNKNOWN"
+        },
+        "requirement_provenance": {
+          "const": "INFERRED"
+        },
+        "scenario_id": {
+          "const": "B7-SCN-EF-HYD-001"
+        },
+        "source_index_pointer": {
+          "const": "/rows/EF-HYD-001/accepted_record"
+        },
+        "source_provenance": {
+          "const": "CONFIRMED"
+        },
+        "transition_id": {
+          "const": "EF-HYD-001-T01"
+        }
+      },
+      "required": [
+        "accepted_behavior_oracle_status",
+        "authoritative_parent_id",
+        "case_authority",
+        "exact_case_ids",
+        "parent_oracle_status",
+        "requirement_provenance",
+        "scenario_id",
+        "source_index_pointer",
+        "source_provenance",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "behavior_id": {
+      "const": "EF-HYD-001"
+    },
+    "context_gate_v1": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "const": "SOCRATICODE_FIRST_WITH_RESULT_MISSING_EXACT_FALLBACK"
+        },
+        "context7": {
+          "const": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION"
+        },
+        "direct_exact_reads": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "/rows/EF-HYD-001/accepted_record @ clean base"
+                },
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-source-index.json"
+                },
+                "purpose": {
+                  "const": "authority, provenance, case IDs, transition, subtree hash"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "P0 selector projection @ clean base"
+                },
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-ledger.json"
+                },
+                "purpose": {
+                  "const": "доказать следующий unresolved ID и отсутствие current reconciliation"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "exact EF-HYD-001 membership @ clean base"
+                },
+                "path": {
+                  "const": "docs/models/state-machines/state-machines.json"
+                },
+                "purpose": {
+                  "const": "доказать отсутствие канонической записи перехода"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "docs_basis": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_record_canonicalization": {
+              "const": "JSON.stringify(canonical(value))"
+            },
+            "clean_base_commit": {
+              "const": "3fe5f25b9c075706a9f1bd9f0ccea519d0e807a4"
+            },
+            "concurrent_dirty_transfer": {
+              "additionalProperties": false,
+              "properties": {
+                "behavior_id": {
+                  "const": "EF-EXP-003"
+                },
+                "dirty_paths": {
+                  "items": false,
+                  "maxItems": 11,
+                  "minItems": 11,
+                  "prefixItems": [
+                    {
+                      "const": "docs/codemap/codemap.html"
+                    },
+                    {
+                      "const": "docs/codemap/codemap.json"
+                    },
+                    {
+                      "const": "docs/codemap/codemap.lock"
+                    },
+                    {
+                      "const": "docs/knowledge/baseline-renewal-ledger.json"
+                    },
+                    {
+                      "const": "docs/knowledge/baseline-renewal-source-index.json"
+                    },
+                    {
+                      "const": "docs/knowledge/ef-exp-003-current-surface-reconciliation.json"
+                    },
+                    {
+                      "const": "docs/knowledge/ef-exp-003-current-surface-reconciliation.schema.json"
+                    },
+                    {
+                      "const": "scripts/check-qa-docs.js"
+                    },
+                    {
+                      "const": "scripts/ef-exp-003-current-surface-reconciliation.mjs"
+                    },
+                    {
+                      "const": "scripts/tests/check-qa-docs.test.js"
+                    },
+                    {
+                      "const": "scripts/tests/ef-exp-003-current-surface-reconciliation.test.js"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "disposition": {
+                  "const": "EXCLUDED_NON_NORMATIVE_CONCURRENT_TRANSFER"
+                },
+                "source_basis_includes_concurrent_drift": {
+                  "const": false
+                },
+                "whole_dirty_file_not_used": {
+                  "const": true
+                }
+              },
+              "required": [
+                "behavior_id",
+                "dirty_paths",
+                "disposition",
+                "source_basis_includes_concurrent_drift",
+                "whole_dirty_file_not_used"
+              ],
+              "type": "object"
+            },
+            "exact_accepted_subtree_sha256": {
+              "const": "80989c89c8917f7d4e2aace52247e9991622b9456b391f6702f1a7367877fd35"
+            },
+            "exact_pointer": {
+              "const": "/rows/EF-HYD-001/accepted_record"
+            },
+            "ledger_sha256_at_clean_base": {
+              "const": "ef65f85f40474ac8c244f72c1a44fdd8b92d33e55adc0a1054d3e3120313d375"
+            },
+            "source_index_sha256_at_clean_base": {
+              "const": "2696a98658be335b9b74cdcce69640c8383098ac173127d6139070cabfa4f084"
+            },
+            "state_machine_catalog_sha256_at_clean_base": {
+              "const": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+            }
+          },
+          "required": [
+            "accepted_record_canonicalization",
+            "clean_base_commit",
+            "concurrent_dirty_transfer",
+            "exact_accepted_subtree_sha256",
+            "exact_pointer",
+            "ledger_sha256_at_clean_base",
+            "source_index_sha256_at_clean_base",
+            "state_machine_catalog_sha256_at_clean_base"
+          ],
+          "type": "object"
+        },
+        "fallback_reason": {
+          "const": "result-missing"
+        },
+        "indexed_evidence": {
+          "const": "Фактические SocratiCode receipts дали точные source pointers; API инструмента не сообщает indexed SHA, поэтому равенство с Git SHA не выводится."
+        },
+        "qa_memory": {
+          "const": "PASS_NO_MATCHING_ENTRIES"
+        },
+        "receipt_set_sha256": {
+          "const": "3b93def413f38119b2d8297b310f574a9f06c3cf4ae6a2ee4e77ab480b35ab59"
+        },
+        "receipts": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DOCS-SELECTOR"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "query": {
+                  "const": "accepted baseline renewal source index unresolved P0 behavior rows after EF-EXP-007 excluding AI generation diagrams exact behavior_id case_ids transition_id provenance"
+                },
+                "result": {
+                  "const": "Точного следующего идентификатора не найдено; возвращены смежные артефакты."
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DOCS-EXACT"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "query": {
+                  "const": "P0 accepted_record behavior_id risk oracle_status UNKNOWN ORACLE_REQUIRED testability exact_case_id transition_id"
+                },
+                "result": {
+                  "const": "No results found; заранее зафиксирован fallback result-missing."
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-EDITOR-SEARCH"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor"
+                },
+                "query": {
+                  "const": "LoadSlidesStore fetchPresentation presentation hydration loading settlement error recovery model identity"
+                },
+                "result": {
+                  "const": "Указатели LoadSlidesStore.ts и LoadSlidesStore.test.ts; независимые ветви backend, idb, version, preview и error."
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-FLASK-SEARCH"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/flask-slider-webeditor"
+                },
+                "query": {
+                  "const": "api rest_presentation fetchPresentation presentation hydration load response error recovery"
+                },
+                "result": {
+                  "const": "Указатели route/api/route.py::api_rest_presentation и RestPresentation_view."
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-EDITOR-SYMBOL"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor"
+                },
+                "result": {
+                  "const": "src/store/LoadSlidesStore.ts:221-313; callers18, callees28."
+                },
+                "symbol": {
+                  "const": "LoadSlidesStore.fetchPresentation"
+                },
+                "tool": {
+                  "const": "codebase_symbol"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "result",
+                "symbol",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-FLASK-SYMBOL"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/flask-slider-webeditor"
+                },
+                "result": {
+                  "const": "route/api/route.py:1727-1757; route entry, RestPresentation_view callee."
+                },
+                "symbol": {
+                  "const": "api_rest_presentation"
+                },
+                "tool": {
+                  "const": "codebase_symbol"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "result",
+                "symbol",
+                "tool"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "repositories": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "const": "main"
+                },
+                "git_sha": {
+                  "const": "3fe5f25b9c075706a9f1bd9f0ccea519d0e807a4"
+                },
+                "path": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "worktree": {
+                  "const": "DIRTY_WITH_EXCLUDED_EF_EXP_003_TRANSFER"
+                }
+              },
+              "required": [
+                "branch",
+                "git_sha",
+                "path",
+                "worktree"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "const": "stage"
+                },
+                "git_sha": {
+                  "const": "f52d09198fdd4144d3efb086554f0119638e927d"
+                },
+                "path": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor"
+                },
+                "worktree": {
+                  "const": "CLEAN"
+                }
+              },
+              "required": [
+                "branch",
+                "git_sha",
+                "path",
+                "worktree"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "const": "stage"
+                },
+                "git_sha": {
+                  "const": "f7e37f2975d6337e15a4b0d67a4205d2d4400220"
+                },
+                "path": {
+                  "const": "/Volumes/SliderCS/slider/flask-slider-webeditor"
+                },
+                "worktree": {
+                  "const": "CLEAN"
+                }
+              },
+              "required": [
+                "branch",
+                "git_sha",
+                "path",
+                "worktree"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "source_intelligence_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "channel",
+        "context7",
+        "direct_exact_reads",
+        "docs_basis",
+        "fallback_reason",
+        "indexed_evidence",
+        "qa_memory",
+        "receipt_set_sha256",
+        "receipts",
+        "repositories",
+        "source_intelligence_required"
+      ],
+      "type": "object"
+    },
+    "current_surface_candidates": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "status ERROR / modal or preview message"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UNTIL_PRODUCT_ORACLE"
+            },
+            "path": {
+              "const": "src/store/LoadSlidesStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "backend response"
+            },
+            "surface_id": {
+              "const": "HYD1-S01-EDITOR-LINK-GET"
+            },
+            "symbol": {
+              "const": "LoadSlidesStore.fetchPresentation"
+            },
+            "trigger": {
+              "const": "presentation_link + mode=get"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "status ERROR / recovery branch"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UNTIL_PRODUCT_ORACLE"
+            },
+            "path": {
+              "const": "src/store/LoadSlidesStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "backend response"
+            },
+            "surface_id": {
+              "const": "HYD1-S02-EDITOR-ID-BACKEND"
+            },
+            "symbol": {
+              "const": "LoadSlidesStore.fetchPresentation"
+            },
+            "trigger": {
+              "const": "numeric id_pres + mode=get"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "fallback/backend or error"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UNTIL_PRODUCT_ORACLE"
+            },
+            "path": {
+              "const": "src/store/LoadSlidesStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "idb"
+            },
+            "surface_id": {
+              "const": "HYD1-S03-EDITOR-IDB-CACHE"
+            },
+            "symbol": {
+              "const": "LoadSlidesStore.#handlePresentationResponse"
+            },
+            "trigger": {
+              "const": "setUpIdb returns cached api"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "next version or terminal error"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UNTIL_PRODUCT_ORACLE"
+            },
+            "path": {
+              "const": "src/store/LoadSlidesStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "version detail"
+            },
+            "surface_id": {
+              "const": "HYD1-S04-EDITOR-VERSION"
+            },
+            "symbol": {
+              "const": "LoadSlidesStore.#handlePresentationResponse"
+            },
+            "trigger": {
+              "const": "isVersion=true"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "local initialization exception"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_ADJACENT_NOT_PROVEN_HYDRATION"
+            },
+            "path": {
+              "const": "src/store/LoadSlidesStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "local blank initialization"
+            },
+            "surface_id": {
+              "const": "HYD1-S05-EDITOR-NEW-BLANK"
+            },
+            "symbol": {
+              "const": "LoadSlidesStore.fetchPresentation"
+            },
+            "trigger": {
+              "const": "id is null or 0"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "window.parent postMessage error"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UNTIL_PRODUCT_ORACLE"
+            },
+            "path": {
+              "const": "src/store/LoadSlidesStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "none"
+            },
+            "surface_id": {
+              "const": "HYD1-S06-EDITOR-PREVIEW-ERROR"
+            },
+            "symbol": {
+              "const": "LoadSlidesStore.fetchPresentation"
+            },
+            "trigger": {
+              "const": "preview mode load failure"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "typed load error modal + ERROR"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UNTIL_PRODUCT_ORACLE"
+            },
+            "path": {
+              "const": "src/store/LoadSlidesStore.ts"
+            },
+            "repository": {
+              "const": "slider-web-editor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "none"
+            },
+            "surface_id": {
+              "const": "HYD1-S07-EDITOR-MODAL-ERROR"
+            },
+            "symbol": {
+              "const": "LoadSlidesStore.fetchPresentation"
+            },
+            "trigger": {
+              "const": "non-preview load failure"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failure_channel": {
+              "const": "401 for unauthorized write or response payload"
+            },
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UNTIL_PRODUCT_ORACLE"
+            },
+            "path": {
+              "const": "route/api/route.py"
+            },
+            "repository": {
+              "const": "flask-slider-webeditor"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "source_choice": {
+              "const": "RestPresentation_view response"
+            },
+            "surface_id": {
+              "const": "HYD1-S08-FLASK-REST-TRANSPORT"
+            },
+            "symbol": {
+              "const": "api_rest_presentation"
+            },
+            "trigger": {
+              "const": "POST /api/rest_presentation"
+            }
+          },
+          "required": [
+            "failure_channel",
+            "mapping_eligibility",
+            "path",
+            "repository",
+            "settlement",
+            "source_choice",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "frozen_transition": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "UNCLASSIFIED"
+        },
+        "expected_semantics": {
+          "const": "ORACLE_REQUIRED"
+        },
+        "from_state": {
+          "const": "UNLOADED"
+        },
+        "status": {
+          "const": "UNKNOWN"
+        },
+        "to_state": {
+          "const": "LOADING"
+        },
+        "transition_id": {
+          "const": "EF-HYD-001-T01"
+        }
+      },
+      "required": [
+        "classification",
+        "expected_semantics",
+        "from_state",
+        "status",
+        "to_state",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "automation": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 3
+            },
+            "current": {
+              "const": 3
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 12
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "oracle_provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 103
+            },
+            "current": {
+              "const": 103
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 171
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "product_parity": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 0
+            },
+            "current": {
+              "const": 0
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 52
+            },
+            "verdict": {
+              "const": "NOT_ISSUED"
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "runtime": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 5
+            },
+            "current": {
+              "const": 5
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 29
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "automation",
+        "oracle_provenance",
+        "product_parity",
+        "runtime"
+      ],
+      "type": "object"
+    },
+    "powerpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "const": "NOT_APPLICABLE"
+        },
+        "mapping_allowed": {
+          "const": false
+        },
+        "parity": {
+          "const": "NOT_APPLICABLE"
+        }
+      },
+      "required": [
+        "applicability",
+        "mapping_allowed",
+        "parity"
+      ],
+      "type": "object"
+    },
+    "proposed_nested_cases": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B7-CASE-EF-HYD-001-01-TRANSITION"
+            },
+            "credit_allowed": {
+              "const": false
+            },
+            "exact_mapping_allowed": {
+              "const": false
+            },
+            "product_oracle_status": {
+              "const": "ORACLE_REQUIRED"
+            },
+            "product_verdict_allowed": {
+              "const": false
+            },
+            "scenario_oracle_inheritance": {
+              "const": false
+            },
+            "surface_selection": {
+              "const": "UNRESOLVED_NO_DEFAULT"
+            }
+          },
+          "required": [
+            "case_id",
+            "credit_allowed",
+            "exact_mapping_allowed",
+            "product_oracle_status",
+            "product_verdict_allowed",
+            "scenario_oracle_inheritance",
+            "surface_selection"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B7-CASE-EF-HYD-001-02-BOUNDARY-NEGATIVE"
+            },
+            "credit_allowed": {
+              "const": false
+            },
+            "exact_mapping_allowed": {
+              "const": false
+            },
+            "product_oracle_status": {
+              "const": "ORACLE_REQUIRED"
+            },
+            "product_verdict_allowed": {
+              "const": false
+            },
+            "scenario_oracle_inheritance": {
+              "const": false
+            },
+            "surface_selection": {
+              "const": "UNRESOLVED_NO_DEFAULT"
+            }
+          },
+          "required": [
+            "case_id",
+            "credit_allowed",
+            "exact_mapping_allowed",
+            "product_oracle_status",
+            "product_verdict_allowed",
+            "scenario_oracle_inheritance",
+            "surface_selection"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B7-CASE-EF-HYD-001-03-RECOVERY"
+            },
+            "credit_allowed": {
+              "const": false
+            },
+            "exact_mapping_allowed": {
+              "const": false
+            },
+            "product_oracle_status": {
+              "const": "ORACLE_REQUIRED"
+            },
+            "product_verdict_allowed": {
+              "const": false
+            },
+            "scenario_oracle_inheritance": {
+              "const": false
+            },
+            "surface_selection": {
+              "const": "UNRESOLVED_NO_DEFAULT"
+            }
+          },
+          "required": [
+            "case_id",
+            "credit_allowed",
+            "exact_mapping_allowed",
+            "product_oracle_status",
+            "product_verdict_allowed",
+            "scenario_oracle_inheritance",
+            "surface_selection"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "relocation": {
+      "additionalProperties": false,
+      "properties": {
+        "package_relative_only": {
+          "const": true
+        },
+        "required": {
+          "const": true
+        }
+      },
+      "required": [
+        "package_relative_only",
+        "required"
+      ],
+      "type": "object"
+    },
+    "selector": {
+      "additionalProperties": false,
+      "properties": {
+        "excluded_scopes": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "EF-AI-* (создание с ИИ)"
+            },
+            {
+              "const": "*DIAG*|*CHART* (диаграммы в backlog)"
+            }
+          ],
+          "type": "array"
+        },
+        "predecessor": {
+          "const": "EF-EXP-007"
+        },
+        "result": {
+          "const": "SELECTED_NEXT_REAL_UNRESOLVED_P0"
+        },
+        "selection_basis": {
+          "const": "Первый следующий существующий P0 в порядке принятого source-index/ledger без current_surface_oracle_reconciliation."
+        }
+      },
+      "required": [
+        "excluded_scopes",
+        "predecessor",
+        "result",
+        "selection_basis"
+      ],
+      "type": "object"
+    },
+    "state_machine_catalog": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_transition_inference_allowed": {
+          "const": false
+        },
+        "exact_membership_matches": {
+          "const": 0
+        },
+        "status": {
+          "const": "NO_CANONICAL_ENTRY"
+        }
+      },
+      "required": [
+        "accepted_transition_inference_allowed",
+        "exact_membership_matches",
+        "status"
+      ],
+      "type": "object"
+    },
+    "surface_semantic_sha256": {
+      "const": "925e31b37ec392badac5dd45ef6b624a26dcab6de57e603a78118344580254d8"
+    }
+  },
+  "required": [
+    "adjacent_exclusions",
+    "arbitration",
+    "artifact_cleanup",
+    "artifact_kind",
+    "authority",
+    "behavior_id",
+    "context_gate_v1",
+    "current_surface_candidates",
+    "frozen_transition",
+    "metrics",
+    "powerpoint",
+    "proposed_nested_cases",
+    "relocation",
+    "selector",
+    "state_machine_catalog",
+    "surface_semantic_sha256"
+  ],
+  "title": "EF-HYD-001 immutable current-surface arbitration",
+  "type": "object"
+}

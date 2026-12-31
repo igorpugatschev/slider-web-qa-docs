@@ -1,0 +1,356 @@
+{
+  "accepted_transition_projection": {
+    "classification": "ACCEPTED_TRANSITION",
+    "credit_allowed": false,
+    "product_oracle_promoted": false,
+    "source": "safe15_aggregate_reconciliation",
+    "terminal_semantics": "SOURCE_OBSERVED"
+  },
+  "adjacent_exclusions": [
+    {
+      "reason": "Docker build argument transport does not define resolver precedence.",
+      "surface": "Dockerfile and docker-compose environment wiring"
+    },
+    {
+      "reason": "API URL and front base URL serve different consumers and cannot be substituted by name.",
+      "surface": "NEXT_PUBLIC_FRONT_API_URL/NEXT_PUBLIC_FRONT_BASE_URL"
+    },
+    {
+      "reason": "Rewrites route network traffic whereas exact cases require a pure resolver with network=0.",
+      "surface": "nextConfig.rewrites"
+    },
+    {
+      "reason": "PPTX converter request behavior is unrelated to base URL choice.",
+      "surface": "pptxToWeb API flow"
+    }
+  ],
+  "arbitration": {
+    "credit_allowed": false,
+    "default_surface": null,
+    "exact_mapping_allowed": false,
+    "product_oracle": "UNKNOWN",
+    "product_verdict": "NOT_ISSUED",
+    "result": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED",
+    "runtime_executed": false,
+    "scenario_oracle_inheritance": false,
+    "transition_disposition": "NO_CANONICAL_ENTRY"
+  },
+  "artifact_cleanup": {
+    "durable_transfer_status": "NOT_AUTHORIZED",
+    "foreign_watcher_action": "UNTOUCHED",
+    "ignored_package_only": true,
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "DASH_ENV_001_CURRENT_SURFACE_ARBITRATION",
+  "authority": {
+    "accepted_behavior_oracle_status": "UNKNOWN",
+    "authoritative_parent_id": "PARENT-DASHBOARD-ENVIRONMENT",
+    "case_authority": "ACCEPTED_EXACT_NESTED_CASES_SOURCE_CONTRACT_ONLY",
+    "exact_case_ids": [
+      "B1-CASE-DASH-ENV-001-01",
+      "B1-CASE-DASH-ENV-001-02",
+      "B1-CASE-DASH-ENV-001-03"
+    ],
+    "parent_oracle_status": "UNKNOWN",
+    "requirement_provenance": "INFERRED",
+    "scenario_id": "B1-SCN-DASH-ENV-001",
+    "source_index_pointer": "/rows/DASH-ENV-001/accepted_record",
+    "source_provenance": "CONFIRMED",
+    "transition_id": "DASH-ENV-001-T01"
+  },
+  "behavior_id": "DASH-ENV-001",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "P1 order and /rows/DASH-ENV-001 @ clean base",
+        "path": "docs/knowledge/baseline-renewal-source-index.json",
+        "purpose": "real next row, authority and subtree hash"
+      },
+      {
+        "fragment": "DASH-ENV-001 ledger projection @ clean base",
+        "path": "docs/knowledge/baseline-renewal-ledger.json",
+        "purpose": "accepted transition versus unknown oracle ceiling"
+      },
+      {
+        "fragment": "exact DASH-ENV-001 membership @ clean base",
+        "path": "docs/models/state-machines/state-machines.json",
+        "purpose": "canonical transition absent"
+      }
+    ],
+    "docs_basis": {
+      "accepted_record_canonicalization": "JSON.stringify(canonical(value))",
+      "clean_base_commit": "e102ff0b1888f1da95ccecd2ec58de4b0b3aaa9a",
+      "concurrent_dirty_transfer": {
+        "behavior_id": "PRA-AUTH-SAVE-REFRESH-001",
+        "dirty_paths": [
+          "docs/knowledge/baseline-renewal-ledger.json",
+          "docs/knowledge/baseline-renewal-source-index.json",
+          "docs/knowledge/pra-auth-save-refresh-001-current-surface-reconciliation.json",
+          "docs/knowledge/pra-auth-save-refresh-001-current-surface-reconciliation.schema.json",
+          "scripts/check-qa-docs.js",
+          "scripts/pra-auth-save-refresh-001-current-surface-reconciliation.js",
+          "scripts/tests/check-qa-docs.test.js",
+          "scripts/tests/pra-auth-save-refresh-001-current-surface-reconciliation.test.js"
+        ],
+        "disposition": "EXCLUDED_NON_NORMATIVE_CONCURRENT_TRANSFER",
+        "source_basis_includes_concurrent_drift": false,
+        "whole_dirty_file_not_used": true
+      },
+      "exact_accepted_subtree_sha256": "621542b0686fb6f39b966f55689792eaedede5d50c27c732336c6719dae237b7",
+      "exact_pointer": "/rows/DASH-ENV-001/accepted_record",
+      "ledger_sha256_at_clean_base": "ea4da7e3d9c19ca0a1f25c50539401df09781f499f89cd4429473c649909743a",
+      "source_index_sha256_at_clean_base": "d63d357e2036b06053ddce41e656c71adaa7c4108c45420884df2e358906ab5e",
+      "state_machine_catalog_sha256_at_clean_base": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+    },
+    "fallback_reason": null,
+    "indexed_evidence": "Actual SocratiCode docs and Dashboard receipts; accepted docs clean HEAD e102ff0.",
+    "qa_memory": "PASS_NO_MATCHING_ENTRIES",
+    "receipt_set_sha256": "479fb36007be98358c4cc0d8c65ec32a82adebd3906f402d8d9c1a3c45db802d",
+    "receipts": [
+      {
+        "id": "SC-DOCS-STATUS",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "green, 2258 chunks; incremental update complete",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DOCS-SELECTOR",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "next unresolved P1 after DASH-AUTH-004 excluding reconciled/AI/diagrams",
+        "result": "accepted pointers; exact read selects DASH-ENV-001",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DASH-STATUS",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "green, 1219 chunks",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DASH-SEARCH",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "query": "resolveApiBaseUrl proxy absent precedence alternatives and callers",
+        "result": "resolver, next config, builder defaults, auth/axios and OSCB pointers",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DASH-RESOLVE",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "src/shared/api/resolveApiBaseUrl.ts:12-23",
+        "symbol": "resolveApiBaseUrl",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-DASH-GRAPH",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "imported by auth/index.ts and axios.ts",
+        "target": "src/shared/api/resolveApiBaseUrl.ts",
+        "tool": "codebase_graph_query"
+      },
+      {
+        "id": "SC-DASH-REWRITES",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "No graph symbol; search pointer next.config.ts retained",
+        "symbol": "rewrites",
+        "tool": "codebase_symbol"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "e102ff0b1888f1da95ccecd2ec58de4b0b3aaa9a",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "DIRTY_WITH_EXCLUDED_PRA_AUTH_SAVE_REFRESH_001_TRANSFER"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "7fc84eb5bd6e608979e14ad2e0e2c02cca4f2958",
+        "path": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "worktree": "CLEAN"
+      }
+    ],
+    "source_intelligence_required": true
+  },
+  "current_surface_candidates": [
+    {
+      "mapping_eligibility": "FORBIDDEN_SOURCE_OBSERVATION_NOT_PRODUCT_ORACLE",
+      "path": "src/shared/api/resolveApiBaseUrl.ts",
+      "recovery": "return configured proxy value immediately",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S01-EARLY-PROXY-RETURN",
+      "symbol": "resolveApiBaseUrl",
+      "trigger": "any invocation, including proxy absent"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNREACHABLE_BRANCH",
+      "path": "src/shared/api/resolveApiBaseUrl.ts",
+      "recovery": "return API URL for server or absent proxy",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S02-DEAD-SERVER-FALLBACK",
+      "symbol": "resolveApiBaseUrl",
+      "trigger": "code after unconditional early return"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNREACHABLE_BRANCH",
+      "path": "src/shared/api/resolveApiBaseUrl.ts",
+      "recovery": "return API URL for local browser and relative proxy",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S03-DEAD-LOCAL-FALLBACK",
+      "symbol": "resolveApiBaseUrl",
+      "trigger": "code after unconditional early return"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CALLSITE_NOT_DISTINCT_ORACLE",
+      "path": "src/shared/api/auth/index.ts",
+      "recovery": "create credentialed auth client with resolved baseURL",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S04-AUTH-CLIENT-CAPTURE",
+      "symbol": "authAxiosInstance",
+      "trigger": "auth module initialization"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CALLSITE_NOT_DISTINCT_ORACLE",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "create generic API client with resolved baseURL",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S05-GENERIC-CLIENT-CAPTURE",
+      "symbol": "axiosInstance",
+      "trigger": "generic API module initialization"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_BUILD_ROUTING_NON_EQUIVALENT",
+      "path": "next.config.ts",
+      "recovery": "install rewrite only when proxy and API URL both exist",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S06-NEXT-REWRITE",
+      "symbol": "nextConfig.rewrites",
+      "trigger": "Next build/runtime route configuration"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_DEFAULTING_LAYER_NON_EQUIVALENT",
+      "path": "builder/loadEnv.ts",
+      "recovery": "default proxy config to /api/proxy",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S07-ENV-SCHEMA-DEFAULT",
+      "symbol": "envClientSchema",
+      "trigger": "environment builder parses missing/invalid proxy variable"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_INTEGRATION_LOCAL_FALLBACK_NON_EQUIVALENT",
+      "path": "src/app/init-by-oscb/InitByOscbClient.tsx",
+      "recovery": "use proxy variable or /api/proxy for token validation",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-ENV-001-S08-OSCB-PROXY-FALLBACK",
+      "symbol": "validateAccessToken",
+      "trigger": "OSCB access-token validation"
+    }
+  ],
+  "frozen_transition": {
+    "classification": "UNCLASSIFIED",
+    "expected_semantics": "UNKNOWN_PRODUCT_ORACLE",
+    "from_state": "ENVIRONMENT_A",
+    "status": "UNKNOWN",
+    "to_state": "ENVIRONMENT_B",
+    "transition_id": "DASH-ENV-001-T01"
+  },
+  "ledger_projection": {
+    "accepted_exact_case_oracle_status": "UNKNOWN",
+    "automation12_credit_allowed": false,
+    "inheritance_allowed": false,
+    "scenario_oracle_status": "UNKNOWN",
+    "testability": "CANDIDATE"
+  },
+  "metrics": {
+    "automation": {
+      "before": 3,
+      "current": 3,
+      "delta": 0,
+      "denominator": 12
+    },
+    "oracle_provenance": {
+      "before": 103,
+      "current": 103,
+      "delta": 0,
+      "denominator": 171
+    },
+    "product_parity": {
+      "before": 0,
+      "current": 0,
+      "delta": 0,
+      "denominator": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "before": 5,
+      "current": 5,
+      "delta": 0,
+      "denominator": 29
+    }
+  },
+  "powerpoint": {
+    "applicability": "NOT_APPLICABLE",
+    "implementation_oracle": false,
+    "mapping_allowed": false,
+    "parity": "NOT_APPLICABLE"
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "B1-CASE-DASH-ENV-001-01",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B1-CASE-DASH-ENV-001-02",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B1-CASE-DASH-ENV-001-03",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    }
+  ],
+  "relocation": {
+    "package_relative_only": true,
+    "required": true
+  },
+  "selector": {
+    "excluded_scopes": [
+      "EF-AI-* (AI generation)",
+      "*DIAG*|*CHART* (backlog)",
+      "rows with accepted current_surface_oracle_reconciliation"
+    ],
+    "predecessor": "DASH-AUTH-004",
+    "result": "SELECTED_NEXT_REAL_UNRESOLVED_P1",
+    "selection_basis": "Next accepted P1 after DASH-AUTH-004; accepted source-observed transition does not settle current-surface Product oracle."
+  },
+  "state_machine_catalog": {
+    "accepted_transition_inference_allowed": false,
+    "exact_membership_matches": 0,
+    "status": "NO_CANONICAL_ENTRY"
+  },
+  "surface_semantic_sha256": "b7058cc29cbb7059a6bb2cec0b249a0038e267c130eed63df57888aa3c459c4b"
+}

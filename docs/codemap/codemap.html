@@ -1,0 +1,2750 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="codemap-json-sha256" content="201209127dfeb39eefa06cd41426082c1642a764eeefc2eb3f88d6f44c243581">
+<title>slider-qa-docs · codemap</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0f1419; color: #e6e6e6; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { padding: 16px 20px; border-bottom: 1px solid #24303a; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  .meta { color: #8ba1b2; font-size: 12px; }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 0; height: calc(100vh - 64px); }
+  #list { border-right: 1px solid #24303a; overflow: auto; padding: 12px; }
+  input[type=search] { width: 100%; padding: 8px; background: #131c23; border: 1px solid #24303a; color: #e6e6e6; border-radius: 6px; }
+  .node { padding: 8px 10px; border: 1px solid #24303a; border-radius: 6px; margin-top: 8px; cursor: pointer; }
+  .node:hover { border-color: #3d5262; }
+  .node.active { border-color: #4c9aff; background: #131c23; }
+  .node .role { color: #8ba1b2; font-size: 12px; }
+  #detail { padding: 16px 20px; overflow: auto; }
+  .tag { display: inline-block; padding: 1px 6px; border: 1px solid #3d5262; border-radius: 4px; font-size: 11px; color: #8ba1b2; margin-right: 4px; }
+  code { color: #b6d7a8; }
+  ul { padding-left: 18px; }
+  .legend span { margin-right: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>slider-qa-docs</h1>
+  <div class="meta">2026-12-25T00:27:12Z · commit b9ceeb9e8700f74f232effec13cdd1a8becc6f1f</div>
+  <div class="meta legend"><span>nodes: 16</span><span>edges: 98</span><span>flows: 0</span><span>profile: docs</span></div>
+</header>
+<main>
+  <section id="list"><input id="search" type="search" placeholder="Фильтр модулей…"><div id="nodes"></div></section>
+  <section id="detail"><p>Выберите модуль слева: появятся вызывающие модули, зависимости и тесты.</p></section>
+</main>
+<script id="codemap-data" type="application/json">{
+  "generated_at": "2026-12-25T00:27:12Z",
+  "generated_from_commit": "b9ceeb9e8700f74f232effec13cdd1a8becc6f1f",
+  "scope": [
+    "(root)",
+    "contracts/",
+    "docs/archive/",
+    "docs/bug-reproductions/",
+    "docs/checklists/",
+    "docs/gaps/",
+    "docs/knowledge/",
+    "docs/models/",
+    "docs/onboarding/",
+    "docs/qa-strategy/",
+    "docs/test-basis/",
+    "docs/test-cases/",
+    "docs/traceability/",
+    "out/diagram/",
+    "scripts/",
+    "scripts/tests/"
+  ],
+  "nodes": [
+    {
+      "id": "root",
+      "path": ".",
+      "role": "Каталог (root): 2 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "contracts",
+      "path": "contracts",
+      "role": "Каталог contracts: 4 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-archive",
+      "path": "docs/archive",
+      "role": "Каталог docs/archive: 10 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-bug-reproductions",
+      "path": "docs/bug-reproductions",
+      "role": "Каталог docs/bug-reproductions: 3 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-checklists",
+      "path": "docs/checklists",
+      "role": "Каталог docs/checklists: 7 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-gaps",
+      "path": "docs/gaps",
+      "role": "Каталог docs/gaps: 20 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-knowledge",
+      "path": "docs/knowledge",
+      "role": "Каталог docs/knowledge: 123 файлов в scope",
+      "entrypoints": [
+        "docs/knowledge/ef-auth-001-exact2-runtime-evidence/validate.js",
+        "docs/knowledge/ef-auth-002-exact3-runtime-evidence/adversarial.js",
+        "docs/knowledge/ef-auth-002-exact3-runtime-evidence/validate.js"
+      ],
+      "tests": [],
+      "constraints": [],
+      "evidence": [
+        {
+          "path": "docs/knowledge/ef-auth-001-exact2-runtime-evidence/validate.js",
+          "symbol": "function main"
+        },
+        {
+          "path": "docs/knowledge/ef-auth-002-exact3-runtime-evidence/adversarial.js",
+          "symbol": "shebang"
+        },
+        {
+          "path": "docs/knowledge/ef-auth-002-exact3-runtime-evidence/validate.js",
+          "symbol": "shebang"
+        }
+      ]
+    },
+    {
+      "id": "docs-models",
+      "path": "docs/models",
+      "role": "Каталог docs/models: 10 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-onboarding",
+      "path": "docs/onboarding",
+      "role": "Каталог docs/onboarding: 39 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-qa-strategy",
+      "path": "docs/qa-strategy",
+      "role": "Каталог docs/qa-strategy: 4 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-test-basis",
+      "path": "docs/test-basis",
+      "role": "Каталог docs/test-basis: 13 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-test-cases",
+      "path": "docs/test-cases",
+      "role": "Каталог docs/test-cases: 57 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "docs-traceability",
+      "path": "docs/traceability",
+      "role": "Каталог docs/traceability: 6 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "out-diagram",
+      "path": "out/diagram",
+      "role": "Каталог out/diagram: 2 файлов в scope",
+      "entrypoints": [],
+      "tests": [],
+      "constraints": [],
+      "evidence": []
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "role": "Каталог scripts: 47 файлов в scope",
+      "entrypoints": [
+        "scripts/baseline-renewal-ledger.js",
+        "scripts/bug-reproduction-ledger.js",
+        "scripts/check-qa-docs.js",
+        "scripts/dash-auth-001-current-surface-reconciliation.js",
+        "scripts/dash-auth-002-current-surface-reconciliation.js",
+        "scripts/dash-auth-003-current-surface-reconciliation.js",
+        "scripts/dash-auth-004-current-surface-reconciliation.js",
+        "scripts/dash-env-001-current-surface-reconciliation.js"
+      ],
+      "tests": [],
+      "constraints": [],
+      "evidence": [
+        {
+          "path": "scripts/baseline-renewal-ledger.js",
+          "symbol": "shebang"
+        },
+        {
+          "path": "scripts/bug-reproduction-ledger.js",
+          "symbol": "shebang"
+        },
+        {
+          "path": "scripts/check-qa-docs.js",
+          "symbol": "shebang"
+        },
+        {
+          "path": "scripts/dash-auth-001-current-surface-reconciliation.js",
+          "symbol": "shebang"
+        },
+        {
+          "path": "scripts/dash-auth-002-current-surface-reconciliation.js",
+          "symbol": "shebang"
+        },
+        {
+          "path": "scripts/dash-auth-003-current-surface-reconciliation.js",
+          "symbol": "shebang"
+        }
+      ]
+    },
+    {
+      "id": "scripts-tests",
+      "path": "scripts/tests",
+      "role": "Каталог scripts/tests: 49 файлов в scope",
+      "entrypoints": [],
+      "tests": [
+        "scripts/tests/baseline-renewal-ledger.test.js",
+        "scripts/tests/bug-reproduction-ledger.test.js",
+        "scripts/tests/check-qa-docs.test.js",
+        "scripts/tests/codemap-parity.test.js",
+        "scripts/tests/dash-auth-001-current-surface-reconciliation.test.js",
+        "scripts/tests/dash-auth-002-current-surface-reconciliation.test.js",
+        "scripts/tests/dash-auth-003-current-surface-reconciliation.test.js",
+        "scripts/tests/dash-auth-004-current-surface-reconciliation.test.js",
+        "scripts/tests/dash-env-001-current-surface-reconciliation.test.js",
+        "scripts/tests/dash-lic-001-current-surface-reconciliation.test.js",
+        "scripts/tests/dash-tpl-001-current-surface-reconciliation.test.js",
+        "scripts/tests/dash-tpl-002-current-surface-reconciliation.test.js"
+      ],
+      "constraints": [],
+      "evidence": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "docs-onboarding",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "README.md",
+          "symbol": "docs/onboarding/functionality.md"
+        },
+        {
+          "path": "README.md",
+          "symbol": "docs/onboarding/how-to-read-qa-docs.md#источники-qa-вики-и-обновление"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-test-cases",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "../test-cases/editor-slide-background-media-picker.md"
+        },
+        {
+          "path": "docs/checklists/regression-checklist.md",
+          "symbol": "../test-cases/editor-list-format-persistence.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-test-basis",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "../test-basis/editor-baseline-renewal.md#принятый-инвентарь-и-доказательства"
+        },
+        {
+          "path": "docs/checklists/regression-checklist.md",
+          "symbol": "../test-basis/editor-baseline-renewal.md#принятый-инвентарь-и-доказательства"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-knowledge",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/gaps/README.md",
+          "symbol": "../knowledge/baseline-renewal-ledger.json"
+        },
+        {
+          "path": "docs/gaps/coverage-gaps.md",
+          "symbol": "../knowledge/baseline-renewal-ledger.json"
+        },
+        {
+          "path": "docs/gaps/requirements-without-scenarios-reconciliation.md",
+          "symbol": "../knowledge/requirements.json"
+        },
+        {
+          "path": "docs/gaps/requirements-without-scenarios-reconciliation.md",
+          "symbol": "../knowledge/coverage-ledger.json"
+        },
+        {
+          "path": "docs/gaps/requirements-without-scenarios-reconciliation.md",
+          "symbol": "../knowledge/product-requirement-acceptance.json"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../knowledge/requirements.json"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../knowledge/coverage-ledger.json"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/knowledge/README.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-test-basis",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-export-01"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-export-02"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-export-03"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-sharing-01"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-sharing-02"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-slides-01"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-slides-02"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-test-cases",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-cases/test-cases-and-data.md"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "../test-cases/dashboard-wizard-document-chart.md"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "../test-cases/editor-slide-background-media-picker.md"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "../test-cases/test-cases-and-data.md"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "../test-cases/editor-font-variants.md"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "../test-cases/editor-shape-border-persistence.md"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "../test-cases/editor-smart-object-separation.md"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "../test-cases/editor-svg-color-history.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-checklists",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "../checklists/functional-checklist.md"
+        },
+        {
+          "path": "docs/gaps/gap-analysis.md",
+          "symbol": "../checklists/regression-checklist.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/checklists/README.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/checklists/editor-boolean-operations.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/checklists/functional-checklist.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/checklists/functional-release-readiness.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/checklists/non-functional-checklist.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/checklists/regression-checklist.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-traceability",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "../traceability/coverage-matrix.md"
+        },
+        {
+          "path": "docs/gaps/coverage-gaps.md",
+          "symbol": "../traceability/automation-coverage-map.md#current-all-7-design-и-linkage"
+        },
+        {
+          "path": "docs/gaps/requirements-without-scenarios-reconciliation.md",
+          "symbol": "../traceability/requirement-provenance.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/traceability/automation-coverage-map.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/traceability/coverage-matrix.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/traceability/requirement-provenance.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/traceability/README.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/traceability/test-basis-index.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-models",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/models/state-machines/catalog.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/models/README.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-bug-reproductions",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/bug-reproductions/README.md"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "../../docs/bug-reproductions/backend-export-free-bodyless-get.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-knowledge",
+      "to": "docs-gaps",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/knowledge/README.md",
+          "symbol": "../gaps/requirements-without-scenarios-reconciliation.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-test-cases",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/editor-rotation-angle.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/test-cases-and-data.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/dashboard-template-presentation-creation.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/dashboard-team-presentation-delete.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/dashboard-team-send-visibility.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/dashboard-wizard-document-chart.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/editor-template-generation-and-text-fill.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-cases/editor-ai-source-slide-scope.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-test-basis",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/editor-presentation-access.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/product-test-basis.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/product-test-basis.md#текстовые-блоки-редактора"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/product-test-basis.md#изменение-ширины-повёрнутого-текста"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/editor-boolean-operations.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/editor-bulk-shape-editing.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/editor-template-layout-add.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../test-basis/editor-style-settings.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-models",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../models/state-machines/catalog.md"
+        },
+        {
+          "path": "docs/onboarding/qa-docs-map.md",
+          "symbol": "../models/state-machines/catalog.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-gaps",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../gaps/automation-reconciliation-plan.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../gaps/editor-pptx-export-media-open-gaps.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../gaps/coverage-gaps.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../gaps/testability-gaps.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../gaps/wiki-requirement-coverage.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../gaps/requirements-without-scenarios-reconciliation.md"
+        },
+        {
+          "path": "docs/onboarding/qa-docs-map.md",
+          "symbol": "../gaps/coverage-gaps.md"
+        },
+        {
+          "path": "docs/onboarding/quick-start.md",
+          "symbol": "../gaps/coverage-gaps.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-traceability",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../traceability/requirement-provenance.md"
+        },
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../traceability/coverage-matrix.md"
+        },
+        {
+          "path": "docs/onboarding/qa-docs-map.md",
+          "symbol": "../traceability/coverage-matrix.md"
+        },
+        {
+          "path": "docs/onboarding/qa-docs-map.md",
+          "symbol": "../traceability/requirement-provenance.md"
+        },
+        {
+          "path": "docs/onboarding/quick-start.md",
+          "symbol": "../traceability/coverage-matrix.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-knowledge",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../knowledge/README.md"
+        },
+        {
+          "path": "docs/onboarding/qa-docs-map.md",
+          "symbol": "../knowledge/README.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-checklists",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../checklists/functional-checklist.md"
+        },
+        {
+          "path": "docs/onboarding/qa-docs-map.md",
+          "symbol": "../checklists/functional-checklist.md"
+        },
+        {
+          "path": "docs/onboarding/quick-start.md",
+          "symbol": "../checklists/functional-checklist.md"
+        },
+        {
+          "path": "docs/onboarding/quick-start.md",
+          "symbol": "../checklists/functional-release-readiness.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-bug-reproductions",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/functionality.md",
+          "symbol": "../bug-reproductions/README.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "root",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/quick-start.md",
+          "symbol": "../../README.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-qa-strategy",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/onboarding/quick-start.md",
+          "symbol": "../qa-strategy/qa-master-plan.md"
+        },
+        {
+          "path": "docs/onboarding/quick-start.md",
+          "symbol": "../qa-strategy/release-gates.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-qa-strategy",
+      "to": "docs-checklists",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../checklists/functional-checklist.md"
+        },
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../checklists/regression-checklist.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-qa-strategy",
+      "to": "docs-gaps",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../gaps/gap-analysis.md"
+        },
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../gaps/automation-backlog.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-qa-strategy",
+      "to": "docs-onboarding",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../onboarding/qa-docs-map.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-qa-strategy",
+      "to": "docs-traceability",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../traceability/coverage-matrix.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-qa-strategy",
+      "to": "docs-test-basis",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../test-basis/editor-baseline-renewal.md#принятый-инвентарь-и-доказательства"
+        }
+      ]
+    },
+    {
+      "from": "docs-qa-strategy",
+      "to": "docs-test-cases",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/qa-strategy/qa-master-plan.md",
+          "symbol": "../test-cases/test-cases-and-data.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-onboarding",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-basis/README.md",
+          "symbol": "../onboarding/functionality.md"
+        },
+        {
+          "path": "docs/test-basis/editor-presentation-access.md",
+          "symbol": "../onboarding/editor-debug/guide.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-knowledge",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-basis/README.md",
+          "symbol": "../knowledge/baseline-renewal-ledger.json"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../knowledge/baseline-renewal-ledger.json"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../knowledge/runtime29-membership-reconciliation.json"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../knowledge/ppt-remaining28-reconciliation.json"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../knowledge/r1-acceptance-reconciliation.json"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../knowledge/r1-user-acceptance-receipt.json"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../knowledge/ef-auth-001-exact2-execution-reconciliation.json"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../knowledge/ef-auth-002-exact3-execution-reconciliation.json"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-traceability",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../traceability/automation-coverage-map.md"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "../traceability/coverage-matrix.md#изменение-ширины-повёрнутого-текста"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-gaps",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "../gaps/coverage-gaps.md"
+        },
+        {
+          "path": "docs/test-basis/editor-bulk-shape-editing.md",
+          "symbol": "../gaps/automation-backlog.md#массовое-редактирование-фигур--открытые-пробелы-покрытия"
+        },
+        {
+          "path": "docs/test-basis/editor-chart-conversion-axes.md",
+          "symbol": "../gaps/automation-backlog.md#конверсия-диаграмм--спорный-соседний-xfail"
+        },
+        {
+          "path": "docs/test-basis/editor-template-layout-add.md",
+          "symbol": "../gaps/automation-backlog.md#редактор-шаблонов--ввод-текста-после-добавления-макета"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "../gaps/analyst-questions.md"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "../gaps/wiki-requirement-coverage.md"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "../gaps/analyst-questions.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-test-cases",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-basis/editor-chart-slide-show.md",
+          "symbol": "../test-cases/editor-chart-slide-show.md"
+        },
+        {
+          "path": "docs/test-basis/editor-presentation-access.md",
+          "symbol": "../test-cases/editor-template-generation-and-text-fill.md"
+        },
+        {
+          "path": "docs/test-basis/editor-template-layout-add.md",
+          "symbol": "../test-cases/editor-template-layout-text-blocks.md"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "../test-cases/editor-rotated-text-resize.md#проверенные-сценарии"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "../test-cases/dashboard-team-send-visibility.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-knowledge",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-cases/README.md",
+          "symbol": "../knowledge/baseline-renewal-ledger.json"
+        },
+        {
+          "path": "docs/test-cases/editor-list-format-persistence.md",
+          "symbol": "../knowledge/requirements.json"
+        },
+        {
+          "path": "docs/test-cases/editor-list-format-persistence.md",
+          "symbol": "../knowledge/coverage-ledger.json"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "../knowledge/baseline-renewal-source-index.json"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "../knowledge/accepted43-design-linkage.json"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-test-basis",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-cases/dashboard-team-send-visibility.md",
+          "symbol": "../test-basis/product-test-basis.md#отправка-презентаций-и-шаблонов-в-команду"
+        },
+        {
+          "path": "docs/test-cases/dashboard-wizard-document-chart.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md"
+        },
+        {
+          "path": "docs/test-cases/dashboard-wizard-document-chart.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md#aq-ai-03"
+        },
+        {
+          "path": "docs/test-cases/editor-chart-slide-show.md",
+          "symbol": "../test-basis/editor-chart-slide-show.md"
+        },
+        {
+          "path": "docs/test-cases/editor-template-layout-text-blocks.md",
+          "symbol": "../test-basis/editor-template-layout-add.md"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "../test-basis/implemented-functional-contracts.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-models",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-cases/dashboard-template-presentation-creation.md",
+          "symbol": "../models/state-machines/catalog.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-gaps",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-cases/dashboard-wizard-document-chart.md",
+          "symbol": "../gaps/automation-reconciliation-plan.md"
+        },
+        {
+          "path": "docs/test-cases/dashboard-wizard-document-chart.md",
+          "symbol": "../gaps/analyst-questions.md#rq-oracle-008"
+        },
+        {
+          "path": "docs/test-cases/editor-ai-source-slide-scope.md",
+          "symbol": "../gaps/requirements-without-scenarios-reconciliation.md#req-editor-ai-source-slide-scope-001"
+        },
+        {
+          "path": "docs/test-cases/editor-library-files-and-folder-collisions.md",
+          "symbol": "../gaps/automation-reconciliation-plan.md"
+        },
+        {
+          "path": "docs/test-cases/editor-multi-text-quick-menu.md",
+          "symbol": "../gaps/requirements-without-scenarios-reconciliation.md#req-editor-multi-text-quick-menu-001"
+        },
+        {
+          "path": "docs/test-cases/editor-pptx-export-media-integrity.md",
+          "symbol": "../gaps/editor-pptx-export-media-open-gaps.md"
+        },
+        {
+          "path": "docs/test-cases/editor-slide-background-media-picker.md",
+          "symbol": "../gaps/automation-backlog.md"
+        },
+        {
+          "path": "docs/test-cases/editor-table-uppercase-style.md",
+          "symbol": "../gaps/requirements-without-scenarios-reconciliation.md#req-editor-table-uppercase-style-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-traceability",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-cases/editor-slide-background-media-picker.md",
+          "symbol": "../traceability/coverage-matrix.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-checklists",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/test-cases/editor-slide-background-media-picker.md",
+          "symbol": "../checklists/functional-checklist.md"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "../checklists/functional-checklist.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-knowledge",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/traceability/README.md",
+          "symbol": "../knowledge/baseline-renewal-ledger.json"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "../knowledge/baseline-renewal-ledger.json"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "../knowledge/powerpoint-normalization-methodology.json"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-gaps",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "../gaps/automation-reconciliation-plan.md"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "../gaps/analyst-questions.md"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "../gaps/coverage-gaps.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../gaps/pptx-import-export-accepted-with-known-logo-defect.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../gaps/editor-pdf-export-accepted-with-findings.md"
+        },
+        {
+          "path": "docs/traceability/requirement-provenance.md",
+          "symbol": "../gaps/requirements-without-scenarios-reconciliation.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-test-basis",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "../test-basis/editor-baseline-renewal.md#current-baseline-renewal-closed-design-population-127"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-basis/editor-boolean-operations.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-models",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../models/state-machines/catalog.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-test-cases",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-boolean-operations.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-text-shift-hover.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-chart-uppercase-toggle.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-slide-background-media-picker.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-chart-29062-visual-conformance.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-boolean-image-operations.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-list-format-persistence.md"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "../test-cases/editor-rotated-text-resize.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-bug-reproductions",
+      "type": "links",
+      "evidence": [
+        {
+          "path": "docs/traceability/traceability-matrix.md",
+          "symbol": "../bug-reproductions/backend-export-free-bodyless-get.md"
+        }
+      ]
+    },
+    {
+      "from": "docs-archive",
+      "to": "docs-checklists",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "AUTH-005"
+        },
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "AUTH-006"
+        },
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "AUTH-010"
+        },
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "AUTH-011"
+        },
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "AUTH-014"
+        },
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "AUTH-015"
+        },
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "TEAM-005"
+        },
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "EDIT-003"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-archive",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-005"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-006"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-010"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-011"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-014"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-015"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "TEAM-005"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "EDIT-003"
+        }
+      ]
+    },
+    {
+      "from": "docs-archive",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "PAY-001"
+        },
+        {
+          "path": "docs/archive/legacy-2025/slider-mindmap.puml",
+          "symbol": "TC-AUTH-001"
+        },
+        {
+          "path": "docs/archive/legacy-2025/slider-mindmap.puml",
+          "symbol": "TC-PAY-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "PAY-001"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/checklists/editor-boolean-operations.md",
+          "symbol": "EBO-CHK-001"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-001"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-009"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AUTH-017"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "USER-001"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "DASH-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-archive",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "PAY-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TC-AUTH-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TC-PAY-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-checklists",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "PAY-001"
+        },
+        {
+          "path": "docs/traceability/traceability-matrix.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "EBO-CHK-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "AUTH-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "AUTH-009"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "AUTH-017"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "USER-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "DASH-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-archive",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/archive/legacy-2025/requirements.md",
+          "symbol": "PAY-002"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "PAY-002"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "NON-CURRENT"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "TMPL-007"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "TMPL-008"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "EXP-012"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "SHR-003"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "SHR-004"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-archive",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "PAY-002"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-checklists",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "PAY-002"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "NON-CURRENT"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "TMPL-007"
+        },
+        {
+          "path": "docs/gaps/gap-analysis.md",
+          "symbol": "TMPL-008"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "EXP-012"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "SHR-003"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "SHR-004"
+        }
+      ]
+    },
+    {
+      "from": "docs-archive",
+      "to": "docs-test-cases",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/archive/legacy-2025/slider-mindmap.puml",
+          "symbol": "TC-AUTH-001"
+        },
+        {
+          "path": "docs/archive/legacy-2025/slider-mindmap.puml",
+          "symbol": "TC-PAY-001"
+        },
+        {
+          "path": "docs/archive/legacy-2025/slider-mindmap.puml",
+          "symbol": "TC-PAY-002"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-archive",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-AUTH-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-PAY-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-PAY-002"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-AUTH-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-PAY-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "LIB-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "SEC-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "SEC-009"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "SEC-010"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "DASHUI-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "EDIT-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-test-cases",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TC-AUTH-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TC-PAY-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "LIB-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "SEC-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "SEC-009"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "SEC-010"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "DASHUI-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "EDIT-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-bug-reproductions",
+      "to": "docs-checklists",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/bug-reproductions/README.md",
+          "symbol": "BE-T10"
+        }
+      ]
+    },
+    {
+      "from": "docs-bug-reproductions",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/bug-reproductions/README.md",
+          "symbol": "BE-T10"
+        }
+      ]
+    },
+    {
+      "from": "docs-bug-reproductions",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/bug-reproductions/README.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/bug-reproductions/README.md",
+          "symbol": "REPRO-BACKEND-EXPORT-FREE-BODYLESS-GET"
+        },
+        {
+          "path": "docs/bug-reproductions/README.md",
+          "symbol": "OBS-BACKEND-EXPORT-FREE-BODYLESS-GET"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-bug-reproductions",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "BE-T10"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-bug-reproductions",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "BE-T10"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "TEAM-001"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "ROLE-001"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "LIB-001"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "ANLYT-001"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "SEC-009"
+        },
+        {
+          "path": "docs/gaps/gap-analysis.md",
+          "symbol": "LAND-001"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "DASHUI-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-bug-reproductions",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/traceability-matrix.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/traceability/traceability-matrix.md",
+          "symbol": "REPRO-BACKEND-EXPORT-FREE-BODYLESS-GET"
+        },
+        {
+          "path": "docs/traceability/traceability-matrix.md",
+          "symbol": "OBS-BACKEND-EXPORT-FREE-BODYLESS-GET"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/traceability-matrix.md",
+          "symbol": "BE-T10"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TEAM-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "ROLE-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "LIB-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "ANLYT-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "SEC-009"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "LAND-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "DASHUI-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-test-cases",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "NON-CURRENT"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "EXP-012"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AI-013"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "BUG-010"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "AI-024"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "MCTRL-001"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "BUG-022"
+        },
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "BUG-020"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-test-cases",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "NON-CURRENT"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "EXP-012"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "AI-024"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "BUG-020"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "ROLE-002"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "HIST-001"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "LIB-001"
+        },
+        {
+          "path": "docs/gaps/gap-analysis.md",
+          "symbol": "BUG-007"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-checklists",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "NON-CURRENT"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "EXP-012"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "AI-013"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "BUG-010"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "AI-024"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "MCTRL-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "BUG-022"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "BUG-020"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "NON-CURRENT"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "EXP-012"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "AI-024"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "BUG-020"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "ROLE-002"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "HIST-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "LIB-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "BUG-007"
+        }
+      ]
+    },
+    {
+      "from": "docs-checklists",
+      "to": "docs-test-basis",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/checklists/functional-checklist.md",
+          "symbol": "FONT-002"
+        },
+        {
+          "path": "docs/checklists/regression-checklist.md",
+          "symbol": "SHA-256"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-test-basis",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "FONT-002"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "SHA-256"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "AQ-EXPORT-01"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "AQ-EXPORT-02"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "AQ-EXPORT-03"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "AQ-SHARING-01"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "AQ-SHARING-02"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "AQ-SLIDES-01"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-checklists",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-basis/video-source-test-basis.md",
+          "symbol": "FONT-002"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "SHA-256"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-basis/video-source-test-basis.md",
+          "symbol": "FONT-002"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "SHA-256"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "AQ-EXPORT-01"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "AQ-EXPORT-02"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "AQ-EXPORT-03"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "AQ-SHARING-01"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "AQ-SHARING-02"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "AQ-SLIDES-01"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-test-cases",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "SHA-256"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "TC-SLD-011"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "TC-AI-003"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "TC-NOTIF-002"
+        },
+        {
+          "path": "docs/test-basis/implemented-functional-contracts.md",
+          "symbol": "TC-TEAM-007"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "EF-NUM-001"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "REQ-EDITOR-GROUP-GRADIENT-READONLY-001"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "REQ-TEMPLATE-CREATION-FLOW-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "SHA-256"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "BE-T02"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "BE-T03"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "BE-T13"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "BE-T16"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "DASH-AUTH-T02"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "DASH-PRES-T10"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "DASH-PRES-T12"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-test-basis",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-cases/editor-font-size-shadow.md",
+          "symbol": "SHA-256"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-SLD-011"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-AI-003"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-NOTIF-002"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-TEAM-007"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "EF-NUM-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "REQ-EDITOR-GROUP-GRADIENT-READONLY-001"
+        },
+        {
+          "path": "docs/test-cases/editor-template-quick-modes.md",
+          "symbol": "REQ-TEMPLATE-CREATION-FLOW-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-test-basis",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/traceability-matrix.md",
+          "symbol": "SHA-256"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "BE-T02"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "BE-T03"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "BE-T13"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "BE-T16"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "DASH-AUTH-T02"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "DASH-PRES-T10"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "DASH-PRES-T12"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-models",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "TC-DASH-015"
+        },
+        {
+          "path": "docs/gaps/analyst-questions.md",
+          "symbol": "TC-DASH-017"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "AUTO-014"
+        },
+        {
+          "path": "docs/gaps/automation-backlog.md",
+          "symbol": "AUTO-080A"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "TC-EDITOR-ERROR-3D-SKETCHFAB-001"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "TC-EDITOR-ERROR-CONFIRM-CONTROL-001"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "TC-EDITOR-ERROR-LIBRARY-LAYER-001"
+        },
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "TC-EDITOR-ERROR-RETURN-CONTEXT-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-models",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-DASH-015"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-DASH-017"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "AUTO-014"
+        },
+        {
+          "path": "docs/models/README.md",
+          "symbol": "AUTO-080A"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-3D-SKETCHFAB-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-CONFIRM-CONTROL-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-LIBRARY-LAYER-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-RETURN-CONTEXT-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-models",
+      "to": "docs-test-cases",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-DASH-015"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-DASH-017"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-3D-SKETCHFAB-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-CONFIRM-CONTROL-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-LIBRARY-LAYER-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-RETURN-CONTEXT-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-ERROR-SUPPORT-CONTEXT-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-models",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-DASH-015"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-DASH-017"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-EDITOR-ERROR-3D-SKETCHFAB-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-EDITOR-ERROR-CONFIRM-CONTROL-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-EDITOR-ERROR-LIBRARY-LAYER-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-EDITOR-ERROR-RETURN-CONTEXT-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-EDITOR-ERROR-SUPPORT-CONTEXT-001"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE"
+        }
+      ]
+    },
+    {
+      "from": "docs-gaps",
+      "to": "docs-onboarding",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/gaps/automation-reconciliation-plan.md",
+          "symbol": "TC-EDITOR-INTERNAL-LLM-LOGS-VISIBILITY"
+        },
+        {
+          "path": "docs/gaps/wiki-requirement-coverage.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-gaps",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/onboarding/editor-debug/guide.md",
+          "symbol": "TC-EDITOR-INTERNAL-LLM-LOGS-VISIBILITY"
+        },
+        {
+          "path": "docs/onboarding/editor-debug/guide.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-test-cases",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/onboarding/editor-debug/guide.md",
+          "symbol": "TC-EDITOR-INTERNAL-LLM-LOGS-VISIBILITY"
+        },
+        {
+          "path": "docs/onboarding/editor-debug/guide.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-cases",
+      "to": "docs-onboarding",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "TC-EDITOR-INTERNAL-LLM-LOGS-VISIBILITY"
+        },
+        {
+          "path": "docs/test-cases/test-cases-and-data.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-models",
+      "to": "docs-test-basis",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-EDITOR-ERROR-LAYER-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-EDITOR-OFFLINE-MEDIA-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-TEMPLATE-CREATION-FLOW-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TR-EDITOR-OFFLINE-MEDIA-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TR-EDITOR-PRESENTATION-PERSISTENCE-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TR-EDITOR-PRESENTATION-PERSISTENCE-004"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "SM-EDITOR-OFFLINE-MEDIA"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "SM-EDITOR-PRESENTATION-PERSISTENCE"
+        }
+      ]
+    },
+    {
+      "from": "docs-models",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-EDITOR-ERROR-LAYER-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-EDITOR-OFFLINE-MEDIA-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-TEMPLATE-CREATION-FLOW-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-DASH-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-DASHUI-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TC-PPTX-001"
+        },
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "TB-PPTX-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-models",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "REQ-EDITOR-ERROR-LAYER-001"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "REQ-EDITOR-OFFLINE-MEDIA-001"
+        },
+        {
+          "path": "docs/test-basis/product-test-basis.md",
+          "symbol": "REQ-TEMPLATE-CREATION-FLOW-001"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "TR-EDITOR-OFFLINE-MEDIA-001"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "TR-EDITOR-PRESENTATION-PERSISTENCE-001"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "TR-EDITOR-PRESENTATION-PERSISTENCE-004"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "SM-EDITOR-OFFLINE-MEDIA"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "SM-EDITOR-PRESENTATION-PERSISTENCE"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-models",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "REQ-EDITOR-ERROR-LAYER-001"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "REQ-EDITOR-OFFLINE-MEDIA-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "REQ-TEMPLATE-CREATION-FLOW-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TC-DASH-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TC-DASHUI-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TC-PPTX-001"
+        },
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "TB-PPTX-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-models",
+      "to": "docs-onboarding",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/models/state-machines/catalog.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-models",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/onboarding/editor-debug/guide.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-onboarding",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/onboarding/editor-debug/guide.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-onboarding",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/coverage-matrix.md",
+          "symbol": "REQ-EDITOR-ERROR-OFFLINE-001"
+        }
+      ]
+    },
+    {
+      "from": "docs-knowledge",
+      "to": "docs-test-basis",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/knowledge/README.md",
+          "symbol": "EF-AUTH-001"
+        },
+        {
+          "path": "docs/knowledge/README.md",
+          "symbol": "EF-AUTH-002"
+        }
+      ]
+    },
+    {
+      "from": "docs-knowledge",
+      "to": "docs-traceability",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/knowledge/README.md",
+          "symbol": "EF-AUTH-001"
+        },
+        {
+          "path": "docs/knowledge/README.md",
+          "symbol": "EF-AUTH-002"
+        }
+      ]
+    },
+    {
+      "from": "docs-test-basis",
+      "to": "docs-knowledge",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "EF-AUTH-001"
+        },
+        {
+          "path": "docs/test-basis/editor-baseline-renewal.md",
+          "symbol": "EF-AUTH-002"
+        }
+      ]
+    },
+    {
+      "from": "docs-traceability",
+      "to": "docs-knowledge",
+      "type": "references",
+      "evidence": [
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "EF-AUTH-001"
+        },
+        {
+          "path": "docs/traceability/automation-coverage-map.md",
+          "symbol": "EF-AUTH-002"
+        }
+      ]
+    }
+  ],
+  "flows": []
+}</script>
+<script>
+const map = JSON.parse(document.getElementById('codemap-data').textContent);
+const nodesEl = document.getElementById('nodes');
+const detail = document.getElementById('detail');
+const stat = (array) => (array && array.length ? array : ['—']);
+function render(filter = '') {
+  nodesEl.innerHTML = '';
+  map.nodes.filter((node) => node.id.includes(filter.toLowerCase())).forEach((node) => {
+    const el = document.createElement('div');
+    el.className = 'node';
+    el.dataset.id = node.id;
+    el.innerHTML = '<div><code>' + node.id + '</code></div><div class="role">' + node.role + '</div>';
+    el.onclick = () => select(node.id);
+    nodesEl.appendChild(el);
+  });
+}
+function select(id) {
+  document.querySelectorAll('.node').forEach((el) => el.classList.toggle('active', el.dataset.id === id));
+  const node = map.nodes.find((item) => item.id === id);
+  const incoming = map.edges.filter((edge) => edge.to === id);
+  const outgoing = map.edges.filter((edge) => edge.from === id);
+  detail.innerHTML =
+    '<h2><code>' + node.id + '</code></h2><p>' + node.role + '</p>' +
+    '<p>' + stat(node.tests).map((t) => '<span class="tag">test</span> <code>' + t + '</code>').join('<br>') + '</p>' +
+    '<h3>Вызывают (' + incoming.length + ')</h3><ul>' + incoming.map((e) => '<li><code>' + e.from + '</code> <span class="tag">' + (e.type || 'edge') + '</span> ← ' + e.evidence.map((x) => x.path).join(', ') + '</li>').join('') + '</ul>' +
+    '<h3>Зависит от (' + outgoing.length + ')</h3><ul>' + outgoing.map((e) => '<li><code>' + e.to + '</code> <span class="tag">' + (e.type || 'edge') + '</span> ← ' + e.evidence.map((x) => x.path).join(', ') + '</li>').join('') + '</ul>' +
+    '<h3>Entrypoints</h3><ul>' + stat(node.entrypoints).map((p) => '<li><code>' + p + '</code></li>').join('') + '</ul>';
+}
+document.getElementById('search').addEventListener('input', (event) => render(event.target.value));
+render();
+</script>
+</body>
+</html>

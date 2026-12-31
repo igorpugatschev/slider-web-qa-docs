@@ -1,0 +1,4279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_design": {
+      "additionalProperties": false,
+      "properties": {
+        "case_ids": {
+          "items": false,
+          "maxItems": 14,
+          "minItems": 14,
+          "prefixItems": [
+            {
+              "const": "U01",
+              "type": "string"
+            },
+            {
+              "const": "C01",
+              "type": "string"
+            },
+            {
+              "const": "C02",
+              "type": "string"
+            },
+            {
+              "const": "A01",
+              "type": "string"
+            },
+            {
+              "const": "A02",
+              "type": "string"
+            },
+            {
+              "const": "A03",
+              "type": "string"
+            },
+            {
+              "const": "A04",
+              "type": "string"
+            },
+            {
+              "const": "C03",
+              "type": "string"
+            },
+            {
+              "const": "C04",
+              "type": "string"
+            },
+            {
+              "const": "C05",
+              "type": "string"
+            },
+            {
+              "const": "C06",
+              "type": "string"
+            },
+            {
+              "const": "UI01",
+              "type": "string"
+            },
+            {
+              "const": "E01",
+              "type": "string"
+            },
+            {
+              "const": "E2E-PPT",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "owner_targets_by_case": {
+          "additionalProperties": false,
+          "properties": {
+            "A01": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B06",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B07",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R05",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S05",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "A02": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B08",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC03",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC04",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK03",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R06",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S06",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "A03": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B09",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK04",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R07",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "A04": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B10",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC05",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R08",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S07",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "C01": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B03",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK01",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R02",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S03",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "C02": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B04",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B05",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC02",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK02",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R03",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R04",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S04",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "C03": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B13",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B14",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK08",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R11",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S11",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S12",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "C04": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B15",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC06",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK09",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R12",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S13",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S14",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S15",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "C05": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B16",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B17",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK10",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R13",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S08",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "C06": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B11",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B12",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC07",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK05",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R09",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S09",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "E01": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "CHAIN_STEP:PC08",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK06",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK07",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R10",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S10",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "E2E-PPT": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "U01": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B01",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B02",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC01",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R01",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S01",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S02",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "UI01": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "A01",
+            "A02",
+            "A03",
+            "A04",
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05",
+            "C06",
+            "E01",
+            "E2E-PPT",
+            "U01",
+            "UI01"
+          ],
+          "type": "object"
+        },
+        "path": {
+          "const": "docs/knowledge/ef-shape-font-persistence-001-test-design-reconciliation.json",
+          "type": "string"
+        },
+        "role": {
+          "const": "SOLE_ACCEPTED_CASE_AND_OWNER_BASIS",
+          "type": "string"
+        },
+        "semantic_owner_contract_sha256": {
+          "const": "6b101e340d94a1846f6f90827e32ac27350d036411f2dcdb8eac936b3a80eaf9",
+          "type": "string"
+        },
+        "sha256": {
+          "const": "3a32ef9f7190f2b9ba237356a4add0bcdf64c467a1f5dd7a40f88b06b9b8ef89",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_ids",
+        "owner_targets_by_case",
+        "path",
+        "role",
+        "semantic_owner_contract_sha256",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "artifact_cleanup": {
+      "additionalProperties": false,
+      "properties": {
+        "index_updates": {
+          "const": false,
+          "type": "boolean"
+        },
+        "lifecycle": {
+          "const": "ignored immutable until independent review",
+          "type": "string"
+        },
+        "live_actions": {
+          "const": false,
+          "type": "boolean"
+        },
+        "tracked_edits": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "index_updates",
+        "lifecycle",
+        "live_actions",
+        "tracked_edits"
+      ],
+      "type": "object"
+    },
+    "artifact_kind": {
+      "const": "IGNORED_IMMUTABLE_AUTOMATION_MAPPING_FEASIBILITY",
+      "type": "string"
+    },
+    "basis": {
+      "additionalProperties": false,
+      "properties": {
+        "autotests": {
+          "additionalProperties": false,
+          "properties": {
+            "clean": {
+              "const": true,
+              "type": "boolean"
+            },
+            "commit": {
+              "const": "88ceaee648d3a6bcece89477249e240d9c89183e",
+              "type": "string"
+            },
+            "indexed_role": {
+              "const": "GREEN_ACTIVE_WATCHER_EXACT_POINTERS_CONFIRMED",
+              "type": "string"
+            },
+            "root": {
+              "const": "/home/qa/slider/slider-autotests",
+              "type": "string"
+            },
+            "root_resolution": {
+              "const": "scripts/resolve-slider-autotests-path.sh",
+              "type": "string"
+            }
+          },
+          "required": [
+            "clean",
+            "commit",
+            "indexed_role",
+            "root",
+            "root_resolution"
+          ],
+          "type": "object"
+        },
+        "context7": {
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "const": "SKIP",
+              "type": "string"
+            },
+            "reason": {
+              "const": "project-specific local endpoint, fixtures, and locator evidence; no external library API ambiguity",
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "direct_exact_reads": {
+          "additionalProperties": false,
+          "properties": {
+            "autotests": {
+              "const": 3,
+              "type": "integer"
+            },
+            "docs": {
+              "const": 1,
+              "type": "integer"
+            },
+            "editor": {
+              "const": 2,
+              "type": "integer"
+            },
+            "flask": {
+              "const": 2,
+              "type": "integer"
+            },
+            "max_per_repo": {
+              "const": 3,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "autotests",
+            "docs",
+            "editor",
+            "flask",
+            "max_per_repo"
+          ],
+          "type": "object"
+        },
+        "docs": {
+          "additionalProperties": false,
+          "properties": {
+            "clean": {
+              "const": true,
+              "type": "boolean"
+            },
+            "commit": {
+              "const": "39bb24323f4fea1784fe0731cdd8f8ed97d38002",
+              "type": "string"
+            },
+            "indexed_role": {
+              "const": "USER_CONFIRMED_CLEAN_INDEXED_BASIS",
+              "type": "string"
+            },
+            "root": {
+              "const": "/home/qa/slider/slider-qa-docs",
+              "type": "string"
+            }
+          },
+          "required": [
+            "clean",
+            "commit",
+            "indexed_role",
+            "root"
+          ],
+          "type": "object"
+        },
+        "editor": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "const": "READ_ONLY",
+              "type": "string"
+            },
+            "clean": {
+              "const": true,
+              "type": "boolean"
+            },
+            "commit": {
+              "const": "f52d09198fdd4144d3efb086554f0119638e927d",
+              "type": "string"
+            },
+            "indexed_role": {
+              "const": "GREEN_ACTIVE_WATCHER_EXACT_POINTERS_CONFIRMED",
+              "type": "string"
+            },
+            "root": {
+              "const": "/Volumes/SliderCS/slider/slider-web-editor",
+              "type": "string"
+            }
+          },
+          "required": [
+            "access",
+            "clean",
+            "commit",
+            "indexed_role",
+            "root"
+          ],
+          "type": "object"
+        },
+        "fallback": {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "NOT_REQUIRED_AFTER_POINTERS",
+              "type": "string"
+            },
+            "used": {
+              "const": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "reason",
+            "used"
+          ],
+          "type": "object"
+        },
+        "flask": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "const": "READ_ONLY",
+              "type": "string"
+            },
+            "clean": {
+              "const": true,
+              "type": "boolean"
+            },
+            "commit": {
+              "const": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+              "type": "string"
+            },
+            "indexed_role": {
+              "const": "GREEN_ACTIVE_WATCHER_EXACT_POINTERS_CONFIRMED",
+              "type": "string"
+            },
+            "root": {
+              "const": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+              "type": "string"
+            }
+          },
+          "required": [
+            "access",
+            "clean",
+            "commit",
+            "indexed_role",
+            "root"
+          ],
+          "type": "object"
+        },
+        "qa_memory": {
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "const": "SKIP",
+              "type": "string"
+            },
+            "reason": {
+              "const": "task-specific mapping; no task-neutral process lesson required",
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "socraticode_receipts": {
+          "items": false,
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "chunks": {
+                  "const": 3212,
+                  "type": "integer"
+                },
+                "collection": {
+                  "const": "codebase_b9872ca5c589",
+                  "type": "string"
+                },
+                "id": {
+                  "const": "CTX-DOCS-STATUS",
+                  "type": "string"
+                },
+                "indexed_sha_field": {
+                  "const": "NOT_EMITTED_BY_TOOL",
+                  "type": "string"
+                },
+                "last_operation": {
+                  "const": "Incremental update completed; 2 files; 41 chunks",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "04ed8d70fa239e187316333720305387c4b5f47e479ad08ea3159cb561ae700c",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "green",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_status",
+                  "type": "string"
+                },
+                "watcher": {
+                  "const": "active",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chunks",
+                "collection",
+                "id",
+                "indexed_sha_field",
+                "last_operation",
+                "project",
+                "receipt_sha256",
+                "status",
+                "tool",
+                "watcher"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "chunks": {
+                  "const": 3785,
+                  "type": "integer"
+                },
+                "collection": {
+                  "const": "codebase_902480765720",
+                  "type": "string"
+                },
+                "id": {
+                  "const": "CTX-AUTOTESTS-STATUS",
+                  "type": "string"
+                },
+                "indexed_sha_field": {
+                  "const": "NOT_EMITTED_BY_TOOL",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-autotests",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "b09cca73520b0af6900f0e61927b580168973361f52f9e32909ed8195b1fec32",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "green",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_status",
+                  "type": "string"
+                },
+                "watcher": {
+                  "const": "active",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chunks",
+                "collection",
+                "id",
+                "indexed_sha_field",
+                "project",
+                "receipt_sha256",
+                "status",
+                "tool",
+                "watcher"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "chunks": {
+                  "const": 7289,
+                  "type": "integer"
+                },
+                "collection": {
+                  "const": "codebase_d30da031ce0a",
+                  "type": "string"
+                },
+                "id": {
+                  "const": "CTX-EDITOR-STATUS",
+                  "type": "string"
+                },
+                "indexed_sha_field": {
+                  "const": "NOT_EMITTED_BY_TOOL",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "c8ab31ab13af45abf202a37d125cefec371a025959de2c3e1920bc61132c634c",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "green",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_status",
+                  "type": "string"
+                },
+                "watcher": {
+                  "const": "active",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chunks",
+                "collection",
+                "id",
+                "indexed_sha_field",
+                "project",
+                "receipt_sha256",
+                "status",
+                "tool",
+                "watcher"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "chunks": {
+                  "const": 11587,
+                  "type": "integer"
+                },
+                "collection": {
+                  "const": "codebase_f6b11dc246e6",
+                  "type": "string"
+                },
+                "id": {
+                  "const": "CTX-FLASK-STATUS",
+                  "type": "string"
+                },
+                "indexed_sha_field": {
+                  "const": "NOT_EMITTED_BY_TOOL",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "4981d0606c2d9c4f65baea5ec60889dda8fce2101973355b9ad5865a742b3b42",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "green",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_status",
+                  "type": "string"
+                },
+                "watcher": {
+                  "const": "active",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "chunks",
+                "collection",
+                "id",
+                "indexed_sha_field",
+                "project",
+                "receipt_sha256",
+                "status",
+                "tool",
+                "watcher"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "CTX-DESIGN-SEARCH",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs",
+                  "type": "string"
+                },
+                "query": {
+                  "const": "EF-SHAPE-FONT-PERSISTENCE-001 accepted test design 14 cases semantic owner contract persistence chain blockers",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "29f3a47148d8428815c90431b04877804fffa72ad11cba1791fa7a257b4e91cd",
+                  "type": "string"
+                },
+                "result": {
+                  "const": "docs/knowledge/ef-shape-font-persistence-001-test-design-reconciliation.json",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_search",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "receipt_sha256",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "CTX-AUTOTESTS-SEARCH",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-autotests",
+                  "type": "string"
+                },
+                "query": {
+                  "const": "font family shape text persistence exact node and reusable presentation helpers",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "848b8a1a8781480b98b1ffc4a6fc5544b6d1ce529c8a373dccce07f7c8d6419d",
+                  "type": "string"
+                },
+                "result": {
+                  "const": "noncompliant UI node plus editor_content_helpers create/get/set/delete",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_search",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "receipt_sha256",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "CTX-EDITOR-SYMBOL",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-web-editor",
+                  "type": "string"
+                },
+                "query": {
+                  "const": "CustomSelectOption",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "b75062895dfdf6f147847432a2628b13993e0ed21c95f15933b779df56948b54",
+                  "type": "string"
+                },
+                "result": {
+                  "const": "src/components/Editor/SideEditMenu/Options/Base/CustomSelectOption.tsx:159",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_symbols",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "receipt_sha256",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "CTX-FLASK-SEARCH",
+                  "type": "string"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+                  "type": "string"
+                },
+                "query": {
+                  "const": "RestPresentation response_user set get validation auth api_rest",
+                  "type": "string"
+                },
+                "receipt_sha256": {
+                  "const": "0887c1b457df9dc3e5bdb2298d4c3d78365271939a2e8f92581c624fed2629db",
+                  "type": "string"
+                },
+                "result": {
+                  "const": "route/api/route.py:1721-1757; import_data/functions/include_func.py:4046-4145",
+                  "type": "string"
+                },
+                "tool": {
+                  "const": "mcp__socraticode__codebase_search",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "receipt_sha256",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "autotests",
+        "context7",
+        "direct_exact_reads",
+        "docs",
+        "editor",
+        "fallback",
+        "flask",
+        "qa_memory",
+        "socraticode_receipts"
+      ],
+      "type": "object"
+    },
+    "behavior_id": {
+      "const": "EF-SHAPE-FONT-PERSISTENCE-001",
+      "type": "string"
+    },
+    "blocked_boundaries": {
+      "additionalProperties": false,
+      "properties": {
+        "cache_freshness": {
+          "const": "UNKNOWN_NOT_INFERRED",
+          "type": "string"
+        },
+        "cache_invalidation_fallback": {
+          "const": "UNKNOWN_NOT_INFERRED",
+          "type": "string"
+        },
+        "explicit_save_trigger": {
+          "const": "UNKNOWN_NOT_INFERRED",
+          "type": "string"
+        },
+        "hydration_source_identity": {
+          "const": "UNKNOWN_NOT_INFERRED",
+          "type": "string"
+        },
+        "powerpoint": {
+          "const": "ORACLE_REQUIRED_BACKLOG",
+          "type": "string"
+        },
+        "reopen": {
+          "const": "BLOCKED_PREREQUISITES",
+          "type": "string"
+        },
+        "retry_policy_and_attempts": {
+          "const": "UNKNOWN_NOT_INFERRED",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cache_freshness",
+        "cache_invalidation_fallback",
+        "explicit_save_trigger",
+        "hydration_source_identity",
+        "powerpoint",
+        "reopen",
+        "retry_policy_and_attempts"
+      ],
+      "type": "object"
+    },
+    "case_mappings": {
+      "items": false,
+      "maxItems": 14,
+      "minItems": 14,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "NOT_APPLICABLE_TO_PURE_UNIT",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "PRODUCT_REPOSITORY_READ_ONLY",
+                  "type": "string"
+                },
+                {
+                  "const": "NO_CALLABLE_TYPESCRIPT_UNIT_HARNESS_IN_SLIDER_AUTOTESTS",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "READ_ONLY_PRODUCT_TEST_SEAM",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "discard isolated store",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "isolated eligible/missing/non-textable/temporary items",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "U01",
+              "type": "string"
+            },
+            "layer": {
+              "const": "unit",
+              "type": "string"
+            },
+            "observability": {
+              "const": "pure ItemStore mutation is observable only in a product unit harness; Python framework cannot import the TypeScript store",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "accepted in-memory mutation/no-op contract only; persistence forbidden",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B01",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B02",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC01",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R01",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S01",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S02",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": false,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "src/stores/ItemStore.ts",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-web-editor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "updateFont",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "NOT_APPLICABLE_TO_ISOLATED_COMPONENT",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "UNKNOWN_EXPLICIT_SAVE_TRIGGER",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_UNKNOWN_TRIGGER",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "discard component state",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "eligible shape and family",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "C01",
+              "type": "string"
+            },
+            "layer": {
+              "const": "component",
+              "type": "string"
+            },
+            "observability": {
+              "const": "current callback reaches grouped in-memory mutation; an explicit save trigger is not evidenced",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "SAVE_NOT_INVOKED_UNKNOWN; no auto-save inference",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B03",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK01",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R02",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S03",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": false,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "src/components/Editor/SideEditMenu/Options/FontFamilyOption.tsx",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-web-editor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "FontFamilyOption callback",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "mocked component identity",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "NO_WRITABLE_COMPONENT_HARNESS",
+                  "type": "string"
+                },
+                {
+                  "const": "PRODUCT_REPOSITORY_READ_ONLY",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "READ_ONLY_PRODUCT_COMPONENT_SEAM",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "reset mocked IDB and component state",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "normal and preview states",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "C02",
+              "type": "string"
+            },
+            "layer": {
+              "const": "component",
+              "type": "string"
+            },
+            "observability": {
+              "const": "payload/preview/result branches require the product component harness; API-only observation would duplicate A04 and lose preview branch ownership",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "accepted payload/preview/result contract; failure never proves persistence",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B04",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B05",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC02",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK02",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R03",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R04",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S04",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": false,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "src/stores/EditorStore.ts",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-web-editor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "savePresentation/set payload path",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "api_client + auth_token; missing-auth rows omit Authorization",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "classification": {
+              "const": "IMPLEMENTABLE_WRITABLE_API",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "finally delete_presentation and assert active absence/trash presence; known soft-delete residue remains in Trash",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "accepted PW01-PW04; valid row uses create_disposable_presentation",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "A01",
+              "type": "string"
+            },
+            "layer": {
+              "const": "api",
+              "type": "string"
+            },
+            "observability": {
+              "const": "HTTP status plus legacy response success/error and no mutation on rejected rows; valid row uses task-owned disposable identity",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "accepted R05/B06/B07/S05 source contract; source-feasible is not runtime proof",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B06",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B07",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R05",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S05",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "route/api/route.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "flask-slider-webeditor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "api_rest_presentation",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "import_data/functions/include_func.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "flask-slider-webeditor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "RestPresentation_view.response_user",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "domain_marker": {
+                      "const": "editor-shapes",
+                      "type": "string"
+                    },
+                    "layer_marker": {
+                      "const": "api",
+                      "type": "string"
+                    },
+                    "lifecycle": {
+                      "const": "stage_delta",
+                      "type": "string"
+                    },
+                    "node": {
+                      "const": "test_rest_presentation_set_validation_pairwise",
+                      "type": "string"
+                    },
+                    "path": {
+                      "const": "tests/test_editor_shape_font_persistence.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-autotests",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain_marker",
+                    "layer_marker",
+                    "lifecycle",
+                    "node",
+                    "path",
+                    "repo"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "auth_token available",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "NO_TRANSACTIONAL_MYSQL_FIXTURE_FOR_MUTATION",
+                  "type": "string"
+                },
+                {
+                  "const": "DB_CLIENT_IS_READ_ONLY",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_NO_TRANSACTIONAL_MYSQL_SEAM",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "requires rollback-capable MySQL fixture or bounded soft delete",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "task-owned existing presentation",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "A02",
+              "type": "string"
+            },
+            "layer": {
+              "const": "api",
+              "type": "string"
+            },
+            "observability": {
+              "const": "public SET/GET cannot prove the exact MySQL row version increment independently of response/readback",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "accepted primary MySQL commit/version contract",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B08",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC03",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC04",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK03",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R06",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S06",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": false,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "import_data/functions/include_func.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "flask-slider-webeditor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "RestPresentation_view.set_mode",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "auth_token available",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "NO_MONGO_FAULT_INJECTION_SEAM",
+                  "type": "string"
+                },
+                {
+                  "const": "NO_TRANSACTIONAL_MYSQL_FIXTURE_FOR_MUTATION",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_NO_MONGO_FAULT_INJECTION",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "requires MySQL rollback and Mongo fault injector reset",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "task-owned existing presentation",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "A03",
+              "type": "string"
+            },
+            "layer": {
+              "const": "api",
+              "type": "string"
+            },
+            "observability": {
+              "const": "external HTTP cannot deterministically force Mongo success/exception while independently checking primary MySQL outcome",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "accepted MySQL-primary/Mongo-best-effort partial semantics",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B09",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK04",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R07",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": false,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "libs/mongodb/presentation_version.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "flask-slider-webeditor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "PresentationVersionService",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "api_client + auth_token; denied row uses missing Authorization",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "classification": {
+              "const": "IMPLEMENTABLE_WRITABLE_API",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "finally delete_presentation and assert active absence/trash presence; known soft-delete residue remains in Trash",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "task-owned disposable presentation with distinctive fontFamily token",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "A04",
+              "type": "string"
+            },
+            "layer": {
+              "const": "api",
+              "type": "string"
+            },
+            "observability": {
+              "const": "successful SET response must precede independent authorized GET of same id; denied/missing rows never establish readback",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "accepted R08/B10/S07/PC05 contract; HTTP sequence is source-feasible, runtime NOT_RUN",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B10",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC05",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R08",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S07",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "route/api/route.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "flask-slider-webeditor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "api_rest_presentation",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "WRITABLE_FRAMEWORK",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "tests/ui/editor_content_helpers.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-autotests",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "create_disposable_presentation/get_presentation_json/set_presentation_json/delete_presentation",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "domain_marker": {
+                      "const": "editor-shapes",
+                      "type": "string"
+                    },
+                    "layer_marker": {
+                      "const": "api",
+                      "type": "string"
+                    },
+                    "lifecycle": {
+                      "const": "stage_delta",
+                      "type": "string"
+                    },
+                    "node": {
+                      "const": "test_rest_presentation_get_after_successful_set",
+                      "type": "string"
+                    },
+                    "path": {
+                      "const": "tests/test_editor_shape_font_persistence.py",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-autotests",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain_marker",
+                    "layer_marker",
+                    "lifecycle",
+                    "node",
+                    "path",
+                    "repo"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "component identity",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "UNKNOWN_RETRY_POLICY",
+                  "type": "string"
+                },
+                {
+                  "const": "UNKNOWN_ATTEMPT_COUNT",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_UNKNOWN_RETRY_POLICY",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "reset failure stub and state",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "SET failure",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "C03",
+              "type": "string"
+            },
+            "layer": {
+              "const": "component",
+              "type": "string"
+            },
+            "observability": {
+              "const": "no exact retryability classification or attempt-count telemetry contract",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "retryable/nonretryable and attempts stay UNKNOWN_NOT_INFERRED",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B13",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B14",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK08",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R11",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S11",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S12",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "component identity",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "UNKNOWN_CACHE_FRESHNESS_ALGORITHM",
+                  "type": "string"
+                },
+                {
+                  "const": "NO_FRESHNESS_TELEMETRY",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_UNKNOWN_CACHE_FRESHNESS",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "discard isolated IDB fixture",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "isolated cache variants",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "C04",
+              "type": "string"
+            },
+            "layer": {
+              "const": "component",
+              "type": "string"
+            },
+            "observability": {
+              "const": "fresh/stale/unknown IDB cannot be selected without freshness telemetry",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "unknown remains UNKNOWN; IDB is not a default",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B15",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC06",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK09",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R12",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S13",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S14",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S15",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "component identity",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "UNKNOWN_INVALIDATION_POLICY",
+                  "type": "string"
+                },
+                {
+                  "const": "UNKNOWN_FALLBACK_POLICY",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_UNKNOWN_INVALIDATION_FALLBACK",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "restore isolated cache",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "isolated cache states",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "C05",
+              "type": "string"
+            },
+            "layer": {
+              "const": "component",
+              "type": "string"
+            },
+            "observability": {
+              "const": "no accepted invalidation/fallback decision contract",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "no backend/IDB/version default may be asserted",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B16",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B17",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK10",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R13",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S08",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "component identity",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "NO_SELECTABLE_HYDRATION_SOURCE_SEAM",
+                  "type": "string"
+                },
+                {
+                  "const": "NO_SOURCE_IDENTITY_TELEMETRY",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_NO_SELECTABLE_HYDRATION_SOURCE_SEAM",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "dispose hydrated stores",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "same item id/family across candidate sources",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "C06",
+              "type": "string"
+            },
+            "layer": {
+              "const": "component",
+              "type": "string"
+            },
+            "observability": {
+              "const": "framework has no deterministic source selector or telemetry that identifies backend/version/IDB before hydration",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "preserve identity/family for the evidenced selected source only; no source default",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "BRANCH:B11",
+                  "type": "string"
+                },
+                {
+                  "const": "BRANCH:B12",
+                  "type": "string"
+                },
+                {
+                  "const": "CHAIN_STEP:PC07",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK05",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R09",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S09",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": false,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "src/stores/EditorStore.ts",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-web-editor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "presentation hydration/source selection",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "authed_page exists",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "SETTINGS_ENTRY_LOCATOR_NOT_PROVEN",
+                  "type": "string"
+                },
+                {
+                  "const": "RUNTIME_UNIQUENESS_NOT_PROVEN",
+                  "type": "string"
+                },
+                {
+                  "const": "EXISTING_NODE_USES_FORBIDDEN_LOCATORS",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "discard unsaved task-owned change or delete disposable fixture",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "task-owned presentation and alternative family",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "lifecycle": {
+                      "const": "known_issues_strict_xfail",
+                      "type": "string"
+                    },
+                    "node": {
+                      "const": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+                      "type": "string"
+                    },
+                    "relation": {
+                      "const": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+                      "type": "string"
+                    },
+                    "violations": {
+                      "items": false,
+                      "maxItems": 4,
+                      "minItems": 4,
+                      "prefixItems": [
+                        {
+                          "const": "CSS_CLASS_SELECTOR",
+                          "type": "string"
+                        },
+                        {
+                          "const": "POSITIONAL_FIRST",
+                          "type": "string"
+                        },
+                        {
+                          "const": "POSITIONAL_LAST",
+                          "type": "string"
+                        },
+                        {
+                          "const": "PERSISTENCE_ORACLE_NOT_ACCEPTED_FOR_UI01",
+                          "type": "string"
+                        }
+                      ],
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "lifecycle",
+                    "node",
+                    "relation",
+                    "violations"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "UI01",
+              "type": "string"
+            },
+            "layer": {
+              "const": "ui",
+              "type": "string"
+            },
+            "observability": {
+              "const": "current-value and option spans expose exact title plus visible text, but the settings entry and runtime uniqueness are not semantically proven",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "visible in-memory family only; persistence/reopen forbidden",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "access": {
+                      "const": "READ_ONLY",
+                      "type": "string"
+                    },
+                    "callable_from_framework": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "const": "src/components/Editor/SideEditMenu/Options/Base/CustomSelectOption.tsx",
+                      "type": "string"
+                    },
+                    "repo": {
+                      "const": "slider-web-editor",
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "const": "CustomSelectOption/ListVariants",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "access",
+                    "callable_from_framework",
+                    "path",
+                    "repo",
+                    "symbol"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "authed_page + auth_token exist",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "UNKNOWN_EXPLICIT_SAVE_TRIGGER",
+                  "type": "string"
+                },
+                {
+                  "const": "NO_SOURCE_IDENTITY_TELEMETRY",
+                  "type": "string"
+                },
+                {
+                  "const": "LOCATOR_POLICY_NONCOMPLIANCE",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "RELEVANT_NONCOMPLIANT_AND_BLOCKED",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "soft-delete helper exists; accepted restore/full cleanup authority remains unresolved",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "task-owned disposable presentation",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "lifecycle": {
+                      "const": "known_issues_strict_xfail",
+                      "type": "string"
+                    },
+                    "node": {
+                      "const": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+                      "type": "string"
+                    },
+                    "relation": {
+                      "const": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+                      "type": "string"
+                    },
+                    "violations": {
+                      "items": false,
+                      "maxItems": 5,
+                      "minItems": 5,
+                      "prefixItems": [
+                        {
+                          "const": "CSS_CLASS_SELECTOR",
+                          "type": "string"
+                        },
+                        {
+                          "const": "POSITIONAL_FIRST",
+                          "type": "string"
+                        },
+                        {
+                          "const": "POSITIONAL_LAST",
+                          "type": "string"
+                        },
+                        {
+                          "const": "EXPLICIT_SAVE_TRIGGER_NOT_PROVEN",
+                          "type": "string"
+                        },
+                        {
+                          "const": "SOURCE_IDENTITY_TELEMETRY_NOT_PROVEN",
+                          "type": "string"
+                        }
+                      ],
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "lifecycle",
+                    "node",
+                    "relation",
+                    "violations"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "E01",
+              "type": "string"
+            },
+            "layer": {
+              "const": "e2e",
+              "type": "string"
+            },
+            "observability": {
+              "const": "existing node polls GET and reloads but does not prove accepted explicit save trigger or selected hydration source identity",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "same family after independent reopen only after exact trigger and source identity prerequisites",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "CHAIN_STEP:PC08",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK06",
+                  "type": "string"
+                },
+                {
+                  "const": "RISK:RK07",
+                  "type": "string"
+                },
+                {
+                  "const": "RULE:R10",
+                  "type": "string"
+                },
+                {
+                  "const": "STATE:S10",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "const": "NOT_APPLICABLE_UNTIL_ORACLE",
+              "type": "string"
+            },
+            "blockers": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "ORACLE_REQUIRED",
+                  "type": "string"
+                },
+                {
+                  "const": "POWERPOINT_BACKLOG",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "classification": {
+              "const": "BLOCKED_SEPARATE_ORACLE",
+              "type": "string"
+            },
+            "cleanup": {
+              "const": "none",
+              "type": "string"
+            },
+            "credit": {
+              "const": false,
+              "type": "boolean"
+            },
+            "data": {
+              "const": "not designed here",
+              "type": "string"
+            },
+            "existing_nodes": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "E2E-PPT",
+              "type": "string"
+            },
+            "layer": {
+              "const": "e2e",
+              "type": "string"
+            },
+            "observability": {
+              "const": "PowerPoint parity is outside the web persistence oracle",
+              "type": "string"
+            },
+            "oracle": {
+              "const": "ORACLE_REQUIRED; no inheritance from web persistence",
+              "type": "string"
+            },
+            "owner_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "product_seams": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "runtime": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "writable_targets": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "auth",
+            "blockers",
+            "classification",
+            "cleanup",
+            "credit",
+            "data",
+            "existing_nodes",
+            "id",
+            "layer",
+            "observability",
+            "oracle",
+            "owner_targets",
+            "product_seams",
+            "product_verdict",
+            "runtime",
+            "writable_targets"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "existing_coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "automation_credit": {
+          "const": false,
+          "type": "boolean"
+        },
+        "exact_automated_nodes": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "relevant_noncompliant_nodes": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "automation_credit",
+        "exact_automated_nodes",
+        "relevant_noncompliant_nodes"
+      ],
+      "type": "object"
+    },
+    "framework": {
+      "additionalProperties": false,
+      "properties": {
+        "auth": {
+          "additionalProperties": false,
+          "properties": {
+            "fixture": {
+              "const": "auth_token",
+              "type": "string"
+            },
+            "login_endpoint": {
+              "const": "/api/v1/auth/login",
+              "type": "string"
+            },
+            "model": {
+              "const": "models.auth.AuthSuccessResponse",
+              "type": "string"
+            },
+            "source": {
+              "const": "conftest.py",
+              "type": "string"
+            },
+            "token": {
+              "const": "RedactedSecret",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fixture",
+            "login_endpoint",
+            "model",
+            "source",
+            "token"
+          ],
+          "type": "object"
+        },
+        "cleanup": {
+          "additionalProperties": false,
+          "properties": {
+            "delete": {
+              "const": "tests/ui/editor_content_helpers.py::delete_presentation",
+              "type": "string"
+            },
+            "limitation": {
+              "const": "SOFT_DELETE_RESIDUE_IN_TRASH",
+              "type": "string"
+            },
+            "proof": {
+              "const": "assert active absence and exact Trash presence",
+              "type": "string"
+            }
+          },
+          "required": [
+            "delete",
+            "limitation",
+            "proof"
+          ],
+          "type": "object"
+        },
+        "collection": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "const": ".venv/bin/python -m pytest --collect-only -q tests/test_editor_shape_font_persistence.py",
+              "type": "string"
+            },
+            "status": {
+              "const": "NOT_RUN_BY_SCOPE",
+              "type": "string"
+            }
+          },
+          "required": [
+            "command",
+            "status"
+          ],
+          "type": "object"
+        },
+        "data": {
+          "additionalProperties": false,
+          "properties": {
+            "create": {
+              "const": "tests/ui/editor_content_helpers.py::create_disposable_presentation",
+              "type": "string"
+            },
+            "identity": {
+              "const": "authenticated task-owned presentation id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "create",
+            "identity"
+          ],
+          "type": "object"
+        },
+        "endpoint": {
+          "additionalProperties": false,
+          "properties": {
+            "method": {
+              "const": "POST",
+              "type": "string"
+            },
+            "modes": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "set",
+                  "type": "string"
+                },
+                {
+                  "const": "get",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "path": {
+              "const": "/api/rest_presentation",
+              "type": "string"
+            },
+            "pydantic_policy": {
+              "const": "EXISTING_LEGACY_ENDPOINT_NARROW_JSON_ASSERTIONS; DO_NOT_INVENT_UNPROVEN_BROAD_MODEL",
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "modes",
+            "path",
+            "pydantic_policy"
+          ],
+          "type": "object"
+        },
+        "environment": {
+          "additionalProperties": false,
+          "properties": {
+            "runtime_executed": {
+              "const": false,
+              "type": "boolean"
+            },
+            "target": {
+              "const": "https://staging.example.internal",
+              "type": "string"
+            }
+          },
+          "required": [
+            "runtime_executed",
+            "target"
+          ],
+          "type": "object"
+        },
+        "http": {
+          "additionalProperties": false,
+          "properties": {
+            "client": {
+              "const": "clients.api_client.APIClient",
+              "type": "string"
+            },
+            "fixture": {
+              "const": "api_client",
+              "type": "string"
+            },
+            "transport": {
+              "const": "HTTPX",
+              "type": "string"
+            }
+          },
+          "required": [
+            "client",
+            "fixture",
+            "transport"
+          ],
+          "type": "object"
+        },
+        "venv": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "/home/qa/slider/slider-autotests/.venv/bin/python",
+              "type": "string"
+            },
+            "status": {
+              "const": "PASS",
+              "type": "string"
+            },
+            "version": {
+              "const": "3.12.10",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "status",
+            "version"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "auth",
+        "cleanup",
+        "collection",
+        "data",
+        "endpoint",
+        "environment",
+        "http",
+        "venv"
+      ],
+      "type": "object"
+    },
+    "frozen_metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "automation": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "const": 3,
+              "type": "integer"
+            },
+            "delta": {
+              "const": 0,
+              "type": "integer"
+            },
+            "total": {
+              "const": 12,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "total"
+          ],
+          "type": "object"
+        },
+        "oracle": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "const": 103,
+              "type": "integer"
+            },
+            "delta": {
+              "const": 0,
+              "type": "integer"
+            },
+            "total": {
+              "const": 171,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "total"
+          ],
+          "type": "object"
+        },
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "const": 0,
+              "type": "integer"
+            },
+            "delta": {
+              "const": 0,
+              "type": "integer"
+            },
+            "total": {
+              "const": 52,
+              "type": "integer"
+            },
+            "verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "total",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "runtime": {
+          "additionalProperties": false,
+          "properties": {
+            "current": {
+              "const": 5,
+              "type": "integer"
+            },
+            "delta": {
+              "const": 0,
+              "type": "integer"
+            },
+            "total": {
+              "const": 29,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "current",
+            "delta",
+            "total"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "automation",
+        "oracle",
+        "product",
+        "runtime"
+      ],
+      "type": "object"
+    },
+    "recommended_wave": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "A01",
+              "type": "string"
+            },
+            {
+              "const": "A04",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "credit": {
+          "const": false,
+          "type": "boolean"
+        },
+        "implementation_performed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "rationale": {
+          "const": "only these cases have a writable HTTP seam, accepted oracle, authenticated task-owned identity, and bounded cleanup contract; all other cases retain explicit blockers",
+          "type": "string"
+        },
+        "runtime_executed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "status": {
+          "const": "IMPLEMENTABLE_SOURCE_FEASIBLE_RUNTIME_NOT_RUN",
+          "type": "string"
+        },
+        "target_file": {
+          "const": "tests/test_editor_shape_font_persistence.py",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cases",
+        "credit",
+        "implementation_performed",
+        "rationale",
+        "runtime_executed",
+        "status",
+        "target_file"
+      ],
+      "type": "object"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "credit": {
+          "const": false,
+          "type": "boolean"
+        },
+        "implementation": {
+          "const": false,
+          "type": "boolean"
+        },
+        "index_mutation": {
+          "const": false,
+          "type": "boolean"
+        },
+        "live": {
+          "const": false,
+          "type": "boolean"
+        },
+        "product_edits": {
+          "const": false,
+          "type": "boolean"
+        },
+        "product_verdict": {
+          "const": "NOT_ISSUED",
+          "type": "string"
+        },
+        "runtime": {
+          "const": false,
+          "type": "boolean"
+        },
+        "tracked_edits": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "credit",
+        "implementation",
+        "index_mutation",
+        "live",
+        "product_edits",
+        "product_verdict",
+        "runtime",
+        "tracked_edits"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "const": "READY_FOR_INDEPENDENT_REVIEW",
+      "type": "string"
+    },
+    "ui_locator_policy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "EXACT_TITLE",
+              "type": "string"
+            },
+            {
+              "const": "VISIBLE_TEXT",
+              "type": "string"
+            },
+            {
+              "const": "UNIQUENESS_COUNT_ONE",
+              "type": "string"
+            },
+            {
+              "const": "CLICK_TRIAL_TRUE",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "forbidden": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "FIRST",
+              "type": "string"
+            },
+            {
+              "const": "LAST",
+              "type": "string"
+            },
+            {
+              "const": "NTH",
+              "type": "string"
+            },
+            {
+              "const": "FORCE",
+              "type": "string"
+            },
+            {
+              "const": "CSS_CLASS",
+              "type": "string"
+            },
+            {
+              "const": "DOM_BYPASS",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "historical_inventory_isolation": {
+          "additionalProperties": false,
+          "properties": {
+            "may_populate_proposal": {
+              "const": false,
+              "type": "boolean"
+            },
+            "node": {
+              "const": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+              "type": "string"
+            },
+            "violations": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "CSS_CLASS_SELECTOR",
+                  "type": "string"
+                },
+                {
+                  "const": "POSITIONAL_FIRST",
+                  "type": "string"
+                },
+                {
+                  "const": "POSITIONAL_LAST",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "may_populate_proposal",
+            "node",
+            "violations"
+          ],
+          "type": "object"
+        },
+        "missing": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "SETTINGS_ENTRY_SEMANTIC_LOCATOR",
+              "type": "string"
+            },
+            {
+              "const": "RUNTIME_UNIQUENESS_PROOF",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "proposal_scope": {
+          "const": "CURRENT_PROPOSED_LOCATOR_ONLY",
+          "type": "string"
+        },
+        "selectors": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "channel": {
+                      "const": "PLAYWRIGHT_SEMANTIC_LOCATOR",
+                      "type": "string"
+                    },
+                    "click_trial": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "force": {
+                      "const": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "channel",
+                    "click_trial",
+                    "force"
+                  ],
+                  "type": "object"
+                },
+                "css_selector": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "dom_evaluation": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "expected_count": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "positional_index": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "surface": {
+                  "const": "CURRENT_VALUE_TRIGGER_TEXT",
+                  "type": "string"
+                },
+                "title_source": {
+                  "const": "optionTextLabel",
+                  "type": "string"
+                },
+                "uniqueness_required": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "visible_text_source": {
+                  "const": "optionTextLabel",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "css_selector",
+                "dom_evaluation",
+                "expected_count",
+                "positional_index",
+                "surface",
+                "title_source",
+                "uniqueness_required",
+                "visible_text_source"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "channel": {
+                      "const": "PLAYWRIGHT_SEMANTIC_LOCATOR",
+                      "type": "string"
+                    },
+                    "click_trial": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "force": {
+                      "const": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "channel",
+                    "click_trial",
+                    "force"
+                  ],
+                  "type": "object"
+                },
+                "css_selector": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "dom_evaluation": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "expected_count": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "positional_index": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "surface": {
+                  "const": "OPTION_TEXT",
+                  "type": "string"
+                },
+                "title_source": {
+                  "const": "variant.text",
+                  "type": "string"
+                },
+                "uniqueness_required": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "visible_text_source": {
+                  "const": "variant.text",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "css_selector",
+                "dom_evaluation",
+                "expected_count",
+                "positional_index",
+                "surface",
+                "title_source",
+                "uniqueness_required",
+                "visible_text_source"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "status": {
+          "const": "BLOCKED_INCOMPLETE_ENTRY_AND_UNIQUENESS",
+          "type": "string"
+        }
+      },
+      "required": [
+        "allowed",
+        "forbidden",
+        "historical_inventory_isolation",
+        "missing",
+        "proposal_scope",
+        "selectors",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "accepted_design",
+    "artifact_cleanup",
+    "artifact_kind",
+    "basis",
+    "behavior_id",
+    "blocked_boundaries",
+    "case_mappings",
+    "existing_coverage",
+    "framework",
+    "frozen_metrics",
+    "recommended_wave",
+    "scope",
+    "status",
+    "ui_locator_policy"
+  ],
+  "title": "EF-SHAPE-FONT-PERSISTENCE-001 automation feasibility exact closed schema",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+import test from'node:test';import assert from'node:assert/strict';import{cpSync,mkdtempSync,readFileSync,rmSync,writeFileSync}from'node:fs';import{tmpdir}from'node:os';import{resolve}from'node:path';import{validateDurable}from'../ef-shape-font-family-sync-001-test-design-reconciliation.mjs';
+const root=resolve(import.meta.dirname,'../..'),A='docs/knowledge/ef-shape-font-family-sync-001-test-design-reconciliation.json',S='docs/knowledge/ef-shape-font-family-sync-001-test-design-reconciliation.schema.json',canon=v=>Array.isArray(v)?v.map(canon):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canon(v[k])])):v,pretty=v=>JSON.stringify(canon(v),null,2)+'\n',setAt=(v,p,x)=>{let c=v;for(const k of p.slice(0,-1))c=c[k];c[p.at(-1)]=x},align=(s,v,p)=>{s.const=v;if(!p.length)return;const[k,...r]=p,cs=Array.isArray(v)?s.prefixItems[k]:s.properties[k];align(cs,v[k],r)};function mutate(path,value,expected){const t=mkdtempSync(resolve(tmpdir(),'shape-font-design-durable-'));try{cpSync(root,t,{recursive:true});const ap=resolve(t,A),sp=resolve(t,S),a=JSON.parse(readFileSync(ap)),s=JSON.parse(readFileSync(sp));setAt(a,path,value);align(s,a,path);writeFileSync(ap,pretty(a));writeFileSync(sp,pretty(s));const e=validateDurable(t);assert.ok(e.some(x=>x.includes(expected)),e.join(','));}finally{rmSync(t,{recursive:true,force:true})}}
+test('принимает durable test design',()=>assert.deepEqual(validateDurable(root),[]));
+test('отклоняет case drop',()=>{const a=JSON.parse(readFileSync(resolve(root,A)));mutate(['cases'],a.cases.slice(1),'cases')});
+test('отклоняет layer allocation',()=>mutate(['cases',2,'primary_layer'],'component','layer-allocation'));
+test('отклоняет automation credit',()=>mutate(['cases',0,'credit','automation'],true,'credit'));
+test('отклоняет rule coverage',()=>mutate(['coverage_proof','rules_covered'],8,'rule-coverage'));
+test('отклоняет risk coverage',()=>mutate(['coverage_proof','risks_covered'],6,'risk-coverage'));
+test('отклоняет API case',()=>mutate(['pyramid_allocation','api'],['TD-SHAPE-FONT-C01-FALLBACK'],'api-duplicate'));
+test('отклоняет rule bidirectional drift',()=>mutate(['coverage_proof','rule_to_cases','RULE-01-CURRENT-FALLBACK'],['TD-SHAPE-FONT-U01-NO-HISTORY'],'rule-bidirectional'));
+test('отклоняет risk bidirectional drift',()=>mutate(['coverage_proof','risk_to_cases','RISK-01'],['TD-SHAPE-FONT-U01-NO-HISTORY'],'risk-bidirectional'));
+test('отклоняет pyramid duplicate',()=>mutate(['pyramid_allocation','unit'],['TD-SHAPE-FONT-U01-NO-HISTORY','TD-SHAPE-FONT-U02-ZERO','TD-SHAPE-FONT-U03-LOCK-EXCEPTION','TD-SHAPE-FONT-C01-FALLBACK'],'pyramid-derived'));
+test('отклоняет pairwise 11/12',()=>mutate(['coverage_proof','decision_reduction','pairwise_pairs_covered'],11,'reduction'));
+test('отклоняет no-history overclaim',()=>mutate(['cases',2,'oracle','expected'],'history added','history-zero-lock'));
+test('отклоняет zero-selection overclaim',()=>mutate(['cases',3,'oracle','expected'],'mutation occurs','history-zero-lock'));
+test('отклоняет lock cleanup weakening',()=>mutate(['cases',4,'side_effects_cleanup','cleanup'],'none','history-zero-lock'));
+test('отклоняет null forward inference',()=>mutate(['cases',6,'oracle','expected'],'REJECT','invalid-oracle'));
+test('отклоняет persistence inference',()=>mutate(['cases',8,'oracle','expected'],'PERSISTS','false-oracle'));
+test('отклоняет PPT Product expected',()=>mutate(['cases',9,'oracle','expected'],'MATCHES','false-oracle'));
+test('отклоняет mapping credit',()=>mutate(['existing_coverage','credit'],1,'mapping'));
+test('отклоняет открытую schema',()=>{const t=mkdtempSync(resolve(tmpdir(),'shape-font-design-schema-'));try{cpSync(root,t,{recursive:true});const p=resolve(t,S),x=JSON.parse(readFileSync(p));x.additionalProperties=true;writeFileSync(p,pretty(x));assert.ok(validateDurable(t).some(x=>x.includes('$:open')))}finally{rmSync(t,{recursive:true,force:true})}});
+test('отклоняет noncanonical bytes',()=>{const t=mkdtempSync(resolve(tmpdir(),'shape-font-design-bytes-'));try{cpSync(root,t,{recursive:true});const p=resolve(t,A);writeFileSync(p,readFileSync(p,'utf8')+' ');assert.ok(validateDurable(t).includes('artifact:canonical bytes drift'))}finally{rmSync(t,{recursive:true,force:true})}});

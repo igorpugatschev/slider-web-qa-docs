@@ -1,0 +1,114 @@
+{
+  "$id": "https://slider-ai.local/schemas/powerpoint-normalization-methodology-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ambiguous_rows": {
+      "const": 25
+    },
+    "candidate_rows": {
+      "const": 8
+    },
+    "mapped_rows": {
+      "const": 0
+    },
+    "metric_change": {
+      "const": false
+    },
+    "open_decisions": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "const": "Product owners должны принять или отклонить конкретные equivalence/intentional-difference решения по строкам."
+        },
+        {
+          "const": "25 UNKNOWN operations требуют точной source/action/property привязки до mapping."
+        },
+        {
+          "const": "8 candidate rows требуют независимого PPTX/PowerPoint evidence; candidate не равен mapped."
+        }
+      ],
+      "type": "array",
+      "uniqueItems": true
+    },
+    "product_pass": {
+      "const": false
+    },
+    "rows": {
+      "const": 33
+    },
+    "rules": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "const": "Сравнивать resolved sRGB с tolerance 1/channel и reference class; одинаковые pixels не оправдывают потерю theme linkage."
+        },
+        "failure": {
+          "const": "Missing field, unknown unit, dangling relation или unclassified normalization => MAPPING_INCOMPLETE."
+        },
+        "geometry": {
+          "const": "Сравнивать после перевода в EMU и разрешения parent transforms; tolerance 127 EMU, rotation 0.01 degree, crop 0.0001."
+        },
+        "identity": {
+          "const": "Не сравнивать raw IDs между форматами; требовать стабильность внутри каждой стороны и биекцию role/path/order."
+        },
+        "text": {
+          "const": "Unicode NFC; CRLF/CR -> LF; whitespace exact; run boundaries игнорировать только при совпадении текста, paragraph boundaries и formatting spans."
+        }
+      },
+      "required": [
+        "identity",
+        "text",
+        "geometry",
+        "color",
+        "failure"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "slider-ai-ppt-normalization-methodology-v1"
+    },
+    "source_contract": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "const": "normalization-contract.json"
+        },
+        "path": {
+          "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/ppt-normalization-contract/normalization-contract.json"
+        },
+        "sha256": {
+          "const": "29e65109556c7823d4923bf7ae2b45260f1ac2c0a702fe7c8bb1a66858b24a8c"
+        }
+      },
+      "required": [
+        "artifact",
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "ACCEPTED_QA_METHODOLOGY_NOT_ACCEPTED_MAPPING"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "source_contract",
+    "rows",
+    "candidate_rows",
+    "ambiguous_rows",
+    "mapped_rows",
+    "product_pass",
+    "metric_change",
+    "rules",
+    "open_decisions"
+  ],
+  "title": "Методология нормализации PowerPoint для QA",
+  "type": "object"
+}

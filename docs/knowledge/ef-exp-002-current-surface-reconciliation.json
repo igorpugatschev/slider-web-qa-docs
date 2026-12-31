@@ -1,0 +1,407 @@
+{
+  "adjacent_exclusions": [
+    {
+      "behavior_pattern": "EF-EXP-001|EF-EXP-003|EF-EXP-004|EF-EXP-005|EF-EXP-006",
+      "reason": "Prefix and domain adjacency do not establish identity or oracle."
+    },
+    {
+      "behavior_pattern": "PowerPoint parity/manual mapping",
+      "reason": "EF-EXP-002 is explicitly NOT_APPLICABLE to Product parity and cannot inherit PowerPoint expectations."
+    },
+    {
+      "behavior_pattern": "legacy exportFile wrapper",
+      "reason": "Zero static callers means it is characterization evidence only, not the authoritative public seam."
+    }
+  ],
+  "arbitration": {
+    "credit_allowed": false,
+    "default_surface": null,
+    "exact_mapping_allowed": false,
+    "product_oracle": "UNKNOWN",
+    "product_verdict": "NOT_ISSUED",
+    "result": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED",
+    "scenario_oracle_inheritance": false,
+    "transition_disposition": "NO_CANONICAL_ENTRY_TERMINAL_TESTABILITY"
+  },
+  "artifact_kind": "EF_EXP_002_CURRENT_SURFACE_ARBITRATION",
+  "authority": {
+    "authoritative_exact_case_id": "B7-CASE-EF-EXP-002-01-TESTABILITY",
+    "authoritative_parent_id": "PARENT-FLASK-IMPORT-EXPORT",
+    "behavior_id": "EF-EXP-002",
+    "case_authority": "ACCEPTED_QA_SOURCE_CHARACTERIZATION_ONLY",
+    "parent_oracle_status": "UNKNOWN",
+    "source_index_pointer": "/rows/EF-EXP-002/accepted_record"
+  },
+  "behavior_id": "EF-EXP-002",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "/rows/EF-EXP-002",
+        "path": "docs/knowledge/baseline-renewal-source-index.json",
+        "purpose": "accepted parent/case/state contract"
+      },
+      {
+        "fragment": "exact EF-EXP-002 membership check",
+        "path": "docs/models/state-machines/state-machines.json",
+        "purpose": "prove no canonical transition entry"
+      },
+      {
+        "fragment": "lines 99-182",
+        "path": "src/components/Editor/ScreenshotHelper.tsx",
+        "purpose": "disambiguate client PDF/PPTX/ZIP branches after SocratiCode pointer"
+      }
+    ],
+    "fallback_reason": null,
+    "indexed_evidence": "All three SocratiCode projects green; tool receipts are hash-bound below. Indexed SHA is not exposed by status, so current clean Git SHA is recorded separately and no equality is inferred.",
+    "receipt_set_sha256": "807dbdb7ac18ea30d911bea921a9b766cfefe024a027561835fea4c209344be8",
+    "receipts": [
+      {
+        "file": "",
+        "id": "SC-DOCS-STATUS",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "",
+        "result": "green; indexed_chunks=2098; graph=49/50; foreign_watcher=untouched",
+        "symbol": "",
+        "tool": "codebase_status"
+      },
+      {
+        "file": "",
+        "id": "SC-EDITOR-STATUS",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "",
+        "result": "green; indexed_chunks=7289; graph=1736/5022; foreign_watcher=untouched",
+        "symbol": "",
+        "tool": "codebase_status"
+      },
+      {
+        "file": "",
+        "id": "SC-FLASK-STATUS",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "",
+        "result": "green; indexed_chunks=11587; graph=1089/1808; watcher=untouched",
+        "symbol": "",
+        "tool": "codebase_status"
+      },
+      {
+        "file": "",
+        "id": "SC-DOCS-SEARCH",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "EF-EXP-002 accepted record exact nested case parent state machine transition disposition",
+        "result": "source-index and ledger pointers found",
+        "symbol": "",
+        "tool": "codebase_search"
+      },
+      {
+        "file": "docs/models/state-machines/state-machines.json",
+        "id": "SC-CATALOG-SEARCH",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "EF-EXP-002 MODEL ARTIFACT_OR_TYPED_ERROR",
+        "result": "catalog searched; exact entry not returned",
+        "symbol": "",
+        "tool": "codebase_search"
+      },
+      {
+        "file": "",
+        "id": "SC-EDITOR-SEARCH",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "presentation export model to artifact typed error current export services endpoints",
+        "result": "Export UI, ScreenShotHelper and export service pointers found",
+        "symbol": "",
+        "tool": "codebase_search"
+      },
+      {
+        "file": "src/components/Editor/ScreenshotHelper.tsx",
+        "id": "SC-EDITOR-SYMBOL",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "",
+        "result": "definition 99-182; client PDF/PPTX/ZIP callees",
+        "symbol": "downloadFile",
+        "tool": "codebase_symbol"
+      },
+      {
+        "file": "src/components/Editor/ScreenshotHelper.tsx",
+        "id": "SC-EDITOR-FLOW",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "",
+        "result": "doAction -> downloadFile; save and screenshot preparation are upstream",
+        "symbol": "ScreenShotHelper",
+        "tool": "codebase_flow"
+      },
+      {
+        "file": "src/components/Editor/ScreenshotHelper.tsx",
+        "id": "SC-EDITOR-GRAPH",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "",
+        "result": "20 imports; imported by src/App.jsx",
+        "symbol": "",
+        "tool": "codebase_graph_query"
+      },
+      {
+        "file": "src/services/api/export.ts",
+        "id": "SC-EXPORTFILE-SYMBOL",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "",
+        "result": "definition 178-198; zero static callers; one post callee",
+        "symbol": "exportFile",
+        "tool": "codebase_symbol"
+      },
+      {
+        "file": "",
+        "id": "SC-FLASK-SEARCH",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "slider_web export route presentation export pdf pptx zip download convert artifact error",
+        "result": "api_slider_web_export and presentation_file pointers found",
+        "symbol": "",
+        "tool": "codebase_search"
+      },
+      {
+        "file": "route/api/route.py",
+        "id": "SC-FLASK-SYMBOL",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "",
+        "result": "definition 350-437; GET and POST route",
+        "symbol": "api_slider_web_export",
+        "tool": "codebase_symbol"
+      },
+      {
+        "file": "route/api/route.py",
+        "id": "SC-FLASK-FLOW",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "",
+        "result": "route entrypoint found; static call tree unresolved",
+        "symbol": "api_slider_web_export",
+        "tool": "codebase_flow"
+      },
+      {
+        "file": "route/api/route.py",
+        "id": "SC-FLASK-GRAPH",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "",
+        "result": "43 imports; imported by route/api/__init__.py",
+        "symbol": "",
+        "tool": "codebase_graph_query"
+      },
+      {
+        "file": "route/api/route.py",
+        "id": "SC-FILE-SYMBOL",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "",
+        "result": "definition 1361-1491; GET/POST file route",
+        "symbol": "presentation_file",
+        "tool": "codebase_symbol"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "c454ea05b45c44ae5eb36c35fbfeb7d1b0e842bd",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "CLEAN"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "path": "/Volumes/SliderCS/slider/slider-web-editor",
+        "worktree": "CLEAN"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+        "path": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "worktree": "CLEAN"
+      }
+    ]
+  },
+  "current_surface_candidates": [
+    {
+      "classification": "CURRENT_REACHABLE_CLIENT_BRANCH",
+      "entry": "Export UI: Save PDF",
+      "independent_readback": "download observation required; no accepted content/error oracle",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "e2e",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S01-EDITOR-PDF-BITMAP",
+      "symbols": [
+        "src/components/Header/HeaderEditorItems/Export.tsx::clickDownloadHandler; src/components/Editor/ScreenshotHelper.tsx::downloadFile"
+      ],
+      "transition": "MODEL -> client-rendered PDF bitmap artifact or locally handled failure",
+      "trigger": "download_pdf with exportPreferences.isSafety selecting bitmap"
+    },
+    {
+      "classification": "CURRENT_REACHABLE_CLIENT_BRANCH",
+      "entry": "Export UI: Save PDF",
+      "independent_readback": "download observation required; bitmap expectations forbidden",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "e2e",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S02-EDITOR-PDF-VECTOR",
+      "symbols": [
+        "src/components/Editor/ScreenshotHelper.tsx::downloadFile; src/components/Editor/utils/pdf.ts::takePdf"
+      ],
+      "transition": "MODEL -> client-rendered PDF vector artifact or locally handled failure",
+      "trigger": "download_pdf with exportPreferences selecting vector"
+    },
+    {
+      "classification": "CURRENT_REACHABLE_CLIENT_BRANCH",
+      "entry": "Export UI: Save PPTX",
+      "independent_readback": "download observation required; server-export expectations forbidden",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "e2e",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S03-EDITOR-PPTX-CLIENT",
+      "symbols": [
+        "src/components/Editor/ScreenshotHelper.tsx::downloadFile; src/lib/converter/toPPTX/converter::exportToPPTX"
+      ],
+      "transition": "MODEL -> client-generated PPTX artifact or locally handled failure",
+      "trigger": "download_pptx"
+    },
+    {
+      "classification": "CURRENT_REACHABLE_CLIENT_BRANCH",
+      "entry": "Export UI: Save PNG",
+      "independent_readback": "ZIP/download observation required; single-image semantics forbidden",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "e2e",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S04-EDITOR-PNG-ZIP-CLIENT",
+      "symbols": [
+        "src/components/Editor/ScreenshotHelper.tsx::downloadFile; src/components/Editor/utils/zip.ts::takeZip"
+      ],
+      "transition": "MODEL -> client-generated ZIP of PNG artifacts or locally handled failure",
+      "trigger": "download_png mapped to zip"
+    },
+    {
+      "classification": "CURRENT_CODE_ZERO_STATIC_CALLERS",
+      "entry": "src/services/api/export.ts::exportFile",
+      "independent_readback": "no UI reachability established",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "component",
+      "repository": "slider-web-editor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S05-EDITOR-LEGACY-EXPORT-WRAPPER",
+      "symbols": [
+        "src/services/api/export.ts::exportFile"
+      ],
+      "transition": "request -> Flask export/file endpoint blob or HTTP failure",
+      "trigger": "direct function call with pdf|pptx|zip; zero static callers"
+    },
+    {
+      "classification": "CURRENT_PUBLIC_ROUTE",
+      "entry": "GET /api/slider_web/export",
+      "independent_readback": "response type/status/content disposition must be separately characterized",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "api",
+      "repository": "flask-slider-webeditor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S06-FLASK-EXPORT-GET",
+      "symbols": [
+        "route/api/route.py::api_slider_web_export"
+      ],
+      "transition": "stored model -> server-generated or stored PPTX download, HTML error, or redirect",
+      "trigger": "authenticated GET with id_pres query"
+    },
+    {
+      "classification": "CURRENT_PUBLIC_ROUTE",
+      "entry": "POST /api/slider_web/export",
+      "independent_readback": "GET semantics and client exporter semantics forbidden",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "api",
+      "repository": "flask-slider-webeditor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S07-FLASK-EXPORT-POST",
+      "symbols": [
+        "route/api/route.py::api_slider_web_export"
+      ],
+      "transition": "request/model mutation and conversion -> JSON/blob/redirect/error branch",
+      "trigger": "authenticated POST with action/type/id_pres plus optional query id_pres"
+    },
+    {
+      "classification": "CURRENT_PUBLIC_ROUTE",
+      "entry": "GET|POST /api/presentation/<presentation_id>/file",
+      "independent_readback": "slider_web/export semantics forbidden",
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "primary_layer": "api",
+      "repository": "flask-slider-webeditor",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "EF-EXP-002-S08-FLASK-PRESENTATION-FILE",
+      "symbols": [
+        "route/api/route.py::presentation_file"
+      ],
+      "transition": "stored artifact directory -> ZIP/file/redirect/JSON error",
+      "trigger": "authenticated request with format/name; zip is a distinct branch"
+    }
+  ],
+  "frozen_parent": {
+    "behavior_id": "EF-EXP-002",
+    "classification": "UNCLASSIFIED",
+    "design_status": "TERMINAL_TESTABILITY",
+    "exact_case_ids": [
+      "B7-CASE-EF-EXP-002-01-TESTABILITY"
+    ],
+    "from_state": "UNKNOWN_FROM",
+    "inventory_from_state": "MODEL",
+    "inventory_to_state": "ARTIFACT_OR_TYPED_ERROR",
+    "oracle_status": "UNKNOWN",
+    "parent_id": "PARENT-FLASK-IMPORT-EXPORT",
+    "to_state": "UNKNOWN_TO",
+    "transition_id": "EF-EXP-002-T01"
+  },
+  "metrics": {
+    "automation": {
+      "current": 3,
+      "delta": 0,
+      "denominator": 12
+    },
+    "oracle_provenance": {
+      "current": 103,
+      "delta": 0,
+      "denominator": 171
+    },
+    "product_parity": {
+      "current": 0,
+      "delta": 0,
+      "denominator": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "current": 5,
+      "delta": 0,
+      "denominator": 29
+    }
+  },
+  "non_equivalence": {
+    "assertion": "All candidate surfaces are mutually non-equivalent by trigger, execution owner, format, state preparation, response/readback, or failure channel.",
+    "default_forbidden": true,
+    "inheritance_forbidden": true,
+    "pairwise_comparison_required_before_mapping": true
+  },
+  "proposed_nested_case": {
+    "case_id": "B7-CASE-EF-EXP-002-01-TESTABILITY",
+    "credit_allowed": false,
+    "exact_mapping_allowed": false,
+    "primary_layer": "e2e",
+    "product_oracle_status": "ORACLE_REQUIRED",
+    "product_verdict_allowed": false,
+    "scenario_oracle_inheritance": false,
+    "surface_selection": "UNRESOLVED_NO_DEFAULT"
+  },
+  "relocation": {
+    "package_relative_only": true,
+    "remove_after": true,
+    "required": true
+  },
+  "review_status": "READY_FOR_INDEPENDENT_REVIEW",
+  "risk": "P0",
+  "schema_version": 1,
+  "state_machine_catalog": {
+    "exact_membership_matches": 0,
+    "path": "docs/models/state-machines/state-machines.json",
+    "status": "NO_CANONICAL_ENTRY",
+    "transition_disposition": "Preserve TERMINAL_TESTABILITY; source surfaces cannot supply expected semantics."
+  }
+}

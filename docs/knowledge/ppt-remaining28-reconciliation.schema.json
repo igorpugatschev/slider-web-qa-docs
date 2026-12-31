@@ -1,0 +1,1544 @@
+{
+  "$id": "ppt-remaining28-reconciliation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "case_definitions_changed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "inventory_changed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "product_credit": {
+          "const": 0,
+          "type": "number"
+        },
+        "product_verdict": {
+          "const": "NOT_ISSUED",
+          "type": "string"
+        },
+        "runtime": {
+          "const": "NOT_RUN",
+          "type": "string"
+        },
+        "scope": {
+          "const": "QA_METHODOLOGY_AND_APPLICABILITY_ONLY",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_definitions_changed",
+        "inventory_changed",
+        "product_credit",
+        "product_verdict",
+        "runtime",
+        "scope"
+      ],
+      "type": "object"
+    },
+    "closed_set": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "applicability": {
+              "const": "APPLICABLE",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-CURVE-ANIMATION-PREVIEW-001",
+              "type": "string"
+            },
+            "coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "excluded_claims": {
+                  "items": false,
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "visual parity",
+                      "type": "string"
+                    },
+                    {
+                      "const": "cross-platform timing equality",
+                      "type": "string"
+                    },
+                    {
+                      "const": "Product MATCH",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "persistence": {
+                  "const": "animation+geometry payload plus reload read-back",
+                  "type": "string"
+                },
+                "restoration": {
+                  "const": "stop preview restores editor state",
+                  "type": "string"
+                },
+                "visible": {
+                  "const": "configured -> triggered -> completed|failed preview state",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "excluded_claims",
+                "persistence",
+                "restoration",
+                "visible"
+              ],
+              "type": "object"
+            },
+            "denominator_delta": {
+              "const": 0,
+              "type": "number"
+            },
+            "disposition": {
+              "const": "QA_METHODOLOGY_ACCEPTED",
+              "type": "string"
+            },
+            "exact_binding": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "Добавить animation к curve shape и запустить preview; затем остановить preview",
+                  "type": "string"
+                },
+                "entities": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "curve shape",
+                      "type": "string"
+                    },
+                    {
+                      "const": "animation/timing behavior",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "properties": {
+                  "items": false,
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "target relationship",
+                      "type": "string"
+                    },
+                    {
+                      "const": "trigger class",
+                      "type": "string"
+                    },
+                    {
+                      "const": "effect/action class",
+                      "type": "string"
+                    },
+                    {
+                      "const": "persisted timing/action record presence",
+                      "type": "string"
+                    },
+                    {
+                      "const": "curve geometry and type",
+                      "type": "string"
+                    },
+                    {
+                      "const": "preview terminal state",
+                      "type": "string"
+                    },
+                    {
+                      "const": "editor state restoration after stop",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "source_pointer": {
+                  "const": "src/components/Items/types/ShapeTypes/lib/useAnimation.tsx::useAnimation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "entities",
+                "properties",
+                "source_pointer"
+              ],
+              "type": "object"
+            },
+            "numerator_delta": {
+              "const": 1,
+              "type": "number"
+            },
+            "priority": {
+              "const": "P1",
+              "type": "string"
+            },
+            "product_execution": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "product_parity": {
+              "const": "ORACLE_REQUIRED",
+              "type": "string"
+            },
+            "profile": {
+              "additionalProperties": false,
+              "properties": {
+                "exact_fields": {
+                  "items": false,
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": "target relationship",
+                      "type": "string"
+                    },
+                    {
+                      "const": "trigger class",
+                      "type": "string"
+                    },
+                    {
+                      "const": "effect/action class",
+                      "type": "string"
+                    },
+                    {
+                      "const": "timing/action record presence",
+                      "type": "string"
+                    },
+                    {
+                      "const": "curve type",
+                      "type": "string"
+                    },
+                    {
+                      "const": "relationship closure",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "generic": {
+                  "const": false,
+                  "type": "boolean"
+                },
+                "normalized_fields": {
+                  "items": false,
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "identity by stable role/path, never raw cross-format ID",
+                      "type": "string"
+                    },
+                    {
+                      "const": "geometry converted to EMU",
+                      "type": "string"
+                    },
+                    {
+                      "const": "rotation converted to degrees",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "profile_id": {
+                  "const": "animation",
+                  "type": "string"
+                },
+                "reference_ids": {
+                  "items": false,
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "PPT-REF-13-ANIMATION-ACTIONS",
+                      "type": "string"
+                    },
+                    {
+                      "const": "PPT-REF-06-SHAPE-GEOMETRY",
+                      "type": "string"
+                    },
+                    {
+                      "const": "PPT-REF-14-ROUNDTRIP",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "source_roles": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "limitations": {
+                          "items": false,
+                          "maxItems": 1,
+                          "minItems": 1,
+                          "prefixItems": [
+                            {
+                              "const": "COM/VBA model отражает desktop API, но не гарантирует одинаковую доступность на web/macOS.",
+                              "type": "string"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "provenance": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "immutable_ref": {
+                              "const": null,
+                              "type": "null"
+                            },
+                            "kind": {
+                              "const": "official-api-reference",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "immutable_ref",
+                            "kind"
+                          ],
+                          "type": "object"
+                        },
+                        "source_id": {
+                          "const": "SRC-MS-POWERPOINT-VBA",
+                          "type": "string"
+                        },
+                        "source_role": {
+                          "const": "normative-api",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "limitations",
+                        "provenance",
+                        "source_id",
+                        "source_role"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "limitations": {
+                          "items": false,
+                          "maxItems": 1,
+                          "minItems": 1,
+                          "prefixItems": [
+                            {
+                              "const": "Стандарт задаёт формат документа, но не все интерактивные правила UI PowerPoint.",
+                              "type": "string"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "provenance": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "immutable_ref": {
+                              "const": "ECMA-376",
+                              "type": "string"
+                            },
+                            "kind": {
+                              "const": "official-standard",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "immutable_ref",
+                            "kind"
+                          ],
+                          "type": "object"
+                        },
+                        "source_id": {
+                          "const": "SRC-ECMA-376",
+                          "type": "string"
+                        },
+                        "source_role": {
+                          "const": "normative-standard",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "limitations",
+                        "provenance",
+                        "source_id",
+                        "source_role"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "limitations": {
+                          "items": false,
+                          "maxItems": 1,
+                          "minItems": 1,
+                          "prefixItems": [
+                            {
+                              "const": "Источник относится к legacy .ppt и не заменяет OOXML-контракт .pptx.",
+                              "type": "string"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "provenance": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "immutable_ref": {
+                              "const": null,
+                              "type": "null"
+                            },
+                            "kind": {
+                              "const": "official-open-specification",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "immutable_ref",
+                            "kind"
+                          ],
+                          "type": "object"
+                        },
+                        "source_id": {
+                          "const": "SRC-MS-PPT",
+                          "type": "string"
+                        },
+                        "source_role": {
+                          "const": "normative-standard",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "limitations",
+                        "provenance",
+                        "source_id",
+                        "source_role"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "limitations": {
+                          "items": false,
+                          "maxItems": 1,
+                          "minItems": 1,
+                          "prefixItems": [
+                            {
+                              "const": "Benchmark методика не определяет продуктовый oracle Slider AI.",
+                              "type": "string"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "provenance": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "immutable_ref": {
+                              "const": "arXiv:2606.31154",
+                              "type": "string"
+                            },
+                            "kind": {
+                              "const": "official-project-site",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "immutable_ref",
+                            "kind"
+                          ],
+                          "type": "object"
+                        },
+                        "source_id": {
+                          "const": "SRC-PPT-EVAL",
+                          "type": "string"
+                        },
+                        "source_role": {
+                          "const": "research-evaluation",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "limitations",
+                        "provenance",
+                        "source_id",
+                        "source_role"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "limitations": {
+                          "items": false,
+                          "maxItems": 1,
+                          "minItems": 1,
+                          "prefixItems": [
+                            {
+                              "const": "SDK типизирует OOXML, но не является самостоятельным oracle визуального поведения PowerPoint.",
+                              "type": "string"
+                            }
+                          ],
+                          "type": "array"
+                        },
+                        "provenance": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "immutable_ref": {
+                              "const": "cd2b359ef824737edb93f1c6157c19551aae1e52",
+                              "type": "string"
+                            },
+                            "kind": {
+                              "const": "read-only-remote-head",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "immutable_ref",
+                            "kind"
+                          ],
+                          "type": "object"
+                        },
+                        "source_id": {
+                          "const": "SRC-OPENXML-SDK",
+                          "type": "string"
+                        },
+                        "source_role": {
+                          "const": "official-implementation",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "limitations",
+                        "provenance",
+                        "source_id",
+                        "source_role"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "timing_oracle": {
+                  "const": "Execution/timing comparison requires platform-tagged real PowerPoint ground truth; metadata presence alone does not prove runtime execution.",
+                  "type": "string"
+                },
+                "tolerances": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "geometry_emu_absolute": {
+                      "const": 127,
+                      "type": "number"
+                    },
+                    "rotation_degrees_absolute": {
+                      "const": 0.01,
+                      "type": "number"
+                    },
+                    "structural_metadata": {
+                      "const": "EXACT_AFTER_NORMALIZATION",
+                      "type": "string"
+                    },
+                    "timing": {
+                      "const": "NO_UNIVERSAL_NUMERIC_TOLERANCE",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "geometry_emu_absolute",
+                    "rotation_degrees_absolute",
+                    "structural_metadata",
+                    "timing"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "exact_fields",
+                "generic",
+                "normalized_fields",
+                "profile_id",
+                "reference_ids",
+                "source_roles",
+                "timing_oracle",
+                "tolerances"
+              ],
+              "type": "object"
+            },
+            "qa_mapping_complete": {
+              "const": true,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "applicability",
+            "behavior_id",
+            "coverage",
+            "denominator_delta",
+            "disposition",
+            "exact_binding",
+            "numerator_delta",
+            "priority",
+            "product_execution",
+            "product_parity",
+            "profile",
+            "qa_mapping_complete"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "applicability": {
+              "const": "NOT_APPLICABLE",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "PRA-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS",
+              "type": "string"
+            },
+            "denominator_delta": {
+              "const": -1,
+              "type": "number"
+            },
+            "disposition": {
+              "const": "NOT_APPLICABLE",
+              "type": "string"
+            },
+            "exact_binding": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "Вызвать разрешённое AI text action и дождаться typed terminal result",
+                  "type": "string"
+                },
+                "entities": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "AI command lifecycle",
+                      "type": "string"
+                    },
+                    {
+                      "const": "selected Slider text",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "properties": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "cost budget",
+                      "type": "string"
+                    },
+                    {
+                      "const": "typed terminal result",
+                      "type": "string"
+                    },
+                    {
+                      "const": "bounded retry",
+                      "type": "string"
+                    },
+                    {
+                      "const": "undo",
+                      "type": "string"
+                    },
+                    {
+                      "const": "exact result read-back",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "source_pointer": {
+                  "const": "accepted43-design-linkage-reconciliation/aggregate.json#/rows/PRA-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "entities",
+                "properties",
+                "source_pointer"
+              ],
+              "type": "object"
+            },
+            "exclusion": {
+              "additionalProperties": false,
+              "properties": {
+                "coverage_owner": {
+                  "const": "PRA-TEXT-MODEL-CANDIDATE-001-EXPORT-PPT",
+                  "type": "string"
+                },
+                "no_double_count": {
+                  "const": "The settled text projection remains covered by the dedicated text export/PPT row; this AI action row must not receive mapping credit or remain in the denominator.",
+                  "type": "string"
+                },
+                "reason": {
+                  "const": "AI command lifecycle, cost and retry semantics are Slider runtime concerns, not persisted/exported PowerPoint artifact properties.",
+                  "type": "string"
+                },
+                "residual_risk": {
+                  "const": "AI quality, nondeterminism, cost and retry behavior remain in Slider runtime coverage; downstream text content/format/export coverage is unchanged.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "coverage_owner",
+                "no_double_count",
+                "reason",
+                "residual_risk"
+              ],
+              "type": "object"
+            },
+            "numerator_delta": {
+              "const": 0,
+              "type": "number"
+            },
+            "priority": {
+              "const": "P1",
+              "type": "string"
+            },
+            "product_execution": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "product_parity": {
+              "const": "NOT_APPLICABLE",
+              "type": "string"
+            },
+            "qa_mapping_complete": {
+              "const": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "applicability",
+            "behavior_id",
+            "denominator_delta",
+            "disposition",
+            "exact_binding",
+            "exclusion",
+            "numerator_delta",
+            "priority",
+            "product_execution",
+            "product_parity",
+            "qa_mapping_complete"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "invariants": {
+      "additionalProperties": false,
+      "properties": {
+        "exact_closed_membership": {
+          "const": true,
+          "type": "boolean"
+        },
+        "generic_profile_forbidden": {
+          "const": true,
+          "type": "boolean"
+        },
+        "no_ai_export_double_count": {
+          "const": true,
+          "type": "boolean"
+        },
+        "not_applicable_never_in_numerator": {
+          "const": true,
+          "type": "boolean"
+        },
+        "product_parity_credit_forbidden": {
+          "const": true,
+          "type": "boolean"
+        },
+        "source_and_reference_hash_drift_fails_closed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "universal_animation_timing_tolerance_forbidden": {
+          "const": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "exact_closed_membership",
+        "generic_profile_forbidden",
+        "no_ai_export_double_count",
+        "not_applicable_never_in_numerator",
+        "product_parity_credit_forbidden",
+        "source_and_reference_hash_drift_fails_closed",
+        "universal_animation_timing_tolerance_forbidden"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "all_other_metrics": {
+          "const": "UNCHANGED",
+          "type": "string"
+        },
+        "powerpoint_product_parity": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 52,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "before": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 53,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "delta": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": -1,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "after",
+            "before",
+            "delta"
+          ],
+          "type": "object"
+        },
+        "powerpoint_qa_mapping": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 52,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 26,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "before": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 53,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 25,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "delta": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": -1,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 1,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "after",
+            "before",
+            "delta"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "all_other_metrics",
+        "powerpoint_product_parity",
+        "powerpoint_qa_mapping"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "docs_commit_before_transfer": {
+          "const": "d9feb40373b9c446fe4309fb52420e02b81fc568",
+          "type": "string"
+        },
+        "durable_inputs_before_transfer": {
+          "additionalProperties": false,
+          "properties": {
+            "docs/knowledge/baseline-renewal-ledger.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-ledger.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "ca69835fe7a9b262771322868d70ce1ab5739fe70a3ee039c716220378c4f210",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/baseline-renewal-source-index.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-source-index.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "499ebf98072f4cba72ee79ac30dae2b2d15dea19c73528a9a5bbea791b183e4b",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "docs/knowledge/baseline-renewal-ledger.json",
+            "docs/knowledge/baseline-renewal-source-index.json"
+          ],
+          "type": "object"
+        },
+        "reviewed_adversarial_results": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/ppt-remaining28-reconciliation/adversarial-results.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "8983e00aee1199d924cdf407ab9d733173bbd7574cfc8c27dabd2e5d1a11bedd",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_manifest": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/ppt-remaining28-reconciliation/manifest.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "2a22bdcb52394853876120d1a18d1f242d2b27b2e4a3d6e4970287148154ba45",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_reconciliation": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/ppt-remaining28-reconciliation/reconciliation.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "6ad0fd6f421eadfb762633a66ea8184f069a62e9ad7a942de7a26bb8d012a564",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/ppt-remaining28-reconciliation/reconciliation.schema.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "272fc58ffb8497b34227cb60fd5c1b7dbb402a4ab9e7380fda0c0e53ecf40791",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "source_inputs": {
+          "items": false,
+          "maxItems": 10,
+          "minItems": 10,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": "docs/knowledge/product-requirement-acceptance.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "docs",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/slider/slider-qa-docs",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "82c68f37bd9bf59153c69d9a204295f0658bfc12b74f5f8acaec2529fb80bad1",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": "docs/knowledge/powerpoint-normalization-methodology.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "docs",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/slider/slider-qa-docs",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "f82e2f4b11852bd5330aabeb4503dfd4d3b6891e77639c2a990736c8d00cd4e3",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": ".reports/baseline-renewal/current-cycle-2026-08-13/ppt-applicability-accepted43-aggregate/audit.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "9a86bdc4aca5b3dd8f030ee222c9ada334a9bf240f46926eb5906cb1fa4c4091",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": ".reports/baseline-renewal/current-cycle-2026-08-13/ppt-applicability-accepted43-aggregate/manifest.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "e6e2d54009c8f43d9afd78eb13f0c7bb45acbca3b6b09f43e5c8635cbc9a0fdf",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": ".reports/baseline-renewal/current-cycle-2026-08-13/ppt-mapping-methodology-acceptance/acceptance.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "9b75c1d928e908bef493687a548c9d195275a11fd29786b4d53f1ac083853310",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": ".reports/baseline-renewal/current-cycle-2026-08-13/ppt-normalization-contract/normalization-contract.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "29e65109556c7823d4923bf7ae2b45260f1ac2c0a702fe7c8bb1a66858b24a8c",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": "agents/slider-ai-qa/codex/knowledge/powerpoint-reference/cards/PPT-REF-13-ANIMATION-ACTIONS.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "1b88c518eb72cd32653cb90fa08d08ed331ebf4016091e60573737f5749f6711",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": "agents/slider-ai-qa/codex/knowledge/powerpoint-reference/cards/PPT-REF-06-SHAPE-GEOMETRY.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "d97a3a5d2536b00809dece85e6ca26073faff87be3bbd8c97d9d5795112909ce",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": "agents/slider-ai-qa/codex/knowledge/powerpoint-reference/cards/PPT-REF-14-ROUNDTRIP.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "602a45162172c9ca2838c67fce0f08376b63d9e687c8ca822046426c9f2f8177",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "relative_path": {
+                  "const": "agents/slider-ai-qa/codex/knowledge/powerpoint-reference/sources.json",
+                  "type": "string"
+                },
+                "repository": {
+                  "const": "codex",
+                  "type": "string"
+                },
+                "root": {
+                  "const": "/home/qa/CodexCLI",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "eb952b8424c3807c3d812db1282659ef8b009bb668348728959f74a087580a62",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "relative_path",
+                "repository",
+                "root",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "docs_commit_before_transfer",
+        "durable_inputs_before_transfer",
+        "reviewed_adversarial_results",
+        "reviewed_manifest",
+        "reviewed_reconciliation",
+        "reviewed_schema",
+        "source_inputs"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "ppt-remaining28-reconciliation-v1",
+      "type": "string"
+    },
+    "set_arithmetic": {
+      "additionalProperties": false,
+      "properties": {
+        "after_remaining": {
+          "const": 26,
+          "type": "number"
+        },
+        "before_remaining": {
+          "const": 28,
+          "type": "number"
+        },
+        "closed_ids": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "EF-CURVE-ANIMATION-PREVIEW-001",
+              "type": "string"
+            },
+            {
+              "const": "PRA-TEXT-MODEL-CANDIDATE-001-AI-ACTIONS",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "formula": {
+          "const": "25 + 1 QA mapping / 53 - 1 NOT_APPLICABLE denominator = 26/52; Product parity remains 0/52",
+          "type": "string"
+        },
+        "remaining_legacy_row_ids": {
+          "items": false,
+          "maxItems": 26,
+          "minItems": 26,
+          "prefixItems": [
+            {
+              "const": "B6-PPT-MAP-EF-CANVAS-001",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-CANVAS-002",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-CANVAS-003",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-CANVAS-004",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-CANVAS-005",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-CANVAS-006",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-002",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-003",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-004",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-005",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-006",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-007",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-008",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-009",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-010",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-011",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-012",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-013",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-ITEM-014",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-SLIDE-002",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-SLIDE-003",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-SLIDE-004",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-SLIDE-005",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-SLIDE-006",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-SLIDE-007",
+              "type": "string"
+            },
+            {
+              "const": "B6-PPT-MAP-EF-SLIDE-008",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "after_remaining",
+        "before_remaining",
+        "closed_ids",
+        "formula",
+        "remaining_legacy_row_ids"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_PPT_RECONCILIATION_NOT_PRODUCT_PASS",
+      "type": "string"
+    }
+  },
+  "required": [
+    "authority",
+    "closed_set",
+    "invariants",
+    "metrics",
+    "provenance",
+    "schema_version",
+    "set_arithmetic",
+    "status"
+  ],
+  "title": "Durable PowerPoint remaining28 exact2 reconciliation",
+  "type": "object"
+}

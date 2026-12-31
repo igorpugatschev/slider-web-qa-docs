@@ -1,0 +1,706 @@
+{
+  "$id": "safe10-transition-reconciliation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "counts": {
+      "const": {
+        "accepted_transition": 2,
+        "prior_unclassified": 10,
+        "rows": 10,
+        "terminal_oracle_required": 8
+      }
+    },
+    "excluded_after_source_review": {
+      "const": {
+        "EF-AI-004": {
+          "next_action": "Bind exact symbols for SlidesGeneration.jsx and templatePlan.ts before terminal classification",
+          "owner": "Editor source owner + QA source analyst",
+          "reason": "INSUFFICIENT_RESOLVED_SOURCE_CHAIN",
+          "residual_risk": "AiMain alone cannot prove presentation generation and persistence",
+          "unresolved_source_refs": [
+            {
+              "next_action": "Bind an exact symbol at the same source SHA before using this ref as transition evidence",
+              "owner": "Editor source owner + QA source analyst",
+              "reason": "MISSING_SYMBOL_IN_ACCEPTED_REF",
+              "ref": "src/components/Editor/AiMenu/stages/SlideGeneration/SlidesGeneration.jsx",
+              "residual_risk": "A path-only ref cannot prove the action or state transition"
+            },
+            {
+              "next_action": "Bind an exact symbol at the same source SHA before using this ref as transition evidence",
+              "owner": "Editor source owner + QA source analyst",
+              "reason": "MISSING_SYMBOL_IN_ACCEPTED_REF",
+              "ref": "src/components/Editor/AiMenu/stages/SlideGeneration/utils/templatePlan.ts",
+              "residual_risk": "A path-only ref cannot prove the action or state transition"
+            }
+          ]
+        }
+      }
+    },
+    "excluded_double_count_ids": {
+      "const": [
+        "EF-NUM-001",
+        "EF-NUM-002"
+      ]
+    },
+    "membership": {
+      "const": [
+        "EF-AI-001",
+        "EF-AI-002",
+        "EF-AI-003",
+        "EF-AI-005",
+        "EF-AI-006",
+        "EF-AI-007",
+        "EF-AI-008",
+        "EF-CANVAS-001",
+        "EF-ITEM-001",
+        "EF-SLIDE-001"
+      ]
+    },
+    "metric_delta": {
+      "const": {
+        "P0": 9,
+        "P1": 1,
+        "accepted_test_design": 0,
+        "automation_eligible_coverage": 0,
+        "docs_ownership_sync": 0,
+        "inventory_classification": 10,
+        "oracle_provenance": 0,
+        "powerpoint_product_parity": 0,
+        "powerpoint_qa_mapping": 0,
+        "product_credit": 0,
+        "runtime_terminal_coverage": 0
+      }
+    },
+    "metrics_after": {
+      "const": {
+        "P0": {
+          "denominator": 38,
+          "numerator": 25
+        },
+        "P1": {
+          "denominator": 124,
+          "numerator": 66
+        },
+        "inventory_classification": {
+          "denominator": 171,
+          "numerator": 99
+        },
+        "unclassified": 72
+      }
+    },
+    "metrics_before": {
+      "const": {
+        "P0": {
+          "denominator": 38,
+          "numerator": 16
+        },
+        "P1": {
+          "denominator": 124,
+          "numerator": 65
+        },
+        "inventory_classification": {
+          "denominator": 171,
+          "numerator": 89
+        },
+        "unclassified": 82
+      }
+    },
+    "provenance": {
+      "const": {
+        "docs_commit": "d322dd6ae13700179adbd8a82479316504ea7a67",
+        "editor_source_commit": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+        "reviewed_manifest": {
+          "path": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe11-inventory-transition-reconciliation/manifest.json",
+          "sha256": "6a369fbb48776fe68330c8a1abdc5f72451176ddb1bde40e19d497994760c328"
+        },
+        "reviewed_package": {
+          "path": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe11-inventory-transition-reconciliation/package.json",
+          "sha256": "afbd6b8e793865ff21228006405846f96e2fdd7f612a4ece024f02eeaa4ad667"
+        }
+      }
+    },
+    "rows": {
+      "const": [
+        {
+          "accepted_source_refs": [
+            "src/components/Editor/AiMenu/AiMain.jsx::AiMain",
+            "src/components/Editor/AiMenu/stages/AiRequestField.tsx::AiRequestField"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-AI-001/accepted_record/states",
+            "states": [
+              "AI_CLOSED",
+              "PROMPT_READY"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Open the public AI entry and reach an idle prompt form without autosend",
+          "behavior_id": "EF-AI-001",
+          "credit": 0,
+          "from_state": "AI_CLOSED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "independent design review; then materialize only reviewed offline/runtime nodes after shared framework foundation acceptance",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "QA/SDET AI layer owner with Product/AI oracle owner for semantic quality and quota policy",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-AI-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "public reachability may be supported while request attribution, settlement, persistence, or semantic expectation remains unproven",
+          "resolved_source_refs": [
+            "src/components/Editor/AiMenu/AiMain.jsx::AiMain",
+            "src/components/Editor/AiMenu/stages/AiRequestField.tsx::AiRequestField"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-AI-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "PROMPT_READY",
+          "transition_classification": "ACCEPTED_TRANSITION",
+          "transition_id": "EF-AI-001-T01",
+          "unresolved_source_refs": []
+        },
+        {
+          "accepted_source_refs": [
+            "src/components/Editor/AiMenu/stages/AiRequestField.tsx::AiRequestField",
+            "src/components/Editor/AiMenu/stages/AiRequestField/hooks/useAiGeneration.ts::useAiGeneration",
+            "src/lib/AI/useGigachat.jsx"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-AI-002/accepted_record/states",
+            "states": [
+              "PROMPT_READY",
+              "GENERATING",
+              "AI_RESULT",
+              "ERROR"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Submit one text prompt and attribute one AI operation through asynchronous settlement",
+          "behavior_id": "EF-AI-002",
+          "credit": 0,
+          "from_state": "PROMPT_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "independent design review; then materialize only reviewed offline/runtime nodes after shared framework foundation acceptance",
+          "oracle_status": "PROVEN_EXPECTED",
+          "owner": "QA/SDET AI layer owner with Product/AI oracle owner for semantic quality and quota policy",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-AI-002 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "public reachability may be supported while request attribution, settlement, persistence, or semantic expectation remains unproven",
+          "resolved_source_refs": [
+            "src/components/Editor/AiMenu/stages/AiRequestField.tsx::AiRequestField",
+            "src/components/Editor/AiMenu/stages/AiRequestField/hooks/useAiGeneration.ts::useAiGeneration"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-AI-002 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "AI_RESULT",
+          "transition_classification": "ACCEPTED_TRANSITION",
+          "transition_id": "EF-AI-002-T01",
+          "unresolved_source_refs": [
+            {
+              "next_action": "Bind an exact symbol at the same source SHA before using this ref as transition evidence",
+              "owner": "Editor source owner + QA source analyst",
+              "reason": "MISSING_SYMBOL_IN_ACCEPTED_REF",
+              "ref": "src/lib/AI/useGigachat.jsx",
+              "residual_risk": "A path-only ref cannot prove the action or state transition"
+            }
+          ]
+        },
+        {
+          "accepted_source_refs": [
+            "src/components/Editor/AiMenu/stages/AiRequestField/hooks/useAiGeneration.ts::handleOneSlideGeneration",
+            "src/components/Editor/AiMenu/stages/SlideGeneration/SlidesGeneration.jsx",
+            "src/components/Editor/AiMenu/stages/SlideGeneration/useGeneration.js::useGeneration"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-AI-003/accepted_record/states",
+            "states": [
+              "PROMPT_READY",
+              "SLIDE_GENERATING",
+              "SLIDE_PERSISTED",
+              "ERROR"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Create exactly one AI slide and prove one durable task-owned slide artifact",
+          "behavior_id": "EF-AI-003",
+          "credit": 0,
+          "from_state": "PROMPT_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "independent design review; then materialize only reviewed offline/runtime nodes after shared framework foundation acceptance",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "QA/SDET AI layer owner with Product/AI oracle owner for semantic quality and quota policy",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-AI-003 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "public reachability may be supported while request attribution, settlement, persistence, or semantic expectation remains unproven",
+          "resolved_source_refs": [
+            "src/components/Editor/AiMenu/stages/AiRequestField/hooks/useAiGeneration.ts::handleOneSlideGeneration",
+            "src/components/Editor/AiMenu/stages/SlideGeneration/useGeneration.js::useGeneration"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-AI-003 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "SLIDE_PERSISTED",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-AI-003-T01",
+          "unresolved_source_refs": [
+            {
+              "next_action": "Bind an exact symbol at the same source SHA before using this ref as transition evidence",
+              "owner": "Editor source owner + QA source analyst",
+              "reason": "MISSING_SYMBOL_IN_ACCEPTED_REF",
+              "ref": "src/components/Editor/AiMenu/stages/SlideGeneration/SlidesGeneration.jsx",
+              "residual_risk": "A path-only ref cannot prove the action or state transition"
+            }
+          ]
+        },
+        {
+          "accepted_source_refs": [
+            "src/components/Editor/AiMenu/stages/SlideGeneration/useGeneration.js::useGeneration",
+            "src/services/yandexArt/yandexArt.js::generateImageFromYandex",
+            "src/services/ai/imageGenAi.js::generateImage"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-AI-005/accepted_record/states",
+            "states": [
+              "IMAGE_PROMPT_READY",
+              "IMAGE_GENERATING",
+              "IMAGE_INSERTED",
+              "ERROR"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Generate and insert one AI image with stable media/item attribution",
+          "behavior_id": "EF-AI-005",
+          "credit": 0,
+          "from_state": "IMAGE_PROMPT_READY",
+          "implementation_status": "NOT_RUN",
+          "next_action": "independent design review; then materialize only reviewed offline/runtime nodes after shared framework foundation acceptance",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "QA/SDET AI layer owner with Product/AI oracle owner for semantic quality and quota policy",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-AI-005 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "public reachability may be supported while request attribution, settlement, persistence, or semantic expectation remains unproven",
+          "resolved_source_refs": [
+            "src/components/Editor/AiMenu/stages/SlideGeneration/useGeneration.js::useGeneration",
+            "src/services/yandexArt/yandexArt.js::generateImageFromYandex",
+            "src/services/ai/imageGenAi.js::generateImage"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-AI-005 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "IMAGE_INSERTED",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-AI-005-T01",
+          "unresolved_source_refs": []
+        },
+        {
+          "accepted_source_refs": [
+            "src/components/Editor/AiMenu/stages/AiRequestField.tsx::AiRequestField",
+            "src/components/Editor/AiMenu/stages/AiRequestField/hooks/useAiGeneration.ts::useAiGeneration",
+            "src/components/Editor/AiMenu/stages/Options/DocumentOptions.tsx::UploadFile"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-AI-006/accepted_record/states",
+            "states": [
+              "FILE_DETACHED",
+              "FILE_ATTACHED",
+              "GENERATING",
+              "ARTIFACT_PERSISTED",
+              "ERROR"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Attach one task-owned file and run one bounded AI generation flow",
+          "behavior_id": "EF-AI-006",
+          "credit": 0,
+          "from_state": "FILE_DETACHED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "independent design review; then materialize only reviewed offline/runtime nodes after shared framework foundation acceptance",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "QA/SDET AI layer owner with Product/AI oracle owner for semantic quality and quota policy",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-AI-006 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "public reachability may be supported while request attribution, settlement, persistence, or semantic expectation remains unproven",
+          "resolved_source_refs": [
+            "src/components/Editor/AiMenu/stages/AiRequestField.tsx::AiRequestField",
+            "src/components/Editor/AiMenu/stages/AiRequestField/hooks/useAiGeneration.ts::useAiGeneration",
+            "src/components/Editor/AiMenu/stages/Options/DocumentOptions.tsx::UploadFile"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-AI-006 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "ARTIFACT_PERSISTED",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-AI-006-T01",
+          "unresolved_source_refs": []
+        },
+        {
+          "accepted_source_refs": [
+            "src/components/Editor/AiMenu/Translate.jsx::TranslateMenu",
+            "src/services/gigachat/gigachat.js::getSystem"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-AI-007/accepted_record/states",
+            "states": [
+              "TRANSLATE_CLOSED",
+              "LANGUAGE_SELECTED",
+              "TRANSLATING",
+              "TRANSLATION_PERSISTED",
+              "ERROR"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Select translation scope/language and persist translated target content",
+          "behavior_id": "EF-AI-007",
+          "credit": 0,
+          "from_state": "TRANSLATE_CLOSED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "independent design review; then materialize only reviewed offline/runtime nodes after shared framework foundation acceptance",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "QA/SDET AI layer owner with Product/AI oracle owner for semantic quality and quota policy",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-AI-007 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "public reachability may be supported while request attribution, settlement, persistence, or semantic expectation remains unproven",
+          "resolved_source_refs": [
+            "src/components/Editor/AiMenu/Translate.jsx::TranslateMenu",
+            "src/services/gigachat/gigachat.js::getSystem"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-AI-007 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "TRANSLATION_PERSISTED",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-AI-007-T01",
+          "unresolved_source_refs": []
+        },
+        {
+          "accepted_source_refs": [
+            "src/services/gigachat/gigachat.js::generate",
+            "src/store/UserStore.ts::tokensCurrent",
+            "src/store/llmLog/decodeLlmPrompt.ts"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-AI-008/accepted_record/states",
+            "states": [
+              "BASELINE_MEASURED",
+              "AI_PENDING",
+              "AI_SETTLED",
+              "AI_ERROR_OR_TIMEOUT",
+              "USAGE_RECONCILED",
+              "USAGE_AMBIGUOUS",
+              "QUALITY_REVIEWED"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Evaluate AI response quality separately from completion and bounded token/resource consumption",
+          "behavior_id": "EF-AI-008",
+          "credit": 0,
+          "from_state": "BASELINE_MEASURED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "independent design review; then materialize only reviewed offline/runtime nodes after shared framework foundation acceptance",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "QA/SDET AI layer owner with Product/AI oracle owner for semantic quality and quota policy",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-AI-008 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "semantic rubric, thresholds, evaluator variance, debit policy, and team-context charging remain unknown",
+          "resolved_source_refs": [
+            "src/services/gigachat/gigachat.js::generate",
+            "src/store/UserStore.ts::tokensCurrent"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-AI-008 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "QUALITY_REVIEWED",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-AI-008-T01",
+          "unresolved_source_refs": [
+            {
+              "next_action": "Bind an exact symbol at the same source SHA before using this ref as transition evidence",
+              "owner": "Editor source owner + QA source analyst",
+              "reason": "MISSING_SYMBOL_IN_ACCEPTED_REF",
+              "ref": "src/store/llmLog/decodeLlmPrompt.ts",
+              "residual_risk": "A path-only ref cannot prove the action or state transition"
+            }
+          ]
+        },
+        {
+          "accepted_source_refs": [
+            "src/store/SelectHelperStore.ts::setSelectedItem",
+            "src/store/SelectHelperStore.ts::setIsSelected"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-CANVAS-001/accepted_record/states",
+            "states": [
+              "NONE_SELECTED",
+              "ITEM_SELECTED"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Обычным публичным действием выбрать один task-owned item с устойчивым ID",
+          "behavior_id": "EF-CANVAS-001",
+          "credit": 0,
+          "from_state": "NONE_SELECTED",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve accepted product oracle and public semantic identity for EF-CANVAS-001",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "Editor feature owner + QA oracle owner",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-CANVAS-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "Source-backed transition may be reachable but not normatively accepted",
+          "resolved_source_refs": [
+            "src/store/SelectHelperStore.ts::setSelectedItem",
+            "src/store/SelectHelperStore.ts::setIsSelected"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-CANVAS-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "ITEM_SELECTED",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-CANVAS-001-T01",
+          "unresolved_source_refs": []
+        },
+        {
+          "accepted_source_refs": [
+            "src/store/ItemStore.ts::addItem",
+            "src/store/ItemStore/TextStore.ts::getNewItem"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-ITEM-001/accepted_record/states",
+            "states": [
+              "NO_ITEM",
+              "TEXT_EDITING",
+              "TEXT_COMMITTED"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Публично создать text item, ввести bounded marker и завершить редактирование",
+          "behavior_id": "EF-ITEM-001",
+          "credit": 0,
+          "from_state": "NO_ITEM",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve accepted product oracle and public semantic identity for EF-ITEM-001",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "Editor feature owner + QA oracle owner",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-ITEM-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "Source-backed transition may be reachable but not normatively accepted",
+          "resolved_source_refs": [
+            "src/store/ItemStore.ts::addItem",
+            "src/store/ItemStore/TextStore.ts::getNewItem"
+          ],
+          "risk": "P0",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-ITEM-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "TEXT_COMMITTED",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-ITEM-001-T01",
+          "unresolved_source_refs": []
+        },
+        {
+          "accepted_source_refs": [
+            "src/store/SlideStore.ts::addSlide"
+          ],
+          "accepted_state_evidence": {
+            "pointer": "/rows/EF-SLIDE-001/accepted_record/states",
+            "states": [
+              "N_SLIDES",
+              "N+1_SLIDES"
+            ],
+            "status": "ACCEPTED_SOURCE_INDEX_STATE_EVIDENCE"
+          },
+          "action": "Публично добавить ровно один слайд",
+          "behavior_id": "EF-SLIDE-001",
+          "credit": 0,
+          "from_state": "N_SLIDES",
+          "implementation_status": "NOT_RUN",
+          "next_action": "Resolve accepted product oracle and public semantic identity for EF-SLIDE-001",
+          "oracle_status": "ORACLE_REQUIRED",
+          "owner": "Editor feature owner + QA oracle owner",
+          "prior_inventory_classification": "UNCLASSIFIED",
+          "product_verdict": "NOT_ISSUED",
+          "requirement_evidence": {
+            "next_action": "Create an accepted canonical requirement entry for EF-SLIDE-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical requirement oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "residual_risk": "Source-backed transition may be reachable but not normatively accepted",
+          "resolved_source_refs": [
+            "src/store/SlideStore.ts::addSlide"
+          ],
+          "risk": "P1",
+          "source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "state_machine_evidence": {
+            "next_action": "Create an accepted canonical state-machine transition entry for EF-SLIDE-001 without inferring it from source behavior",
+            "owner": "QA docs owner + Product behavior owner",
+            "pointer": null,
+            "residual_risk": "Accepted source-index state evidence is not a canonical state-machine transition oracle",
+            "status": "NO_CANONICAL_ENTRY"
+          },
+          "terminal_inventory_classification": "TERMINAL",
+          "to_state": "N+1_SLIDES",
+          "transition_classification": "ORACLE_REQUIRED",
+          "transition_id": "EF-SLIDE-001-T01",
+          "unresolved_source_refs": []
+        }
+      ]
+    },
+    "schema_version": {
+      "const": "safe10-transition-reconciliation-v1"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_INVENTORY_RECONCILIATION_NOT_PRODUCT_PASS"
+    },
+    "unchanged_authority": {
+      "const": {
+        "implementation_status": "NOT_RUN",
+        "product_credit": 0,
+        "product_pass": false,
+        "product_verdict": "NOT_ISSUED",
+        "runtime_credit": 0,
+        "runtime_executed": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "provenance",
+    "counts",
+    "metrics_before",
+    "metrics_after",
+    "metric_delta",
+    "unchanged_authority",
+    "membership",
+    "rows",
+    "excluded_double_count_ids",
+    "excluded_after_source_review"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,341 @@
+{
+  "adjacent_exclusions": [
+    {
+      "reason": "AI generation is explicitly outside this batch.",
+      "surface": "CreateWithAi TemplateStep"
+    },
+    {
+      "reason": "Cover operations are adjacent current source and absent from the accepted DASH-TPL-002 candidate list.",
+      "surface": "template cover upload/delete helpers"
+    },
+    {
+      "reason": "Presentation operations are a distinct authority domain and cannot be inherited by a template row.",
+      "surface": "presentation dashboard operations"
+    },
+    {
+      "reason": "A route literal is not an exact accepted action, transition, settlement or oracle.",
+      "surface": "API.templates base path literal"
+    }
+  ],
+  "arbitration": {
+    "credit_allowed": false,
+    "default_surface": null,
+    "exact_mapping_allowed": false,
+    "product_oracle": "UNKNOWN",
+    "product_verdict": "NOT_ISSUED",
+    "result": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED",
+    "runtime_executed": false,
+    "scenario_oracle_inheritance": false,
+    "transition_disposition": "NO_CANONICAL_ENTRY"
+  },
+  "artifact_cleanup": {
+    "durable_transfer_status": "NOT_AUTHORIZED",
+    "foreign_watcher_action": "UNTOUCHED",
+    "ignored_package_only": true,
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "DASH_TPL_002_CURRENT_SURFACE_ARBITRATION",
+  "authority": {
+    "accepted_behavior_oracle_status": "UNKNOWN",
+    "authoritative_parent_id": "PARENT-DASHBOARD-TEMPLATES",
+    "case_authority": "ACCEPTED_EXACT_DESIGN_CASES_WITHOUT_ACTION_MAPPING",
+    "exact_action_mapping": "UNKNOWN",
+    "exact_case_ids": [
+      "B4-CASE-DASH-TPL-002-01",
+      "B4-CASE-DASH-TPL-002-02",
+      "B4-CASE-DASH-TPL-002-03"
+    ],
+    "parent_oracle_status": "UNKNOWN",
+    "requirement_provenance": "INFERRED",
+    "scenario_id": "B4-SCN-DASH-TPL-002",
+    "source_index_pointer": "/rows/DASH-TPL-002/accepted_record",
+    "source_provenance": "CONFIRMED_CANDIDATES_ONLY",
+    "transition_id": "DASH-TPL-002-T01"
+  },
+  "behavior_id": "DASH-TPL-002",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "P1 order and /rows/DASH-TPL-002 @ accepted clean base",
+        "path": "docs/knowledge/baseline-renewal-source-index.json",
+        "purpose": "real next row, cases and exact-action gap"
+      },
+      {
+        "fragment": "DASH-TPL-002 ledger projection @ accepted clean base",
+        "path": "docs/knowledge/baseline-renewal-ledger.json",
+        "purpose": "oracle/testability/action mapping ceiling"
+      },
+      {
+        "fragment": "exact DASH-TPL-002 membership @ accepted clean base",
+        "path": "docs/models/state-machines/state-machines.json",
+        "purpose": "canonical transition absent"
+      }
+    ],
+    "docs_basis": {
+      "accepted_record_canonicalization": "JSON.stringify(canonical(value))",
+      "clean_base_commit": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e",
+      "concurrent_dirty_transfer": {
+        "behavior_id": "DASH-AUTH-002",
+        "dirty_paths": [
+          "docs/codemap/codemap.html",
+          "docs/codemap/codemap.json",
+          "docs/codemap/codemap.lock",
+          "docs/knowledge/baseline-renewal-ledger.json",
+          "docs/knowledge/baseline-renewal-source-index.json",
+          "docs/knowledge/dash-auth-002-current-surface-reconciliation.json",
+          "docs/knowledge/dash-auth-002-current-surface-reconciliation.schema.json",
+          "scripts/check-qa-docs.js",
+          "scripts/dash-auth-002-current-surface-reconciliation.js",
+          "scripts/tests/check-qa-docs.test.js",
+          "scripts/tests/dash-auth-002-current-surface-reconciliation.test.js"
+        ],
+        "disposition": "EXCLUDED_CONCURRENT_TRACKED_TRANSFER",
+        "source_basis_includes_concurrent_drift": false,
+        "successor_content_not_used": true,
+        "successor_head": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e",
+        "whole_dirty_file_not_used": true
+      },
+      "exact_accepted_subtree_sha256": "27495683ab1ece32295ef5d1542169fae14b8fc22f4cfd5f9757d22c3fe2fd3d",
+      "exact_pointer": "/rows/DASH-TPL-002/accepted_record",
+      "ledger_sha256_at_clean_base": "85de623a274c55358a5e2a20aad12af181d17e6fd21329633270b60071381779",
+      "source_index_sha256_at_clean_base": "9ec68c4295413362d62beb44d97225fa458e9087f9f892ed05c596a7160eec15",
+      "state_machine_catalog_sha256_at_clean_base": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+    },
+    "fallback_reason": null,
+    "indexed_evidence": "Fresh SocratiCode docs selector receipt identifies DASH-TPL-002 on clean accepted 4b5bcdd; current product snapshot is hash-bound to 7fc84eb from the same renewal run.",
+    "qa_memory": "PASS_NO_MATCHING_ENTRIES",
+    "receipt_set_sha256": "0a7a2560fa9578a16f882b8dc50b01c11588a76f305b613f1ba694afbdf3c6e0",
+    "receipts": [
+      {
+        "id": "SC-DOCS-STATUS-FRESH",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "green; 2314 chunks; incremental update completed",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DOCS-SELECTOR-FRESH",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "next real unresolved P1 after DASH-TPL-001 excluding reconciled AI generation diagrams charts exact behavior case action mapping",
+        "result": "DASH-TPL-002 authority row and exact-action gap located",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DASH-STATUS",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "green; 1219 chunks; local/indexed stage 7fc84eb in current run",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DASH-SEARCH",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "query": "templates current public operations list tabs rename delete send team category update duplicate non-equivalent actions template settings exact source candidates",
+        "result": "template query/settings/route/API candidates atomized without mapping",
+        "tool": "codebase_search"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "CLEAN_BASE_CONCURRENT_DASH_AUTH_002_TRANSFER_EXCLUDED"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "7fc84eb5bd6e608979e14ad2e0e2c02cca4f2958",
+        "path": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "worktree": "CLEAN"
+      }
+    ],
+    "source_intelligence_required": true
+  },
+  "current_surface_candidates": [
+    {
+      "mapping_eligibility": "FORBIDDEN_UI_NAVIGATION_NOT_EXACT_ACTION",
+      "path": "src/widgets/TemplatesPage/ui/TemplatesPageHeader/TemplatesPageHeader.tsx",
+      "recovery": "switch current public template listing view",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S01-TABS",
+      "symbol": "TemplatesPageTabs",
+      "trigger": "user selects a template tab"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_QUERY_NOT_ACCEPTED_MAPPING",
+      "path": "src/shared/api/templates/index.ts",
+      "recovery": "read paginated template collection",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S02-GET-LIST",
+      "symbol": "getTemplate",
+      "trigger": "template query is requested"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION",
+      "path": "src/shared/api/templates/index.ts",
+      "recovery": "mutate template title through rename endpoint",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S03-RENAME",
+      "symbol": "renameTemplate",
+      "trigger": "template rename request is invoked"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION",
+      "path": "src/shared/api/templates/index.ts",
+      "recovery": "remove a template through dashboard presentation endpoint semantics",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S04-DELETE",
+      "symbol": "deleteTemplate",
+      "trigger": "template delete request is invoked"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION",
+      "path": "src/shared/api/templates/index.ts",
+      "recovery": "associate template-backed presentation with a team",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S05-SEND-TEAM",
+      "symbol": "sendTemplateToTeam",
+      "trigger": "template transfer request is invoked"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_QUERY_NOT_ACCEPTED_MAPPING",
+      "path": "src/shared/api/templates/index.ts",
+      "recovery": "read categories, cover and description",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S06-GET-CATEGORY",
+      "symbol": "getTemplateCategory",
+      "trigger": "template category query is requested"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION",
+      "path": "src/shared/api/templates/index.ts",
+      "recovery": "submit title, description, category and optional cover",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S07-UPDATE-CATEGORY",
+      "symbol": "updateTemplateCategory",
+      "trigger": "template settings update is invoked"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION",
+      "path": "src/shared/api/templates/index.ts",
+      "recovery": "create a duplicate candidate",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-TPL-002-S08-DUPLICATE",
+      "symbol": "duplicateTemplate",
+      "trigger": "template duplicate request is invoked"
+    }
+  ],
+  "frozen_inventory_projection": {
+    "accepted_transition_inference_allowed": false,
+    "from_state": "TEMPLATES_A",
+    "to_state": "TEMPLATES_B"
+  },
+  "frozen_transition": {
+    "classification": "UNCLASSIFIED",
+    "expected_semantics": "UNKNOWN_PRODUCT_ORACLE",
+    "from_state": "UNKNOWN_FROM",
+    "status": "UNKNOWN",
+    "to_state": "UNKNOWN_TO",
+    "transition_id": "DASH-TPL-002-T01"
+  },
+  "ledger_projection": {
+    "accepted_exact_case_oracle_status": "ORACLE_REQUIRED",
+    "exact_action_mapping": "UNKNOWN",
+    "inheritance_allowed": false,
+    "scenario_oracle_status": "UNKNOWN",
+    "testability": "TESTABILITY_CANDIDATE"
+  },
+  "metrics": {
+    "automation": {
+      "before": 3,
+      "current": 3,
+      "delta": 0,
+      "denominator": 12
+    },
+    "oracle_provenance": {
+      "before": 103,
+      "current": 103,
+      "delta": 0,
+      "denominator": 171
+    },
+    "product_parity": {
+      "before": 0,
+      "current": 0,
+      "delta": 0,
+      "denominator": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "before": 5,
+      "current": 5,
+      "delta": 0,
+      "denominator": 29
+    }
+  },
+  "powerpoint": {
+    "applicability": "NOT_APPLICABLE",
+    "implementation_oracle": false,
+    "mapping_allowed": false,
+    "parity": "NOT_APPLICABLE"
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "B4-CASE-DASH-TPL-002-01",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B4-CASE-DASH-TPL-002-02",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B4-CASE-DASH-TPL-002-03",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    }
+  ],
+  "relocation": {
+    "package_relative_only": true,
+    "required": true
+  },
+  "selector": {
+    "exclusions": [
+      "AI_GENERATION",
+      "DIAG_CHART_BACKLOG",
+      "ALREADY_RECONCILED"
+    ],
+    "no_invented_id": true,
+    "predecessor": "DASH-TPL-001",
+    "result": "SELECTED_NEXT_REAL_UNRESOLVED_P1"
+  },
+  "state_machine_catalog": {
+    "accepted_transition_inference_allowed": false,
+    "behavior_id": "DASH-TPL-002",
+    "exact_membership_matches": 0,
+    "status": "NO_CANONICAL_ENTRY",
+    "transition_id": "DASH-TPL-002-T01"
+  },
+  "surface_semantic_sha256": "df28f2248d6989398b4009ccaa07223cd88c71c2d908d9cedf834c2369e6658a"
+}

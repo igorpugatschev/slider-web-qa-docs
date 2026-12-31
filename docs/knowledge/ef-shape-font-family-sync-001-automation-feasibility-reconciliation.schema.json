@@ -1,0 +1,689 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "const": {
+    "artifact_cleanup": {
+      "index_updates": false,
+      "lifecycle": "ignored immutable until independent review; delete after accepted durable transfer",
+      "live_actions": false,
+      "product_edits": false,
+      "tracked_edits": false
+    },
+    "artifact_kind": "IGNORED_IMMUTABLE_AUTOMATION_MAPPING_FEASIBILITY",
+    "basis": {
+      "autotests": {
+        "clean": true,
+        "commit": "88ceaee648d3a6bcece89477249e240d9c89183e",
+        "indexed": true,
+        "path": "/home/qa/slider/slider-autotests",
+        "resolved_only_by": "scripts/resolve-slider-autotests-path.sh",
+        "write_boundary": "WRITABLE_ONLY_IF_LATER_IMPLEMENTATION_AUTHORIZED"
+      },
+      "docs": {
+        "clean": true,
+        "commit": "a5bf822a7c08f8332498d032d9904dda5d334c58",
+        "design_artifact": "docs/knowledge/ef-shape-font-family-sync-001-test-design-reconciliation.json",
+        "design_artifact_sha256": "4fe9ffdf88d61c38256d5eab77b165823cbff2cc501d7490a8a41421ac9fcde9",
+        "design_schema_sha256": "cab737ad1839f35e922028df705c7c1c2e92cdbc4101c7c0e9df157401ba1ef0",
+        "indexed": true,
+        "path": "/home/qa/slider/slider-qa-docs"
+      },
+      "editor": {
+        "clean": true,
+        "commit": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "indexed": true,
+        "path": "/Volumes/SliderCS/slider/slider-web-editor",
+        "write_boundary": "READ_ONLY"
+      }
+    },
+    "behavior_id": "EF-SHAPE-FONT-FAMILY-SYNC-001",
+    "conflicts_and_duplication": [
+      {
+        "claim": "curve test covers font-family synchronization",
+        "id": "CONFLICT-01",
+        "reason": "curve resize/persistence is non-equivalent",
+        "status": "REJECTED"
+      },
+      {
+        "claim": "copy product TypeScript logic into Python oracle",
+        "id": "CONFLICT-02",
+        "reason": "would duplicate implementation and violate independent portable framework",
+        "status": "REJECTED"
+      },
+      {
+        "claim": "use text/title with first/nth/force for UI",
+        "id": "CONFLICT-03",
+        "reason": "semantic uniqueness absent; forbidden locator fallbacks",
+        "status": "REJECTED"
+      }
+    ],
+    "context_gate_v1": {
+      "channel": "SOCRATICODE_FIRST",
+      "context7": {
+        "decision": "SKIP",
+        "reason": "No external library semantics are needed; mapping is repository-specific."
+      },
+      "direct_exact_reads": {
+        "autotests": 0,
+        "docs": 0,
+        "editor": 1,
+        "editor_fragment": "src/components/Editor/SideEditMenu/Options/Base/FontFamily.jsx:45-70 after SocratiCode pointer",
+        "max_per_repo": 3
+      },
+      "fallback_reason": null,
+      "qa_memory": {
+        "decision": "USE_ACCEPTED_DURABLE_DESIGN_ONLY",
+        "product_oracle_inferred": false
+      },
+      "receipts": [
+        {
+          "facts": [
+            "green",
+            "2966 chunks",
+            "accepted design case pointers returned"
+          ],
+          "hash_binding": "SHA_AND_QUERY_BOUND",
+          "kind": "status+search",
+          "repo": "docs"
+        },
+        {
+          "facts": [
+            "green",
+            "3785 chunks",
+            "auth/data/cleanup helpers and adjacent test returned"
+          ],
+          "hash_binding": "SHA_AND_QUERY_BOUND",
+          "kind": "status+search",
+          "repo": "autotests"
+        },
+        {
+          "facts": [
+            "green",
+            "7289 chunks",
+            "FontFamilyOption, CustomSelectOption, groupOperation and importer returned"
+          ],
+          "hash_binding": "SHA_AND_QUERY_BOUND",
+          "kind": "status+search+symbol+graph",
+          "repo": "editor"
+        }
+      ]
+    },
+    "existing_coverage": {
+      "adjacent_non_equivalent_curve_only_nodes": [
+        "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists"
+      ],
+      "automation_credit": 0,
+      "exact_nodes": [],
+      "relevant_noncompliant_nodes": [
+        "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists"
+      ]
+    },
+    "forbidden": {
+      "credit": true,
+      "default_oracle": true,
+      "existing_mapping_invention": true,
+      "index_mutation": true,
+      "live_execution": true,
+      "product_edits": true,
+      "tracked_edits": true
+    },
+    "mappings": [
+      {
+        "accepted_layer": "unit",
+        "case_id": "TD-SHAPE-FONT-U01-NO-HISTORY",
+        "classification": "PRODUCT_READ_ONLY_TARGET_ONLY",
+        "cleanup": {
+          "contract": "Restore lock=false and reset mocked store/event ledger.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "AVAILABLE_IN_PRODUCT_CHECKOUT_ONLY",
+          "runner": "Editor Rstest",
+          "standalone_framework": "NOT_PORTABLE_ACROSS_CLEAN_CLONE"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": true,
+          "proof": "Public method callable in Editor Rstest; exact event ledger can observe lock true, mutations, lock false and addAction NOT_REACHED.",
+          "symbol": "src/store/ItemStore.ts::ItemStore.groupOperation"
+        },
+        "oracle": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_ONLY",
+        "product_unit_or_component_target": "src/store/ItemStore.test.ts::groupOperation default-history characterization",
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_WRITABLE_SCOPE",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "unit",
+        "case_id": "TD-SHAPE-FONT-U02-ZERO",
+        "classification": "PRODUCT_READ_ONLY_TARGET_ONLY",
+        "cleanup": {
+          "contract": "Clear SelectHelperStore selection; restore mocked groupOperation and global font stores.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "AVAILABLE_IN_PRODUCT_CHECKOUT_ONLY",
+          "runner": "Editor Rstest",
+          "standalone_framework": "NOT_PORTABLE_ACROSS_CLEAN_CLONE"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": true,
+          "proof": "Default component is importable and child callback can be captured with Rstest module mocks; handler itself is not exported; independent Python framework cannot import TS/React source portably.",
+          "symbol": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx::FontFamilyOption default component"
+        },
+        "oracle": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_ONLY",
+        "product_unit_or_component_target": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.test.tsx::zero selection callback",
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_WRITABLE_SCOPE",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "unit",
+        "case_id": "TD-SHAPE-FONT-U03-LOCK-EXCEPTION",
+        "classification": "PRODUCT_READ_ONLY_TARGET_ONLY",
+        "cleanup": {
+          "contract": "Force lock=false in finally; reset mutation and lock spies.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "AVAILABLE_IN_PRODUCT_CHECKOUT_ONLY",
+          "runner": "Editor Rstest",
+          "standalone_framework": "NOT_PORTABLE_ACROSS_CLEAN_CLONE"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": true,
+          "proof": "Public method callable in Editor Rstest; throwing mutation spy exposes unlock-not-reached and possible stuck lock.",
+          "symbol": "src/store/ItemStore.ts::ItemStore.groupOperation"
+        },
+        "oracle": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_ONLY",
+        "product_unit_or_component_target": "src/store/ItemStore.test.ts::groupOperation mutation exception lock state",
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_WRITABLE_SCOPE",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "component",
+        "case_id": "TD-SHAPE-FONT-C01-FALLBACK",
+        "classification": "PRODUCT_READ_ONLY_TARGET_ONLY",
+        "cleanup": {
+          "contract": "Unmount render and reset singleton/module mocks.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "AVAILABLE_IN_PRODUCT_CHECKOUT_ONLY",
+          "runner": "Editor Rstest",
+          "standalone_framework": "NOT_PORTABLE_ACROSS_CLEAN_CLONE"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": true,
+          "proof": "Default component can render in Editor Rstest with mocked singleton stores and mocked FontFamily child; exact context prop is observable.",
+          "symbol": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx::FontFamilyOption"
+        },
+        "oracle": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_ONLY",
+        "product_unit_or_component_target": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.test.tsx::current-family fallback",
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_WRITABLE_SCOPE",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "component",
+        "case_id": "TD-SHAPE-FONT-C02-DECISION",
+        "classification": "PRODUCT_READ_ONLY_TARGET_ONLY",
+        "cleanup": {
+          "contract": "Unmount; clear selection, font catalogs and groupOperation spy.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "AVAILABLE_IN_PRODUCT_CHECKOUT_ONLY",
+          "runner": "Editor Rstest",
+          "standalone_framework": "NOT_PORTABLE_ACROSS_CLEAN_CLONE"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": true,
+          "proof": "Captured child callback plus controlled selected text/shape items exposes action type, family tuples and conditional weight tuples.",
+          "symbol": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx::FontFamilyOption"
+        },
+        "oracle": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_ONLY",
+        "product_unit_or_component_target": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.test.tsx::selection decision matrix",
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_WRITABLE_SCOPE",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "component",
+        "case_id": "TD-SHAPE-FONT-C03-NONATOMIC",
+        "classification": "PRODUCT_READ_ONLY_TARGET_ONLY",
+        "cleanup": {
+          "contract": "Force lock=false; restore items; reset selection/catalog/spies.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "AVAILABLE_IN_PRODUCT_CHECKOUT_ONLY",
+          "runner": "Editor Rstest",
+          "standalone_framework": "NOT_PORTABLE_ACROSS_CLEAN_CLONE"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": true,
+          "proof": "Sequential calls are observable with the second groupOperation throwing; first family mutation precedes failure and no history is reached.",
+          "symbol": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx::FontFamilyOption"
+        },
+        "oracle": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_ONLY",
+        "product_unit_or_component_target": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.test.tsx::custom-family second-operation failure",
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_WRITABLE_SCOPE",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "component",
+        "case_id": "TD-SHAPE-FONT-C04-INVALID-INPUT",
+        "classification": "BLOCKED_ORACLE_REQUIRED",
+        "cleanup": {
+          "contract": "If later authorized: reset stores, selection, locks and render.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "AVAILABLE_IN_PRODUCT_CHECKOUT_ONLY",
+          "runner": "Editor Rstest",
+          "standalone_framework": "NOT_PORTABLE_ACROSS_CLEAN_CLONE"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": false,
+          "proof": "Callback accepts string, but accepted empty/unsupported-family result is UNKNOWN; no assertion may be invented.",
+          "symbol": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx::FontFamilyOption"
+        },
+        "oracle": "NO_EXECUTABLE_ACCEPTED_ORACLE",
+        "product_unit_or_component_target": null,
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_ORACLE_REQUIRED",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "ui",
+        "case_id": "TD-SHAPE-FONT-UI01-ACCEPTED",
+        "classification": "CANDIDATE_SEMANTIC_TITLE_TEXT_PREFLIGHT_REQUIRED",
+        "cleanup": {
+          "contract": "Delete task-owned presentation and assert trash; close page context; no shared presentation mutation.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "FRAMEWORK_AVAILABLE",
+          "runner": "pytest-playwright",
+          "standalone_framework": "YES_WHEN_BLOCKERS_RESOLVED"
+        },
+        "existing_automation": {
+          "credit": false,
+          "node": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+          "noncompliance": [
+            "uses .first/.last",
+            "uses CSS-class selectors",
+            "persistence oracle is not accepted"
+          ],
+          "status": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+          "strict_xfail": true,
+          "symbol": "test_font_family_applies_to_shape_text_and_persists"
+        },
+        "locator_policy": {
+          "action": {
+            "force": false,
+            "kind": "CLICK",
+            "trial": true
+          },
+          "execution": {
+            "channel": "PLAYWRIGHT_SEMANTIC_LOCATOR_ONLY",
+            "css_selector": false,
+            "dom_evaluation": false,
+            "positional_index": false
+          },
+          "historical_inventory": {
+            "may_populate_proposal": false,
+            "node_ref": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+            "source": "EXISTING_NODE_ONLY"
+          },
+          "scope": "CURRENT_PROPOSED_LOCATOR_ONLY",
+          "selector_surfaces": [
+            {
+              "attribute": "TITLE",
+              "match": "EXACT",
+              "surface": "OPTION",
+              "value_source": "OPTION_TEXT"
+            },
+            {
+              "attribute": "VISIBLE_TEXT",
+              "match": "EXACT",
+              "surface": "OPTION",
+              "value_source": "OPTION_TEXT"
+            }
+          ],
+          "uniqueness": {
+            "count": 1,
+            "required": true
+          }
+        },
+        "manual_only": false,
+        "observability": {
+          "evidence": {
+            "role": "ABSENT",
+            "runtime_uniqueness": "UNPROVEN",
+            "test_id": "ABSENT",
+            "title_attribute": "PRESENT",
+            "visible_text": "PRESENT"
+          },
+          "exact_state_observable": false,
+          "symbol": "src/components/Editor/SideEditMenu/Options/Base/CustomSelectOption.tsx::CustomSelectOption"
+        },
+        "oracle": "CURRENT_IMPLEMENTATION_CHARACTERIZATION_ONLY",
+        "product_unit_or_component_target": null,
+        "writable_slider_autotests_target": {
+          "fixture": "editor_shape_font_family_presentation",
+          "helpers": [
+            "create_disposable_presentation",
+            "set_presentation_json",
+            "get_presentation_json",
+            "open_editor",
+            "delete_presentation",
+            "assert_presentation_moved_to_trash"
+          ],
+          "status": "NOT_IMPLEMENTABLE_LOCATOR_PREFLIGHT_REQUIRED",
+          "test": "tests/ui/test_editor_shape_font_family.py"
+        }
+      },
+      {
+        "accepted_layer": "e2e",
+        "case_id": "TD-SHAPE-FONT-E01-PERSISTENCE",
+        "classification": "BLOCKED_UNKNOWN_NOT_INFERRED",
+        "cleanup": {
+          "contract": "Future task-owned presentation DELETE plus trash assertion; restore only if task ownership cannot be proven.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "FRAMEWORK_AVAILABLE",
+          "runner": "pytest-playwright",
+          "standalone_framework": "YES_WHEN_BLOCKERS_RESOLVED"
+        },
+        "existing_automation": {
+          "credit": false,
+          "node": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+          "noncompliance": [
+            "uses .first/.last",
+            "uses CSS-class selectors",
+            "persistence oracle is not accepted"
+          ],
+          "status": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+          "strict_xfail": true,
+          "symbol": "test_font_family_applies_to_shape_text_and_persists"
+        },
+        "manual_only": false,
+        "observability": {
+          "exact_state_observable": false,
+          "proof": "Save/durable/reopen semantics and expected readback are UNKNOWN_NOT_INFERRED. Existing JSON helper is only a candidate seam, not an oracle.",
+          "symbol": "tests/ui/editor_content_helpers.py::get_presentation_json/wait_for_presentation_json"
+        },
+        "oracle": "NO_EXECUTABLE_ACCEPTED_ORACLE",
+        "product_unit_or_component_target": null,
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_PERSISTENCE_ORACLE",
+          "test": null
+        }
+      },
+      {
+        "accepted_layer": "e2e",
+        "case_id": "TD-SHAPE-FONT-E02-PPT",
+        "classification": "BLOCKED_BACKLOG_ORACLE_REQUIRED",
+        "cleanup": {
+          "contract": "Future exported file/temp profile cleanup and task-owned presentation deletion.",
+          "required": true
+        },
+        "cleanup_required": true,
+        "credit": {
+          "automation": false,
+          "product": false,
+          "runtime": false
+        },
+        "environment": {
+          "imports": "FRAMEWORK_AVAILABLE",
+          "runner": "pytest-playwright",
+          "standalone_framework": "YES_WHEN_BLOCKERS_RESOLVED"
+        },
+        "existing_automation": {
+          "adjacent_non_equivalent": "tests/ui/test_editor_selection_font_curve.py::test_unclosed_curve_has_two_dimensional_resize_and_persists",
+          "credit": false,
+          "node": null,
+          "status": "UNKNOWN_NO_EXACT_ACCEPTED_CASE_MAPPING",
+          "symbol": null
+        },
+        "manual_only": true,
+        "observability": {
+          "exact_state_observable": false,
+          "proof": "PowerPoint parity is later backlog and exact family parity oracle, PowerPoint runtime and font environment are absent from accepted scope.",
+          "symbol": null
+        },
+        "oracle": "NO_EXECUTABLE_ACCEPTED_ORACLE",
+        "product_unit_or_component_target": null,
+        "writable_slider_autotests_target": {
+          "fixture": null,
+          "helpers": [],
+          "status": "NOT_IMPLEMENTABLE_DEFERRED_POWERPOINT",
+          "test": null
+        }
+      }
+    ],
+    "metrics": {
+      "automation": {
+        "current": 3,
+        "delta": 0,
+        "total": 12
+      },
+      "oracle_provenance": {
+        "current": 103,
+        "delta": 0,
+        "total": 171
+      },
+      "product": {
+        "current": 0,
+        "delta": 0,
+        "total": 52,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "current": 5,
+        "delta": 0,
+        "total": 29
+      }
+    },
+    "recommended_minimal_implementation_wave": {
+      "blockers": [
+        {
+          "kind": "PRODUCT_TARGET_READ_ONLY",
+          "status": "ACTIVE"
+        },
+        {
+          "kind": "UI_LOCATOR_PREFLIGHT_NOT_EXECUTED",
+          "status": "ACTIVE"
+        },
+        {
+          "kind": "PERSISTENCE_ORACLE_UNKNOWN",
+          "status": "ACTIVE"
+        },
+        {
+          "kind": "POWERPOINT_BACKLOG_ORACLE_REQUIRED",
+          "status": "ACTIVE"
+        }
+      ],
+      "cases": [],
+      "collection_targets": {
+        "framework": [
+          ".venv/bin/python -m pytest tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists --collect-only -q",
+          ".venv/bin/python -m pytest --pyramid-layer ui --component editor-shapes --collect-only -q"
+        ],
+        "product_reference": [
+          "yarn test:unit -- FontFamilyOption.test.tsx",
+          "yarn test:unit -- ItemStore.test.ts"
+        ],
+        "status": "NOT_RUN"
+      },
+      "locator_policy_ref": "mappings[TD-SHAPE-FONT-UI01-ACCEPTED].locator_policy",
+      "remediation_steps": [
+        {
+          "action": "VALIDATE_STRUCTURED_LOCATOR_POLICY",
+          "order": 1,
+          "policy_ref": "mappings[TD-SHAPE-FONT-UI01-ACCEPTED].locator_policy"
+        },
+        {
+          "action": "REVIEW_EXISTING_NODE_COMPLIANCE",
+          "node_ref": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+          "order": 2,
+          "policy_ref": "mappings[TD-SHAPE-FONT-UI01-ACCEPTED].locator_policy"
+        },
+        {
+          "action": "KEEP_PERSISTENCE_ASSERTION_BLOCKED",
+          "case_ref": "TD-SHAPE-FONT-E01-PERSISTENCE",
+          "order": 3
+        }
+      ],
+      "status": "EMPTY_FAIL_CLOSED"
+    },
+    "scope": "AUTOMATION_MAPPING_FEASIBILITY_ONLY",
+    "venv_gate": {
+      "imports": [
+        "pytest",
+        "playwright"
+      ],
+      "live_runtime_executed": false,
+      "path": "/home/qa/slider/slider-autotests/.venv/bin/python",
+      "python": "3.12.10",
+      "status": "PASS"
+    }
+  },
+  "title": "Closed exact EF-SHAPE-FONT automation feasibility"
+}

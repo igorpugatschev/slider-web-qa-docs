@@ -1,0 +1,30 @@
+@startuml SM-EDITOR-IMAGE-PLACEHOLDER
+title SM-EDITOR-IMAGE-PLACEHOLDER — режимы image placeholder
+hide empty description
+skinparam shadowing false
+
+state "Пустой placeholder" as Empty
+state "Validation rejected" as Rejected
+state "Изображение заменено" as Replaced
+state "Вмещение" as Contain
+state "Обычная вставка" as Fill
+state "Save pending" as Saving
+state "Save error" as SaveError
+state "Hydrated" as Hydrated
+state "Fixture restored" as Restored
+
+[*] --> Empty
+Empty --> Rejected : TR-EDITOR-IMAGE-PLACEHOLDER-001\ntrigger: invalid/unsupported file\nguard: validation не пройдена\nhandler/store: upload/replace handler прекращает flow\nAPI: upload и save requests отсутствуют\npersistence: item не изменён\nhydration/render: placeholder остаётся пустым\noracle: validation rejection требует request ledger\nerror/race/cleanup: temporary object URL очищается
+Empty --> Replaced : TR-EDITOR-IMAGE-PLACEHOLDER-002\ntrigger: загрузка валидного изображения\nguard: выбран image placeholder\nhandler/store: useLoadImage -> imageReplace -> ItemStore.updateValue\nAPI: локальная mutation до save\npersistence: media/crop поля в ItemStore\nhydration/render: preview внутри прежней геометрии\noracle: REQ-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE-001\nerror/race/cleanup: container width/height не меняются
+Replaced --> Contain : TR-EDITOR-IMAGE-PLACEHOLDER-003\ntrigger: «Вмещение»\nguard: media доступно\nhandler/store: ImageReplace -> imageReplace(isOriginalReplace=true)\nAPI: network request не обязателен до save\npersistence: isOriginalReplace=true + crop geometry\nhydration/render: aria-pressed=true для «Вмещение»\noracle: TC-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE-001\nerror/race/cleanup: repeated click сохраняет то же состояние
+Contain --> Fill : TR-EDITOR-IMAGE-PLACEHOLDER-004\ntrigger: «Обычная вставка»\nguard: media доступно\nhandler/store: ImageReplace -> imageReplace(isOriginalReplace=false)\nAPI: network request не обязателен до save\npersistence: isOriginalReplace=false + recalculated crop\nhydration/render: fill preview и aria-pressed\noracle: TC-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE-001\nerror/race/cleanup: stale raster invalidated once
+Fill --> Contain : TR-EDITOR-IMAGE-PLACEHOLDER-005\ntrigger: возврат к «Вмещение»\nguard: та же media entity\nhandler/store: imageReplace -> invalidateRasterFile -> action register\nAPI: без duplicate upload до save\npersistence: contain geometry повторно вычислена\nhydration/render: исходный container сохранён\noracle: DEC-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE-001\nerror/race/cleanup: duplicate action должна быть idempotent по observable state
+Contain --> Saving : TR-EDITOR-IMAGE-PLACEHOLDER-006\ntrigger: save/autosave\nguard: media и mode сериализованы\nhandler/store: getSaveObj -> savePresentation\nAPI: при local media upload, затем POST /api/rest_presentation mode=set\npersistence: media + crop + isOriginalReplace\nhydration/render: UI остаётся доступен до terminal response\noracle: REQ-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE-001\nerror/race/cleanup: ordered upload before presentation save
+Saving --> SaveError : TR-EDITOR-IMAGE-PLACEHOLDER-007\ntrigger: upload/save error\nguard: request exception либо success=false\nhandler/store: savePresentation status=false\nAPI: failed upload или POST mode=set\npersistence: server read-back не доказан\nhydration/render: local preview не является PASS\noracle: TESTABILITY_GAP retry policy\nerror/race/cleanup: no implicit product retry; revoke unused local URL
+Saving --> Hydrated : TR-EDITOR-IMAGE-PLACEHOLDER-008\ntrigger: save success + reload\nguard: presentation_id известен\nhandler/store: cleanIdb -> LoadSlidesStore.fetchPresentation\nAPI: POST mode=get после mode=set\npersistence: server payload содержит media и mode\nhydration/render: тот же image, geometry и selected mode\noracle: TC-EDITOR-IMAGE-PLACEHOLDER-FIT-MODE-001\nerror/race/cleanup: bounded wait для delayed hydration
+Hydrated --> Restored : TR-EDITOR-IMAGE-PLACEHOLDER-009\ntrigger: cleanup/restore fixture\nguard: сохранён исходный payload\nhandler/store: restore original item/presentation\nAPI: POST mode=set, затем mode=get read-back\npersistence: исходное состояние восстановлено\nhydration/render: placeholder соответствует snapshot\noracle: MANUAL fixture evidence\nerror/race/cleanup: cleanup failure сообщается отдельно
+
+Rejected --> [*]
+SaveError --> [*]
+Restored --> [*]
+@enduml

@@ -1,0 +1,333 @@
+{
+  "adjacent_exclusions": [
+    {
+      "reason": "Auth lifecycle adjacency is not protected-request refresh/replay.",
+      "surface": "login/logout/verify"
+    },
+    {
+      "reason": "Different product repository and interceptor semantics cannot be inherited.",
+      "surface": "Editor GlobalRequestAPI"
+    },
+    {
+      "reason": "Existing test path is linkage evidence, not current Product oracle or credit.",
+      "surface": "tests/test_auth_refresh.py legacy mapping"
+    },
+    {
+      "reason": "Environment recovery is a separate candidate, never the default Product contract.",
+      "surface": "NEXT_PUBLIC_LOGIN env fallback"
+    }
+  ],
+  "arbitration": {
+    "credit_allowed": false,
+    "default_surface": null,
+    "exact_mapping_allowed": false,
+    "product_oracle": "UNKNOWN",
+    "product_verdict": "NOT_ISSUED",
+    "result": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED",
+    "runtime_executed": false,
+    "scenario_oracle_inheritance": false,
+    "transition_disposition": "NO_CANONICAL_ENTRY"
+  },
+  "artifact_cleanup": {
+    "durable_transfer_status": "NOT_AUTHORIZED",
+    "foreign_watcher_action": "UNTOUCHED",
+    "ignored_package_only": true,
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "DASH_AUTH_001_CURRENT_SURFACE_ARBITRATION",
+  "authority": {
+    "accepted_behavior_oracle_status": "UNKNOWN",
+    "authoritative_parent_id": "PARENT-DASHBOARD-AUTH",
+    "case_authority": "ACCEPTED_EXACT_NESTED_CASES_SOURCE_CONTRACT_ONLY",
+    "exact_case_ids": [
+      "B1-CASE-DASH-AUTH-001-01",
+      "B1-CASE-DASH-AUTH-001-02",
+      "B1-CASE-DASH-AUTH-001-03"
+    ],
+    "parent_oracle_status": "UNKNOWN",
+    "requirement_provenance": "INFERRED",
+    "scenario_id": "B1-SCN-DASH-AUTH-001",
+    "source_index_pointer": "/rows/DASH-AUTH-001/accepted_record",
+    "source_provenance": "CONFIRMED",
+    "transition_id": "DASH-AUTH-001-T01"
+  },
+  "behavior_id": "DASH-AUTH-001",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "P1 selector and /rows/DASH-AUTH-001 @ clean base",
+        "path": "docs/knowledge/baseline-renewal-source-index.json",
+        "purpose": "first real P1, exact authority and subtree hash"
+      },
+      {
+        "fragment": "P1 reconciliation projection @ clean base",
+        "path": "docs/knowledge/baseline-renewal-ledger.json",
+        "purpose": "no current-surface reconciliation and unresolved oracle"
+      },
+      {
+        "fragment": "exact DASH-AUTH-001 membership @ clean base",
+        "path": "docs/models/state-machines/state-machines.json",
+        "purpose": "canonical transition absent"
+      }
+    ],
+    "docs_basis": {
+      "accepted_record_canonicalization": "JSON.stringify(canonical(value))",
+      "clean_base_commit": "83742562a064cf2a5b9efc8bd1801ef6cc107dea",
+      "concurrent_dirty_transfer": {
+        "behavior_id": "EF-HYD-001",
+        "dirty_paths": [
+          "docs/codemap/codemap.lock",
+          "docs/codemap/codemap.json",
+          "docs/codemap/codemap.html",
+          "docs/knowledge/baseline-renewal-ledger.json",
+          "docs/knowledge/baseline-renewal-source-index.json",
+          "docs/knowledge/ef-hyd-001-current-surface-reconciliation.json",
+          "docs/knowledge/ef-hyd-001-current-surface-reconciliation.schema.json",
+          "scripts/check-qa-docs.js",
+          "scripts/ef-hyd-001-current-surface-reconciliation.js",
+          "scripts/tests/check-qa-docs.test.js",
+          "scripts/tests/ef-hyd-001-current-surface-reconciliation.test.js"
+        ],
+        "disposition": "EXCLUDED_NON_NORMATIVE_CONCURRENT_TRANSFER",
+        "source_basis_includes_concurrent_drift": false,
+        "whole_dirty_file_not_used": true
+      },
+      "exact_accepted_subtree_sha256": "55afc0427150e3bbb2d7024cc9f81df20cce7069c8405f14ee34f0a65e4d15a9",
+      "exact_pointer": "/rows/DASH-AUTH-001/accepted_record",
+      "ledger_sha256_at_clean_base": "b1269503344a1c5909e03dff71be1ed6dc8b8062bec75552eb6f1aec6a7d30f6",
+      "source_index_sha256_at_clean_base": "d1af70b71b553f33098f5f1a2e21286614176796565e96f606e053e669ee824f",
+      "state_machine_catalog_sha256_at_clean_base": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+    },
+    "fallback_reason": null,
+    "indexed_evidence": "Actual SocratiCode receipts; accepted and current Dashboard SHA exact.",
+    "qa_memory": "PASS_NO_MATCHING_ENTRIES",
+    "receipt_set_sha256": "f4e6d1537efd21ded7fd626f6ac1535db886afd0998e27e1e27a2ecda081110e",
+    "receipts": [
+      {
+        "id": "SC-DOCS-SELECTOR",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "first unresolved P1 no reconciliation excluding AI/diagrams",
+        "result": "safe10 and source-index pointers identify DASH-AUTH-001 as first P1.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DASH-SEARCH",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "query": "DASH-AUTH-001 protected request refresh one replay concurrent failed refresh",
+        "result": "axios.ts, auth/index.ts, users/index.ts pointers.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DASH-HANDLE",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "src/shared/api/axios.ts:210-272.",
+        "symbol": "handleTokenRefresh",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-DASH-RECOVER",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "src/shared/api/axios.ts:195-208.",
+        "symbol": "recoverWithEnvLogin",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-DASH-REFRESH",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "src/shared/api/auth/index.ts:31-40.",
+        "symbol": "refreshToken",
+        "tool": "codebase_symbol"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "83742562a064cf2a5b9efc8bd1801ef6cc107dea",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "DIRTY_WITH_EXCLUDED_EF_HYD_001_TRANSFER"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "7fc84eb5bd6e608979e14ad2e0e2c02cca4f2958",
+        "path": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "worktree": "CLEAN"
+      }
+    ],
+    "source_intelligence_required": true
+  },
+  "current_surface_candidates": [
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "handleTokenRefresh",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S01-BODY-401",
+      "symbol": "loggingResponseInterceptor",
+      "trigger": "HTTP response body success=false with status401"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "handleTokenRefresh",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S02-ERROR-401",
+      "symbol": "loggingErrorInterceptor",
+      "trigger": "Axios error response status401"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "handleTokenRefresh",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S03-ERROR-403",
+      "symbol": "loggingErrorInterceptor",
+      "trigger": "Axios error response status403"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_CONCURRENCY_ORACLE",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "wait token then replay own request",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S04-QUEUE-WAITER",
+      "symbol": "failedQueue",
+      "trigger": "request enters existing refresh window"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_PRODUCT_ORACLE",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "set tokens, drain queue, replay owner",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S05-REFRESH-SUCCESS",
+      "symbol": "handleTokenRefresh",
+      "trigger": "refresh response success with token bundle"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_ENV_SPECIFIC_NON_EQUIVALENT",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "one env-login fallback or redirect",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S06-NO-REFRESH-TOKEN",
+      "symbol": "recoverWithEnvLogin",
+      "trigger": "refresh token absent"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_FAILURE_ORACLE",
+      "path": "src/shared/api/axios.ts",
+      "recovery": "one env-login fallback or failAuthAndRedirect",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S07-REFRESH-REJECTED",
+      "symbol": "recoverWithEnvLogin",
+      "trigger": "refresh response failure/exception"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_ADJACENT_BOOTSTRAP_NOT_GENERIC_REPLAY",
+      "path": "src/shared/api/users/index.ts",
+      "recovery": "refresh or env-login then users/me",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-AUTH-S08-USERS-ME-BOOTSTRAP",
+      "symbol": "getUsersMe",
+      "trigger": "no access token during session bootstrap"
+    }
+  ],
+  "frozen_transition": {
+    "classification": "UNCLASSIFIED",
+    "expected_semantics": "UNKNOWN_PRODUCT_ORACLE",
+    "from_state": "AUTH_A",
+    "status": "UNKNOWN",
+    "to_state": "AUTH_B",
+    "transition_id": "DASH-AUTH-001-T01"
+  },
+  "metrics": {
+    "automation": {
+      "before": 3,
+      "current": 3,
+      "delta": 0,
+      "denominator": 12
+    },
+    "oracle_provenance": {
+      "before": 103,
+      "current": 103,
+      "delta": 0,
+      "denominator": 171
+    },
+    "product_parity": {
+      "before": 0,
+      "current": 0,
+      "delta": 0,
+      "denominator": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "before": 5,
+      "current": 5,
+      "delta": 0,
+      "denominator": 29
+    }
+  },
+  "powerpoint": {
+    "applicability": "NOT_APPLICABLE",
+    "implementation_oracle": false,
+    "mapping_allowed": false,
+    "parity": "NOT_APPLICABLE"
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "B1-CASE-DASH-AUTH-001-01",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B1-CASE-DASH-AUTH-001-02",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B1-CASE-DASH-AUTH-001-03",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    }
+  ],
+  "relocation": {
+    "package_relative_only": true,
+    "required": true
+  },
+  "selector": {
+    "excluded_scopes": [
+      "EF-AI-* (AI generation)",
+      "*DIAG*|*CHART* (backlog)",
+      "rows with accepted current_surface_oracle_reconciliation"
+    ],
+    "predecessor": "P0_SELECTION_COMPLETE",
+    "result": "SELECTED_FIRST_REAL_UNRESOLVED_P1",
+    "selection_basis": "First P1 row in accepted source-index order with unresolved oracle and no current-surface reconciliation."
+  },
+  "state_machine_catalog": {
+    "accepted_transition_inference_allowed": false,
+    "exact_membership_matches": 0,
+    "status": "NO_CANONICAL_ENTRY"
+  },
+  "surface_semantic_sha256": "03c7c0b7362c60520cc9ca7e55ae80ac0c80aeb444e6920531e030fe5dd2de05"
+}

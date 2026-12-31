@@ -1,0 +1,915 @@
+{
+  "accepted_design": {
+    "case_ids": [
+      "U01",
+      "C01",
+      "C02",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "UI01",
+      "E01",
+      "E2E-PPT"
+    ],
+    "owner_targets_by_case": {
+      "A01": [
+        "BRANCH:B06",
+        "BRANCH:B07",
+        "RULE:R05",
+        "STATE:S05"
+      ],
+      "A02": [
+        "BRANCH:B08",
+        "CHAIN_STEP:PC03",
+        "CHAIN_STEP:PC04",
+        "RISK:RK03",
+        "RULE:R06",
+        "STATE:S06"
+      ],
+      "A03": [
+        "BRANCH:B09",
+        "RISK:RK04",
+        "RULE:R07"
+      ],
+      "A04": [
+        "BRANCH:B10",
+        "CHAIN_STEP:PC05",
+        "RULE:R08",
+        "STATE:S07"
+      ],
+      "C01": [
+        "BRANCH:B03",
+        "RISK:RK01",
+        "RULE:R02",
+        "STATE:S03"
+      ],
+      "C02": [
+        "BRANCH:B04",
+        "BRANCH:B05",
+        "CHAIN_STEP:PC02",
+        "RISK:RK02",
+        "RULE:R03",
+        "RULE:R04",
+        "STATE:S04"
+      ],
+      "C03": [
+        "BRANCH:B13",
+        "BRANCH:B14",
+        "RISK:RK08",
+        "RULE:R11",
+        "STATE:S11",
+        "STATE:S12"
+      ],
+      "C04": [
+        "BRANCH:B15",
+        "CHAIN_STEP:PC06",
+        "RISK:RK09",
+        "RULE:R12",
+        "STATE:S13",
+        "STATE:S14",
+        "STATE:S15"
+      ],
+      "C05": [
+        "BRANCH:B16",
+        "BRANCH:B17",
+        "RISK:RK10",
+        "RULE:R13",
+        "STATE:S08"
+      ],
+      "C06": [
+        "BRANCH:B11",
+        "BRANCH:B12",
+        "CHAIN_STEP:PC07",
+        "RISK:RK05",
+        "RULE:R09",
+        "STATE:S09"
+      ],
+      "E01": [
+        "CHAIN_STEP:PC08",
+        "RISK:RK06",
+        "RISK:RK07",
+        "RULE:R10",
+        "STATE:S10"
+      ],
+      "E2E-PPT": [],
+      "U01": [
+        "BRANCH:B01",
+        "BRANCH:B02",
+        "CHAIN_STEP:PC01",
+        "RULE:R01",
+        "STATE:S01",
+        "STATE:S02"
+      ],
+      "UI01": []
+    },
+    "path": "docs/knowledge/ef-shape-font-persistence-001-test-design-reconciliation.json",
+    "role": "SOLE_ACCEPTED_CASE_AND_OWNER_BASIS",
+    "semantic_owner_contract_sha256": "6b101e340d94a1846f6f90827e32ac27350d036411f2dcdb8eac936b3a80eaf9",
+    "sha256": "3a32ef9f7190f2b9ba237356a4add0bcdf64c467a1f5dd7a40f88b06b9b8ef89"
+  },
+  "artifact_cleanup": {
+    "index_updates": false,
+    "lifecycle": "ignored immutable until independent review",
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "IGNORED_IMMUTABLE_AUTOMATION_MAPPING_FEASIBILITY",
+  "basis": {
+    "autotests": {
+      "clean": true,
+      "commit": "88ceaee648d3a6bcece89477249e240d9c89183e",
+      "indexed_role": "GREEN_ACTIVE_WATCHER_EXACT_POINTERS_CONFIRMED",
+      "root": "/home/qa/slider/slider-autotests",
+      "root_resolution": "scripts/resolve-slider-autotests-path.sh"
+    },
+    "context7": {
+      "decision": "SKIP",
+      "reason": "project-specific local endpoint, fixtures, and locator evidence; no external library API ambiguity"
+    },
+    "direct_exact_reads": {
+      "autotests": 3,
+      "docs": 1,
+      "editor": 2,
+      "flask": 2,
+      "max_per_repo": 3
+    },
+    "docs": {
+      "clean": true,
+      "commit": "39bb24323f4fea1784fe0731cdd8f8ed97d38002",
+      "indexed_role": "USER_CONFIRMED_CLEAN_INDEXED_BASIS",
+      "root": "/home/qa/slider/slider-qa-docs"
+    },
+    "editor": {
+      "access": "READ_ONLY",
+      "clean": true,
+      "commit": "f52d09198fdd4144d3efb086554f0119638e927d",
+      "indexed_role": "GREEN_ACTIVE_WATCHER_EXACT_POINTERS_CONFIRMED",
+      "root": "/Volumes/SliderCS/slider/slider-web-editor"
+    },
+    "fallback": {
+      "reason": "NOT_REQUIRED_AFTER_POINTERS",
+      "used": false
+    },
+    "flask": {
+      "access": "READ_ONLY",
+      "clean": true,
+      "commit": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+      "indexed_role": "GREEN_ACTIVE_WATCHER_EXACT_POINTERS_CONFIRMED",
+      "root": "/Volumes/SliderCS/slider/flask-slider-webeditor"
+    },
+    "qa_memory": {
+      "decision": "SKIP",
+      "reason": "task-specific mapping; no task-neutral process lesson required"
+    },
+    "socraticode_receipts": [
+      {
+        "chunks": 3212,
+        "collection": "codebase_b9872ca5c589",
+        "id": "CTX-DOCS-STATUS",
+        "indexed_sha_field": "NOT_EMITTED_BY_TOOL",
+        "last_operation": "Incremental update completed; 2 files; 41 chunks",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "receipt_sha256": "04ed8d70fa239e187316333720305387c4b5f47e479ad08ea3159cb561ae700c",
+        "status": "green",
+        "tool": "mcp__socraticode__codebase_status",
+        "watcher": "active"
+      },
+      {
+        "chunks": 3785,
+        "collection": "codebase_902480765720",
+        "id": "CTX-AUTOTESTS-STATUS",
+        "indexed_sha_field": "NOT_EMITTED_BY_TOOL",
+        "project": "/home/qa/slider/slider-autotests",
+        "receipt_sha256": "b09cca73520b0af6900f0e61927b580168973361f52f9e32909ed8195b1fec32",
+        "status": "green",
+        "tool": "mcp__socraticode__codebase_status",
+        "watcher": "active"
+      },
+      {
+        "chunks": 7289,
+        "collection": "codebase_d30da031ce0a",
+        "id": "CTX-EDITOR-STATUS",
+        "indexed_sha_field": "NOT_EMITTED_BY_TOOL",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "receipt_sha256": "c8ab31ab13af45abf202a37d125cefec371a025959de2c3e1920bc61132c634c",
+        "status": "green",
+        "tool": "mcp__socraticode__codebase_status",
+        "watcher": "active"
+      },
+      {
+        "chunks": 11587,
+        "collection": "codebase_f6b11dc246e6",
+        "id": "CTX-FLASK-STATUS",
+        "indexed_sha_field": "NOT_EMITTED_BY_TOOL",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "receipt_sha256": "4981d0606c2d9c4f65baea5ec60889dda8fce2101973355b9ad5865a742b3b42",
+        "status": "green",
+        "tool": "mcp__socraticode__codebase_status",
+        "watcher": "active"
+      },
+      {
+        "id": "CTX-DESIGN-SEARCH",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "EF-SHAPE-FONT-PERSISTENCE-001 accepted test design 14 cases semantic owner contract persistence chain blockers",
+        "receipt_sha256": "29f3a47148d8428815c90431b04877804fffa72ad11cba1791fa7a257b4e91cd",
+        "result": "docs/knowledge/ef-shape-font-persistence-001-test-design-reconciliation.json",
+        "tool": "mcp__socraticode__codebase_search"
+      },
+      {
+        "id": "CTX-AUTOTESTS-SEARCH",
+        "project": "/home/qa/slider/slider-autotests",
+        "query": "font family shape text persistence exact node and reusable presentation helpers",
+        "receipt_sha256": "848b8a1a8781480b98b1ffc4a6fc5544b6d1ce529c8a373dccce07f7c8d6419d",
+        "result": "noncompliant UI node plus editor_content_helpers create/get/set/delete",
+        "tool": "mcp__socraticode__codebase_search"
+      },
+      {
+        "id": "CTX-EDITOR-SYMBOL",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "CustomSelectOption",
+        "receipt_sha256": "b75062895dfdf6f147847432a2628b13993e0ed21c95f15933b779df56948b54",
+        "result": "src/components/Editor/SideEditMenu/Options/Base/CustomSelectOption.tsx:159",
+        "tool": "mcp__socraticode__codebase_symbols"
+      },
+      {
+        "id": "CTX-FLASK-SEARCH",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "RestPresentation response_user set get validation auth api_rest",
+        "receipt_sha256": "0887c1b457df9dc3e5bdb2298d4c3d78365271939a2e8f92581c624fed2629db",
+        "result": "route/api/route.py:1721-1757; import_data/functions/include_func.py:4046-4145",
+        "tool": "mcp__socraticode__codebase_search"
+      }
+    ]
+  },
+  "behavior_id": "EF-SHAPE-FONT-PERSISTENCE-001",
+  "blocked_boundaries": {
+    "cache_freshness": "UNKNOWN_NOT_INFERRED",
+    "cache_invalidation_fallback": "UNKNOWN_NOT_INFERRED",
+    "explicit_save_trigger": "UNKNOWN_NOT_INFERRED",
+    "hydration_source_identity": "UNKNOWN_NOT_INFERRED",
+    "powerpoint": "ORACLE_REQUIRED_BACKLOG",
+    "reopen": "BLOCKED_PREREQUISITES",
+    "retry_policy_and_attempts": "UNKNOWN_NOT_INFERRED"
+  },
+  "case_mappings": [
+    {
+      "auth": "NOT_APPLICABLE_TO_PURE_UNIT",
+      "blockers": [
+        "PRODUCT_REPOSITORY_READ_ONLY",
+        "NO_CALLABLE_TYPESCRIPT_UNIT_HARNESS_IN_SLIDER_AUTOTESTS"
+      ],
+      "classification": "READ_ONLY_PRODUCT_TEST_SEAM",
+      "cleanup": "discard isolated store",
+      "credit": false,
+      "data": "isolated eligible/missing/non-textable/temporary items",
+      "existing_nodes": [],
+      "id": "U01",
+      "layer": "unit",
+      "observability": "pure ItemStore mutation is observable only in a product unit harness; Python framework cannot import the TypeScript store",
+      "oracle": "accepted in-memory mutation/no-op contract only; persistence forbidden",
+      "owner_targets": [
+        "BRANCH:B01",
+        "BRANCH:B02",
+        "CHAIN_STEP:PC01",
+        "RULE:R01",
+        "STATE:S01",
+        "STATE:S02"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": false,
+          "path": "src/stores/ItemStore.ts",
+          "repo": "slider-web-editor",
+          "symbol": "updateFont"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "NOT_APPLICABLE_TO_ISOLATED_COMPONENT",
+      "blockers": [
+        "UNKNOWN_EXPLICIT_SAVE_TRIGGER"
+      ],
+      "classification": "BLOCKED_UNKNOWN_TRIGGER",
+      "cleanup": "discard component state",
+      "credit": false,
+      "data": "eligible shape and family",
+      "existing_nodes": [],
+      "id": "C01",
+      "layer": "component",
+      "observability": "current callback reaches grouped in-memory mutation; an explicit save trigger is not evidenced",
+      "oracle": "SAVE_NOT_INVOKED_UNKNOWN; no auto-save inference",
+      "owner_targets": [
+        "BRANCH:B03",
+        "RISK:RK01",
+        "RULE:R02",
+        "STATE:S03"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": false,
+          "path": "src/components/Editor/SideEditMenu/Options/FontFamilyOption.tsx",
+          "repo": "slider-web-editor",
+          "symbol": "FontFamilyOption callback"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "mocked component identity",
+      "blockers": [
+        "NO_WRITABLE_COMPONENT_HARNESS",
+        "PRODUCT_REPOSITORY_READ_ONLY"
+      ],
+      "classification": "READ_ONLY_PRODUCT_COMPONENT_SEAM",
+      "cleanup": "reset mocked IDB and component state",
+      "credit": false,
+      "data": "normal and preview states",
+      "existing_nodes": [],
+      "id": "C02",
+      "layer": "component",
+      "observability": "payload/preview/result branches require the product component harness; API-only observation would duplicate A04 and lose preview branch ownership",
+      "oracle": "accepted payload/preview/result contract; failure never proves persistence",
+      "owner_targets": [
+        "BRANCH:B04",
+        "BRANCH:B05",
+        "CHAIN_STEP:PC02",
+        "RISK:RK02",
+        "RULE:R03",
+        "RULE:R04",
+        "STATE:S04"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": false,
+          "path": "src/stores/EditorStore.ts",
+          "repo": "slider-web-editor",
+          "symbol": "savePresentation/set payload path"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "api_client + auth_token; missing-auth rows omit Authorization",
+      "blockers": [],
+      "classification": "IMPLEMENTABLE_WRITABLE_API",
+      "cleanup": "finally delete_presentation and assert active absence/trash presence; known soft-delete residue remains in Trash",
+      "credit": false,
+      "data": "accepted PW01-PW04; valid row uses create_disposable_presentation",
+      "existing_nodes": [],
+      "id": "A01",
+      "layer": "api",
+      "observability": "HTTP status plus legacy response success/error and no mutation on rejected rows; valid row uses task-owned disposable identity",
+      "oracle": "accepted R05/B06/B07/S05 source contract; source-feasible is not runtime proof",
+      "owner_targets": [
+        "BRANCH:B06",
+        "BRANCH:B07",
+        "RULE:R05",
+        "STATE:S05"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": true,
+          "path": "route/api/route.py",
+          "repo": "flask-slider-webeditor",
+          "symbol": "api_rest_presentation"
+        },
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": true,
+          "path": "import_data/functions/include_func.py",
+          "repo": "flask-slider-webeditor",
+          "symbol": "RestPresentation_view.response_user"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": [
+        {
+          "domain_marker": "editor-shapes",
+          "layer_marker": "api",
+          "lifecycle": "stage_delta",
+          "node": "test_rest_presentation_set_validation_pairwise",
+          "path": "tests/test_editor_shape_font_persistence.py",
+          "repo": "slider-autotests"
+        }
+      ]
+    },
+    {
+      "auth": "auth_token available",
+      "blockers": [
+        "NO_TRANSACTIONAL_MYSQL_FIXTURE_FOR_MUTATION",
+        "DB_CLIENT_IS_READ_ONLY"
+      ],
+      "classification": "BLOCKED_NO_TRANSACTIONAL_MYSQL_SEAM",
+      "cleanup": "requires rollback-capable MySQL fixture or bounded soft delete",
+      "credit": false,
+      "data": "task-owned existing presentation",
+      "existing_nodes": [],
+      "id": "A02",
+      "layer": "api",
+      "observability": "public SET/GET cannot prove the exact MySQL row version increment independently of response/readback",
+      "oracle": "accepted primary MySQL commit/version contract",
+      "owner_targets": [
+        "BRANCH:B08",
+        "CHAIN_STEP:PC03",
+        "CHAIN_STEP:PC04",
+        "RISK:RK03",
+        "RULE:R06",
+        "STATE:S06"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": false,
+          "path": "import_data/functions/include_func.py",
+          "repo": "flask-slider-webeditor",
+          "symbol": "RestPresentation_view.set_mode"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "auth_token available",
+      "blockers": [
+        "NO_MONGO_FAULT_INJECTION_SEAM",
+        "NO_TRANSACTIONAL_MYSQL_FIXTURE_FOR_MUTATION"
+      ],
+      "classification": "BLOCKED_NO_MONGO_FAULT_INJECTION",
+      "cleanup": "requires MySQL rollback and Mongo fault injector reset",
+      "credit": false,
+      "data": "task-owned existing presentation",
+      "existing_nodes": [],
+      "id": "A03",
+      "layer": "api",
+      "observability": "external HTTP cannot deterministically force Mongo success/exception while independently checking primary MySQL outcome",
+      "oracle": "accepted MySQL-primary/Mongo-best-effort partial semantics",
+      "owner_targets": [
+        "BRANCH:B09",
+        "RISK:RK04",
+        "RULE:R07"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": false,
+          "path": "libs/mongodb/presentation_version.py",
+          "repo": "flask-slider-webeditor",
+          "symbol": "PresentationVersionService"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "api_client + auth_token; denied row uses missing Authorization",
+      "blockers": [],
+      "classification": "IMPLEMENTABLE_WRITABLE_API",
+      "cleanup": "finally delete_presentation and assert active absence/trash presence; known soft-delete residue remains in Trash",
+      "credit": false,
+      "data": "task-owned disposable presentation with distinctive fontFamily token",
+      "existing_nodes": [],
+      "id": "A04",
+      "layer": "api",
+      "observability": "successful SET response must precede independent authorized GET of same id; denied/missing rows never establish readback",
+      "oracle": "accepted R08/B10/S07/PC05 contract; HTTP sequence is source-feasible, runtime NOT_RUN",
+      "owner_targets": [
+        "BRANCH:B10",
+        "CHAIN_STEP:PC05",
+        "RULE:R08",
+        "STATE:S07"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": true,
+          "path": "route/api/route.py",
+          "repo": "flask-slider-webeditor",
+          "symbol": "api_rest_presentation"
+        },
+        {
+          "access": "WRITABLE_FRAMEWORK",
+          "callable_from_framework": true,
+          "path": "tests/ui/editor_content_helpers.py",
+          "repo": "slider-autotests",
+          "symbol": "create_disposable_presentation/get_presentation_json/set_presentation_json/delete_presentation"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": [
+        {
+          "domain_marker": "editor-shapes",
+          "layer_marker": "api",
+          "lifecycle": "stage_delta",
+          "node": "test_rest_presentation_get_after_successful_set",
+          "path": "tests/test_editor_shape_font_persistence.py",
+          "repo": "slider-autotests"
+        }
+      ]
+    },
+    {
+      "auth": "component identity",
+      "blockers": [
+        "UNKNOWN_RETRY_POLICY",
+        "UNKNOWN_ATTEMPT_COUNT"
+      ],
+      "classification": "BLOCKED_UNKNOWN_RETRY_POLICY",
+      "cleanup": "reset failure stub and state",
+      "credit": false,
+      "data": "SET failure",
+      "existing_nodes": [],
+      "id": "C03",
+      "layer": "component",
+      "observability": "no exact retryability classification or attempt-count telemetry contract",
+      "oracle": "retryable/nonretryable and attempts stay UNKNOWN_NOT_INFERRED",
+      "owner_targets": [
+        "BRANCH:B13",
+        "BRANCH:B14",
+        "RISK:RK08",
+        "RULE:R11",
+        "STATE:S11",
+        "STATE:S12"
+      ],
+      "product_seams": [],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "component identity",
+      "blockers": [
+        "UNKNOWN_CACHE_FRESHNESS_ALGORITHM",
+        "NO_FRESHNESS_TELEMETRY"
+      ],
+      "classification": "BLOCKED_UNKNOWN_CACHE_FRESHNESS",
+      "cleanup": "discard isolated IDB fixture",
+      "credit": false,
+      "data": "isolated cache variants",
+      "existing_nodes": [],
+      "id": "C04",
+      "layer": "component",
+      "observability": "fresh/stale/unknown IDB cannot be selected without freshness telemetry",
+      "oracle": "unknown remains UNKNOWN; IDB is not a default",
+      "owner_targets": [
+        "BRANCH:B15",
+        "CHAIN_STEP:PC06",
+        "RISK:RK09",
+        "RULE:R12",
+        "STATE:S13",
+        "STATE:S14",
+        "STATE:S15"
+      ],
+      "product_seams": [],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "component identity",
+      "blockers": [
+        "UNKNOWN_INVALIDATION_POLICY",
+        "UNKNOWN_FALLBACK_POLICY"
+      ],
+      "classification": "BLOCKED_UNKNOWN_INVALIDATION_FALLBACK",
+      "cleanup": "restore isolated cache",
+      "credit": false,
+      "data": "isolated cache states",
+      "existing_nodes": [],
+      "id": "C05",
+      "layer": "component",
+      "observability": "no accepted invalidation/fallback decision contract",
+      "oracle": "no backend/IDB/version default may be asserted",
+      "owner_targets": [
+        "BRANCH:B16",
+        "BRANCH:B17",
+        "RISK:RK10",
+        "RULE:R13",
+        "STATE:S08"
+      ],
+      "product_seams": [],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "component identity",
+      "blockers": [
+        "NO_SELECTABLE_HYDRATION_SOURCE_SEAM",
+        "NO_SOURCE_IDENTITY_TELEMETRY"
+      ],
+      "classification": "BLOCKED_NO_SELECTABLE_HYDRATION_SOURCE_SEAM",
+      "cleanup": "dispose hydrated stores",
+      "credit": false,
+      "data": "same item id/family across candidate sources",
+      "existing_nodes": [],
+      "id": "C06",
+      "layer": "component",
+      "observability": "framework has no deterministic source selector or telemetry that identifies backend/version/IDB before hydration",
+      "oracle": "preserve identity/family for the evidenced selected source only; no source default",
+      "owner_targets": [
+        "BRANCH:B11",
+        "BRANCH:B12",
+        "CHAIN_STEP:PC07",
+        "RISK:RK05",
+        "RULE:R09",
+        "STATE:S09"
+      ],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": false,
+          "path": "src/stores/EditorStore.ts",
+          "repo": "slider-web-editor",
+          "symbol": "presentation hydration/source selection"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "authed_page exists",
+      "blockers": [
+        "SETTINGS_ENTRY_LOCATOR_NOT_PROVEN",
+        "RUNTIME_UNIQUENESS_NOT_PROVEN",
+        "EXISTING_NODE_USES_FORBIDDEN_LOCATORS"
+      ],
+      "classification": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+      "cleanup": "discard unsaved task-owned change or delete disposable fixture",
+      "credit": false,
+      "data": "task-owned presentation and alternative family",
+      "existing_nodes": [
+        {
+          "lifecycle": "known_issues_strict_xfail",
+          "node": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+          "relation": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+          "violations": [
+            "CSS_CLASS_SELECTOR",
+            "POSITIONAL_FIRST",
+            "POSITIONAL_LAST",
+            "PERSISTENCE_ORACLE_NOT_ACCEPTED_FOR_UI01"
+          ]
+        }
+      ],
+      "id": "UI01",
+      "layer": "ui",
+      "observability": "current-value and option spans expose exact title plus visible text, but the settings entry and runtime uniqueness are not semantically proven",
+      "oracle": "visible in-memory family only; persistence/reopen forbidden",
+      "owner_targets": [],
+      "product_seams": [
+        {
+          "access": "READ_ONLY",
+          "callable_from_framework": true,
+          "path": "src/components/Editor/SideEditMenu/Options/Base/CustomSelectOption.tsx",
+          "repo": "slider-web-editor",
+          "symbol": "CustomSelectOption/ListVariants"
+        }
+      ],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "authed_page + auth_token exist",
+      "blockers": [
+        "UNKNOWN_EXPLICIT_SAVE_TRIGGER",
+        "NO_SOURCE_IDENTITY_TELEMETRY",
+        "LOCATOR_POLICY_NONCOMPLIANCE"
+      ],
+      "classification": "RELEVANT_NONCOMPLIANT_AND_BLOCKED",
+      "cleanup": "soft-delete helper exists; accepted restore/full cleanup authority remains unresolved",
+      "credit": false,
+      "data": "task-owned disposable presentation",
+      "existing_nodes": [
+        {
+          "lifecycle": "known_issues_strict_xfail",
+          "node": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+          "relation": "RELEVANT_NONCOMPLIANT_NO_CREDIT",
+          "violations": [
+            "CSS_CLASS_SELECTOR",
+            "POSITIONAL_FIRST",
+            "POSITIONAL_LAST",
+            "EXPLICIT_SAVE_TRIGGER_NOT_PROVEN",
+            "SOURCE_IDENTITY_TELEMETRY_NOT_PROVEN"
+          ]
+        }
+      ],
+      "id": "E01",
+      "layer": "e2e",
+      "observability": "existing node polls GET and reloads but does not prove accepted explicit save trigger or selected hydration source identity",
+      "oracle": "same family after independent reopen only after exact trigger and source identity prerequisites",
+      "owner_targets": [
+        "CHAIN_STEP:PC08",
+        "RISK:RK06",
+        "RISK:RK07",
+        "RULE:R10",
+        "STATE:S10"
+      ],
+      "product_seams": [],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    },
+    {
+      "auth": "NOT_APPLICABLE_UNTIL_ORACLE",
+      "blockers": [
+        "ORACLE_REQUIRED",
+        "POWERPOINT_BACKLOG"
+      ],
+      "classification": "BLOCKED_SEPARATE_ORACLE",
+      "cleanup": "none",
+      "credit": false,
+      "data": "not designed here",
+      "existing_nodes": [],
+      "id": "E2E-PPT",
+      "layer": "e2e",
+      "observability": "PowerPoint parity is outside the web persistence oracle",
+      "oracle": "ORACLE_REQUIRED; no inheritance from web persistence",
+      "owner_targets": [],
+      "product_seams": [],
+      "product_verdict": "NOT_ISSUED",
+      "runtime": "NOT_RUN",
+      "writable_targets": []
+    }
+  ],
+  "existing_coverage": {
+    "automation_credit": false,
+    "exact_automated_nodes": [],
+    "relevant_noncompliant_nodes": [
+      "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists"
+    ]
+  },
+  "framework": {
+    "auth": {
+      "fixture": "auth_token",
+      "login_endpoint": "/api/v1/auth/login",
+      "model": "models.auth.AuthSuccessResponse",
+      "source": "conftest.py",
+      "token": "RedactedSecret"
+    },
+    "cleanup": {
+      "delete": "tests/ui/editor_content_helpers.py::delete_presentation",
+      "limitation": "SOFT_DELETE_RESIDUE_IN_TRASH",
+      "proof": "assert active absence and exact Trash presence"
+    },
+    "collection": {
+      "command": ".venv/bin/python -m pytest --collect-only -q tests/test_editor_shape_font_persistence.py",
+      "status": "NOT_RUN_BY_SCOPE"
+    },
+    "data": {
+      "create": "tests/ui/editor_content_helpers.py::create_disposable_presentation",
+      "identity": "authenticated task-owned presentation id"
+    },
+    "endpoint": {
+      "method": "POST",
+      "modes": [
+        "set",
+        "get"
+      ],
+      "path": "/api/rest_presentation",
+      "pydantic_policy": "EXISTING_LEGACY_ENDPOINT_NARROW_JSON_ASSERTIONS; DO_NOT_INVENT_UNPROVEN_BROAD_MODEL"
+    },
+    "environment": {
+      "runtime_executed": false,
+      "target": "https://staging.example.internal"
+    },
+    "http": {
+      "client": "clients.api_client.APIClient",
+      "fixture": "api_client",
+      "transport": "HTTPX"
+    },
+    "venv": {
+      "path": "/home/qa/slider/slider-autotests/.venv/bin/python",
+      "status": "PASS",
+      "version": "3.12.10"
+    }
+  },
+  "frozen_metrics": {
+    "automation": {
+      "current": 3,
+      "delta": 0,
+      "total": 12
+    },
+    "oracle": {
+      "current": 103,
+      "delta": 0,
+      "total": 171
+    },
+    "product": {
+      "current": 0,
+      "delta": 0,
+      "total": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "current": 5,
+      "delta": 0,
+      "total": 29
+    }
+  },
+  "recommended_wave": {
+    "cases": [
+      "A01",
+      "A04"
+    ],
+    "credit": false,
+    "implementation_performed": false,
+    "rationale": "only these cases have a writable HTTP seam, accepted oracle, authenticated task-owned identity, and bounded cleanup contract; all other cases retain explicit blockers",
+    "runtime_executed": false,
+    "status": "IMPLEMENTABLE_SOURCE_FEASIBLE_RUNTIME_NOT_RUN",
+    "target_file": "tests/test_editor_shape_font_persistence.py"
+  },
+  "scope": {
+    "credit": false,
+    "implementation": false,
+    "index_mutation": false,
+    "live": false,
+    "product_edits": false,
+    "product_verdict": "NOT_ISSUED",
+    "runtime": false,
+    "tracked_edits": false
+  },
+  "status": "READY_FOR_INDEPENDENT_REVIEW",
+  "ui_locator_policy": {
+    "allowed": [
+      "EXACT_TITLE",
+      "VISIBLE_TEXT",
+      "UNIQUENESS_COUNT_ONE",
+      "CLICK_TRIAL_TRUE"
+    ],
+    "forbidden": [
+      "FIRST",
+      "LAST",
+      "NTH",
+      "FORCE",
+      "CSS_CLASS",
+      "DOM_BYPASS"
+    ],
+    "historical_inventory_isolation": {
+      "may_populate_proposal": false,
+      "node": "tests/ui/test_editor_selection_font_curve.py::test_font_family_applies_to_shape_text_and_persists",
+      "violations": [
+        "CSS_CLASS_SELECTOR",
+        "POSITIONAL_FIRST",
+        "POSITIONAL_LAST"
+      ]
+    },
+    "missing": [
+      "SETTINGS_ENTRY_SEMANTIC_LOCATOR",
+      "RUNTIME_UNIQUENESS_PROOF"
+    ],
+    "proposal_scope": "CURRENT_PROPOSED_LOCATOR_ONLY",
+    "selectors": [
+      {
+        "action": {
+          "channel": "PLAYWRIGHT_SEMANTIC_LOCATOR",
+          "click_trial": true,
+          "force": false
+        },
+        "css_selector": false,
+        "dom_evaluation": false,
+        "expected_count": 1,
+        "positional_index": false,
+        "surface": "CURRENT_VALUE_TRIGGER_TEXT",
+        "title_source": "optionTextLabel",
+        "uniqueness_required": true,
+        "visible_text_source": "optionTextLabel"
+      },
+      {
+        "action": {
+          "channel": "PLAYWRIGHT_SEMANTIC_LOCATOR",
+          "click_trial": true,
+          "force": false
+        },
+        "css_selector": false,
+        "dom_evaluation": false,
+        "expected_count": 1,
+        "positional_index": false,
+        "surface": "OPTION_TEXT",
+        "title_source": "variant.text",
+        "uniqueness_required": true,
+        "visible_text_source": "variant.text"
+      }
+    ],
+    "status": "BLOCKED_INCOMPLETE_ENTRY_AND_UNIQUENESS"
+  }
+}

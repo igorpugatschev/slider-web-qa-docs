@@ -1,0 +1,1804 @@
+{
+  "$id": "safe4-transition-reconciliation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_transition": {
+          "const": 4,
+          "type": "number"
+        },
+        "excluded": {
+          "const": 43,
+          "type": "number"
+        },
+        "prior_unclassified": {
+          "const": 47,
+          "type": "number"
+        }
+      },
+      "required": [
+        "accepted_transition",
+        "excluded",
+        "prior_unclassified"
+      ],
+      "type": "object"
+    },
+    "excluded_partitions": {
+      "additionalProperties": false,
+      "properties": {
+        "EXACT_ACTION_WITHOUT_ACCEPTED_STATE_OR_SOURCE_CLOSURE": {
+          "items": false,
+          "maxItems": 13,
+          "minItems": 13,
+          "prefixItems": [
+            {
+              "const": "DASH-AUTH-001",
+              "type": "string"
+            },
+            {
+              "const": "DASH-AUTH-002",
+              "type": "string"
+            },
+            {
+              "const": "DASH-AUTH-003",
+              "type": "string"
+            },
+            {
+              "const": "DASH-ENV-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-AUTH-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-AUTH-002",
+              "type": "string"
+            },
+            {
+              "const": "EF-AUTH-004",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-001",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-002",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-003",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-004",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-005",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-006",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "GENERIC_ID_TO_OPERATION_MAPPING_UNRESOLVED": {
+          "items": false,
+          "maxItems": 20,
+          "minItems": 20,
+          "prefixItems": [
+            {
+              "const": "DASH-LIC-001",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-001",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-002",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-003",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-004",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-005",
+              "type": "string"
+            },
+            {
+              "const": "DASH-TPL-006",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-001",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-002",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-003",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-004",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-005",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-API-006",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-ENV-001",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-001",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-002",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-003",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-004",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-IMP-005",
+              "type": "string"
+            },
+            {
+              "const": "PPTX-MEDIA-001",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "SAFE10_SOURCE_EXCLUSION": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "EF-AI-004",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "SPECIAL_PPTX_OLE_ORACLE_AND_CLEANUP_GAP": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "PPTX-IMP-006",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "SUBSTANTIVE_CANDIDATE_PUBLIC_ACTION_UNRESOLVED": {
+          "items": false,
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "const": "EF-ERR-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-EXP-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-HYD-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-LIB-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-PRES-001",
+              "type": "string"
+            },
+            {
+              "const": "EF-TR-001",
+              "type": "string"
+            },
+            {
+              "const": "LAND-BASE-008",
+              "type": "string"
+            },
+            {
+              "const": "WEB-V2-001",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "EXACT_ACTION_WITHOUT_ACCEPTED_STATE_OR_SOURCE_CLOSURE",
+        "GENERIC_ID_TO_OPERATION_MAPPING_UNRESOLVED",
+        "SAFE10_SOURCE_EXCLUSION",
+        "SPECIAL_PPTX_OLE_ORACLE_AND_CLEANUP_GAP",
+        "SUBSTANTIVE_CANDIDATE_PUBLIC_ACTION_UNRESOLVED"
+      ],
+      "type": "object"
+    },
+    "membership": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "const": "EF-GROUP-FONT-PANEL-001",
+          "type": "string"
+        },
+        {
+          "const": "EF-GROUP-FONT-HISTORY-001",
+          "type": "string"
+        },
+        {
+          "const": "EF-SHAPE-FONT-PERSISTENCE-001",
+          "type": "string"
+        },
+        {
+          "const": "EF-LIB-FOLDER-NAME-LIMIT-001",
+          "type": "string"
+        }
+      ],
+      "type": "array"
+    },
+    "metrics_after": {
+      "additionalProperties": false,
+      "properties": {
+        "P0": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 38,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 30,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P1": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 124,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 90,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P2": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 7,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 6,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P3": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 2,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 2,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "inventory_classification": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 171,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 128,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "unclassified": {
+          "const": 43,
+          "type": "number"
+        }
+      },
+      "required": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "inventory_classification",
+        "unclassified"
+      ],
+      "type": "object"
+    },
+    "metrics_before": {
+      "additionalProperties": false,
+      "properties": {
+        "P0": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 38,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 30,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P1": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 124,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 86,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P2": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 7,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 6,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "P3": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 2,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 2,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "inventory_classification": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "const": 171,
+              "type": "number"
+            },
+            "numerator": {
+              "const": 124,
+              "type": "number"
+            }
+          },
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "type": "object"
+        },
+        "unclassified": {
+          "const": 47,
+          "type": "number"
+        }
+      },
+      "required": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "inventory_classification",
+        "unclassified"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "docs_commit_before_transfer": {
+          "const": "8c8751b5979e81614518bb51df2e7db63995ea36",
+          "type": "string"
+        },
+        "editor_commit": {
+          "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+          "type": "string"
+        },
+        "reviewed_adversarial_results": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe4-transition-reconciliation/adversarial-results.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "f706d3fa7701938cff28f8c16915cedc8a4eb07279516183c3fa05150964cd6a",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_manifest": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe4-transition-reconciliation/manifest.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "842df0e6f338e3b55834d455fd456f4047bf1a09f18b22890c7ad081547547ef",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_package": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe4-transition-reconciliation/package.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "d50e03bd323c87fe3c36499fd3c25880947ae7011a2510925c1864514dbda8cf",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "reviewed_schema": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "CodexCLI/.reports/baseline-renewal/current-cycle-2026-08-13/safe4-transition-reconciliation/package.schema.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "b153d432f50fbdeded5ca79645a2189d73f82862b78b911a32d12cf9184dfe4c",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "source_inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "docs/knowledge/accepted43-transition-reconciliation.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/accepted43-transition-reconciliation.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "80ed0dd5a38e98bac13dc9baa6c28e83bbb89439c37842c6276c034f1dd78969",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/baseline-renewal-ledger.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-ledger.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "90d789699e77b95787204fed7b00dbf391acd59b229c695ec863edc36ed28728",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/baseline-renewal-source-index.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-source-index.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "94fad8da96a50b61f572d9bc4c6211dc23f0830d177f67b976ef0e4815529eb6",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/product-requirement-acceptance.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/product-requirement-acceptance.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "82c68f37bd9bf59153c69d9a204295f0658bfc12b74f5f8acaec2529fb80bad1",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/requirements.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/requirements.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "6de9d73bbd8cff3df7aadcefef3f150004e52e2460d7ce21560beee3b446f391",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/knowledge/safe25-transition-gap-reconciliation.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/knowledge/safe25-transition-gap-reconciliation.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "f9e92eb26b7bfd6cf29acbcba17b44d1bc15e2910adf09e5279ca3fe0572eee2",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "docs/models/state-machines/state-machines.json": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "const": "docs/models/state-machines/state-machines.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "docs/knowledge/accepted43-transition-reconciliation.json",
+            "docs/knowledge/baseline-renewal-ledger.json",
+            "docs/knowledge/baseline-renewal-source-index.json",
+            "docs/knowledge/product-requirement-acceptance.json",
+            "docs/knowledge/requirements.json",
+            "docs/knowledge/safe25-transition-gap-reconciliation.json",
+            "docs/models/state-machines/state-machines.json"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "docs_commit_before_transfer",
+        "editor_commit",
+        "reviewed_adversarial_results",
+        "reviewed_manifest",
+        "reviewed_package",
+        "reviewed_schema",
+        "source_inputs"
+      ],
+      "type": "object"
+    },
+    "rows": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "Выбрать однородную группу eligible text-bearing shapes",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-GROUP-FONT-PANEL-001",
+              "type": "string"
+            },
+            "classification": {
+              "const": "ACCEPTED_TRANSITION",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "GROUP_SELECTED",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Материализовать independently reviewed test package и только затем выполнять runtime",
+              "type": "string"
+            },
+            "owner": {
+              "const": "QA/SDET plus Product owner",
+              "type": "string"
+            },
+            "prior_accepted43_pointer": {
+              "const": "/rows/10",
+              "type": "string"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_decision_pointer": {
+              "const": "/decisions/rows/2/atomic_proposals/0",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "requirement_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "pointer": {
+                  "const": "/requirements/33/versions/1",
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-EDITOR-GROUP-FONT-PANEL-001",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "current",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pointer",
+                "requirement_id",
+                "status"
+              ],
+              "type": "object"
+            },
+            "residual_risk": {
+              "const": "eligibility taxonomy must stay closed; Design linkage is not automation or Product credit",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "refs": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "path": {
+                          "const": "src/components/Editor/SideEditMenu/SideEditMenu.tsx",
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "const": "getSideMenuType",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "symbol"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sha": {
+                  "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+                  "type": "string"
+                },
+                "source_index_pointer": {
+                  "const": "/rows/EF-GROUP-FONT-PANEL-001/accepted_record/source_evidence",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "RESOLVED",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "refs",
+                "sha",
+                "source_index_pointer",
+                "status"
+              ],
+              "type": "object"
+            },
+            "state_machine_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "catalog_path": {
+                  "const": "docs/models/state-machines/state-machines.json",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "Добавить canonical state-machine entry до promotion runtime package",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "QA state-model owner + Product/Editor owner",
+                  "type": "string"
+                },
+                "pointer": {
+                  "const": null,
+                  "type": "null"
+                },
+                "residual_risk": {
+                  "const": "Accepted requirement содержит state pair, но canonical catalog linkage отсутствует",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "NO_CANONICAL_ENTRY",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "catalog_path",
+                "next_action",
+                "owner",
+                "pointer",
+                "residual_risk",
+                "status"
+              ],
+              "type": "object"
+            },
+            "to_state": {
+              "const": "FONT_PANEL_READY",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-GROUP-FONT-PANEL-001-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "prior_accepted43_pointer",
+            "prior_inventory_classification",
+            "product_decision_pointer",
+            "product_verdict",
+            "requirement_evidence",
+            "residual_risk",
+            "risk",
+            "source_evidence",
+            "state_machine_evidence",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "Изменить family/weight для exact selected IDs",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-GROUP-FONT-HISTORY-001",
+              "type": "string"
+            },
+            "classification": {
+              "const": "ACCEPTED_TRANSITION",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "GROUP_SELECTED",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Материализовать independently reviewed test package и только затем выполнять runtime",
+              "type": "string"
+            },
+            "owner": {
+              "const": "QA/SDET plus Product owner",
+              "type": "string"
+            },
+            "prior_accepted43_pointer": {
+              "const": "/rows/11",
+              "type": "string"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_decision_pointer": {
+              "const": "/decisions/rows/3/atomic_proposals/0",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "requirement_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "pointer": {
+                  "const": "/requirements/34/versions/1",
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-EDITOR-GROUP-FONT-HISTORY-001",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "current",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pointer",
+                "requirement_id",
+                "status"
+              ],
+              "type": "object"
+            },
+            "residual_risk": {
+              "const": "font availability/fallback; Design linkage is not automation or Product credit",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "refs": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "path": {
+                          "const": "src/store/ItemStore.ts",
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "const": "groupOperation",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "symbol"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sha": {
+                  "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+                  "type": "string"
+                },
+                "source_index_pointer": {
+                  "const": "/rows/EF-GROUP-FONT-HISTORY-001/accepted_record/source_evidence",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "RESOLVED",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "refs",
+                "sha",
+                "source_index_pointer",
+                "status"
+              ],
+              "type": "object"
+            },
+            "state_machine_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "catalog_path": {
+                  "const": "docs/models/state-machines/state-machines.json",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "Добавить canonical state-machine entry до promotion runtime package",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "QA state-model owner + Product/Editor owner",
+                  "type": "string"
+                },
+                "pointer": {
+                  "const": null,
+                  "type": "null"
+                },
+                "residual_risk": {
+                  "const": "Accepted requirement содержит state pair, но canonical catalog linkage отсутствует",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "NO_CANONICAL_ENTRY",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "catalog_path",
+                "next_action",
+                "owner",
+                "pointer",
+                "residual_risk",
+                "status"
+              ],
+              "type": "object"
+            },
+            "to_state": {
+              "const": "FONT_APPLIED",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-GROUP-FONT-HISTORY-001-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "prior_accepted43_pointer",
+            "prior_inventory_classification",
+            "product_decision_pointer",
+            "product_verdict",
+            "requirement_evidence",
+            "residual_risk",
+            "risk",
+            "source_evidence",
+            "state_machine_evidence",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "Изменить family у одной eligible shape",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-SHAPE-FONT-PERSISTENCE-001",
+              "type": "string"
+            },
+            "classification": {
+              "const": "ACCEPTED_TRANSITION",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "SHAPE_SELECTED",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Материализовать independently reviewed test package и только затем выполнять runtime",
+              "type": "string"
+            },
+            "owner": {
+              "const": "QA/SDET plus Product owner",
+              "type": "string"
+            },
+            "prior_accepted43_pointer": {
+              "const": "/rows/12",
+              "type": "string"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_decision_pointer": {
+              "const": "/decisions/rows/4/atomic_proposals/0",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "requirement_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "pointer": {
+                  "const": "/requirements/31/versions/1",
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-EDITOR-SHAPE-FONT-PERSISTENCE-001",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "current",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pointer",
+                "requirement_id",
+                "status"
+              ],
+              "type": "object"
+            },
+            "residual_risk": {
+              "const": "font loading race; Design linkage is not automation or Product credit",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "refs": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "path": {
+                          "const": "src/store/ItemStore.ts",
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "const": "updateFont",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "symbol"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sha": {
+                  "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+                  "type": "string"
+                },
+                "source_index_pointer": {
+                  "const": "/rows/EF-SHAPE-FONT-PERSISTENCE-001/accepted_record/source_evidence",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "RESOLVED",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "refs",
+                "sha",
+                "source_index_pointer",
+                "status"
+              ],
+              "type": "object"
+            },
+            "state_machine_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "catalog_path": {
+                  "const": "docs/models/state-machines/state-machines.json",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "Добавить canonical state-machine entry до promotion runtime package",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "QA state-model owner + Product/Editor owner",
+                  "type": "string"
+                },
+                "pointer": {
+                  "const": null,
+                  "type": "null"
+                },
+                "residual_risk": {
+                  "const": "Accepted requirement содержит state pair, но canonical catalog linkage отсутствует",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "NO_CANONICAL_ENTRY",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "catalog_path",
+                "next_action",
+                "owner",
+                "pointer",
+                "residual_risk",
+                "status"
+              ],
+              "type": "object"
+            },
+            "to_state": {
+              "const": "FONT_PERSISTED",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-SHAPE-FONT-PERSISTENCE-001-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "prior_accepted43_pointer",
+            "prior_inventory_classification",
+            "product_decision_pointer",
+            "product_verdict",
+            "requirement_evidence",
+            "residual_risk",
+            "risk",
+            "source_evidence",
+            "state_machine_evidence",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "const": "Create/rename trimmed folder",
+              "type": "string"
+            },
+            "behavior_id": {
+              "const": "EF-LIB-FOLDER-NAME-LIMIT-001",
+              "type": "string"
+            },
+            "classification": {
+              "const": "ACCEPTED_TRANSITION",
+              "type": "string"
+            },
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "from_state": {
+              "const": "LIBRARY_READY",
+              "type": "string"
+            },
+            "implementation_status": {
+              "const": "NOT_RUN",
+              "type": "string"
+            },
+            "next_action": {
+              "const": "Independent package review before runtime",
+              "type": "string"
+            },
+            "owner": {
+              "const": "QA/SDET plus Product owner",
+              "type": "string"
+            },
+            "prior_accepted43_pointer": {
+              "const": "/rows/36",
+              "type": "string"
+            },
+            "prior_inventory_classification": {
+              "const": "UNCLASSIFIED",
+              "type": "string"
+            },
+            "product_decision_pointer": {
+              "const": "/decisions/rows/11/atomic_proposals/0",
+              "type": "string"
+            },
+            "product_verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            },
+            "requirement_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "pointer": {
+                  "const": "/requirements/17/versions/1",
+                  "type": "string"
+                },
+                "requirement_id": {
+                  "const": "REQ-EDITOR-LIBRARY-NAME-LIMIT-001",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "current",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pointer",
+                "requirement_id",
+                "status"
+              ],
+              "type": "object"
+            },
+            "residual_risk": {
+              "const": "UTF-16 counting; Design linkage is not automation or Product credit",
+              "type": "string"
+            },
+            "risk": {
+              "const": "P1",
+              "type": "string"
+            },
+            "source_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "refs": {
+                  "items": false,
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "path": {
+                          "const": "src/components/Header/HeaderEditorItems/Media/Library/libraryFiles.ts",
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "const": "getLibraryNameLengthError",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "symbol"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "path": {
+                          "const": "src/components/Header/HeaderEditorItems/Media/Library/useLibraryExplorer.tsx",
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "const": "changeFolderName",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "symbol"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "path": {
+                          "const": "src/components/Header/HeaderEditorItems/Media/Library/LibraryCreateFolderForm.tsx",
+                          "type": "string"
+                        },
+                        "symbol": {
+                          "const": "handleSubmit",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "symbol"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sha": {
+                  "const": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+                  "type": "string"
+                },
+                "source_index_pointer": {
+                  "const": "/rows/EF-LIB-FOLDER-NAME-LIMIT-001/accepted_record/source_evidence",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "RESOLVED",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "refs",
+                "sha",
+                "source_index_pointer",
+                "status"
+              ],
+              "type": "object"
+            },
+            "state_machine_evidence": {
+              "additionalProperties": false,
+              "properties": {
+                "catalog_path": {
+                  "const": "docs/models/state-machines/state-machines.json",
+                  "type": "string"
+                },
+                "next_action": {
+                  "const": "Добавить canonical state-machine entry до promotion runtime package",
+                  "type": "string"
+                },
+                "owner": {
+                  "const": "QA state-model owner + Product/Editor owner",
+                  "type": "string"
+                },
+                "pointer": {
+                  "const": null,
+                  "type": "null"
+                },
+                "residual_risk": {
+                  "const": "Accepted requirement содержит state pair, но canonical catalog linkage отсутствует",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "NO_CANONICAL_ENTRY",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "catalog_path",
+                "next_action",
+                "owner",
+                "pointer",
+                "residual_risk",
+                "status"
+              ],
+              "type": "object"
+            },
+            "to_state": {
+              "const": "FOLDER_CREATED_OR_REJECTED",
+              "type": "string"
+            },
+            "transition_id": {
+              "const": "EF-LIB-FOLDER-NAME-LIMIT-001-T01",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "behavior_id",
+            "classification",
+            "credit",
+            "from_state",
+            "implementation_status",
+            "next_action",
+            "owner",
+            "prior_accepted43_pointer",
+            "prior_inventory_classification",
+            "product_decision_pointer",
+            "product_verdict",
+            "requirement_evidence",
+            "residual_risk",
+            "risk",
+            "source_evidence",
+            "state_machine_evidence",
+            "to_state",
+            "transition_id"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "safe4-transition-reconciliation-v1",
+      "type": "string"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_INVENTORY_RECONCILIATION_NOT_PRODUCT_PASS",
+      "type": "string"
+    },
+    "unchanged_authority": {
+      "additionalProperties": false,
+      "properties": {
+        "other_metrics": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_test_design": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 171,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 171,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "automation_eligible_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 12,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 1,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "docs_ownership_sync": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 161,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 161,
+                  "type": "number"
+                },
+                "reason": {
+                  "const": "accepted Product requirements ownership reconciliation; design rows are not ownership parents",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "oracle_provenance": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 171,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 103,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_product_parity": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 52,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "powerpoint_qa_mapping": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 52,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 26,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 29,
+                  "type": "number"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "accepted_test_design",
+            "automation_eligible_coverage",
+            "docs_ownership_sync",
+            "oracle_provenance",
+            "powerpoint_product_parity",
+            "powerpoint_qa_mapping",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "credit": {
+              "const": 0,
+              "type": "number"
+            },
+            "pass": {
+              "const": false,
+              "type": "boolean"
+            },
+            "verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit",
+            "pass",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "product_credit": {
+          "const": 0,
+          "type": "number"
+        },
+        "product_verdict": {
+          "const": "NOT_ISSUED",
+          "type": "string"
+        },
+        "runtime_credit": {
+          "const": 0,
+          "type": "number"
+        },
+        "runtime_executed": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "other_metrics",
+        "product",
+        "product_credit",
+        "product_verdict",
+        "runtime_credit",
+        "runtime_executed"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "counts",
+    "excluded_partitions",
+    "membership",
+    "metrics_after",
+    "metrics_before",
+    "provenance",
+    "rows",
+    "schema_version",
+    "status",
+    "unchanged_authority"
+  ],
+  "title": "SAFE4 durable transition reconciliation",
+  "type": "object"
+}

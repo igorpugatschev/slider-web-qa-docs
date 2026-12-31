@@ -1,0 +1,719 @@
+{
+  "$defs": {
+    "coverageLedger": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage_scenarios": {
+          "items": {
+            "$ref": "#/$defs/coverageScenario"
+          },
+          "type": "array"
+        },
+        "ledger_kind": {
+          "const": "coverage_scenarios"
+        },
+        "schema_version": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "ledger_kind",
+        "coverage_scenarios"
+      ],
+      "type": "object"
+    },
+    "coverageScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability_reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "automation_refs": {
+          "items": {
+            "pattern": "^tests/.+\\.py::.+$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "coverage_decision": {
+          "enum": [
+            "existing_automation",
+            "new_automation",
+            "manual",
+            "characterization",
+            "blocked_by_testability",
+            "not_applicable"
+          ]
+        },
+        "execution_status": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "blocked",
+            "not_applicable"
+          ]
+        },
+        "follow_up_decision": {
+          "enum": [
+            "new_automation",
+            "manual",
+            "blocked_by_testability",
+            "not_applicable"
+          ]
+        },
+        "follow_up_detail": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "functional_component": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "gap_id": {
+          "$ref": "#/$defs/findingId"
+        },
+        "last_verified": {
+          "format": "date",
+          "type": "string"
+        },
+        "manual_reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/provenance"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "requirement_id": {
+          "$ref": "#/$defs/requirementId"
+        },
+        "risk": {
+          "enum": [
+            "p0",
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        "scenario_id": {
+          "$ref": "#/$defs/scenarioId"
+        },
+        "test_case_id": {
+          "$ref": "#/$defs/testCaseId"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "requirement_id",
+        "test_case_id",
+        "functional_component",
+        "risk",
+        "coverage_decision",
+        "execution_status",
+        "automation_refs",
+        "provenance"
+      ],
+      "type": "object"
+    },
+    "decisionId": {
+      "pattern": "^DEC-[A-Z0-9]+(?:-[A-Z0-9]+)+$",
+      "type": "string"
+    },
+    "evidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "source",
+            "unit",
+            "api",
+            "ui",
+            "manual",
+            "runtime",
+            "decision",
+            "external"
+          ]
+        },
+        "ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "safe_summary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "type": "object"
+    },
+    "finding": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "duplicate_of": {
+          "$ref": "#/$defs/findingId"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/evidenceRef"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "expected": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "finding_id": {
+          "$ref": "#/$defs/findingId"
+        },
+        "kind": {
+          "enum": [
+            "product_bug",
+            "automation_drift",
+            "observation",
+            "testability_gap"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/provenance"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "reproducibility": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "$ref": "#/$defs/requirementId"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "retest": {
+          "additionalProperties": false,
+          "properties": {
+            "checked_at": {
+              "format": "date",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/evidenceRef"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "checked_at",
+            "evidence"
+          ],
+          "type": "object"
+        },
+        "runtime_identity": {
+          "$ref": "#/$defs/runtimeIdentity"
+        },
+        "severity": {
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "confirmed",
+            "fixed",
+            "not_reproduced",
+            "accepted_limitation",
+            "expected_behavior",
+            "duplicate",
+            "rejected"
+          ]
+        },
+        "summary": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "kind",
+        "status",
+        "requirement_ids",
+        "summary",
+        "expected",
+        "actual",
+        "reproducibility",
+        "provenance",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "findingId": {
+      "pattern": "^(?:BUG|DRIFT|OBS|GAP)-[A-Z0-9]+(?:-[A-Z0-9]+)+$",
+      "type": "string"
+    },
+    "findingsLedger": {
+      "additionalProperties": false,
+      "properties": {
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/finding"
+          },
+          "type": "array"
+        },
+        "ledger_kind": {
+          "const": "findings"
+        },
+        "schema_version": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "ledger_kind",
+        "findings"
+      ],
+      "type": "object"
+    },
+    "gitSha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "productDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "decided_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "decision_id": {
+          "$ref": "#/$defs/decisionId"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/provenance"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "requirement_ids": {
+          "items": {
+            "$ref": "#/$defs/requirementId"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "statement": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "superseded",
+            "rejected"
+          ]
+        },
+        "supersedes": {
+          "$ref": "#/$defs/decisionId"
+        }
+      },
+      "required": [
+        "decision_id",
+        "status",
+        "statement",
+        "requirement_ids",
+        "decided_at",
+        "provenance"
+      ],
+      "type": "object"
+    },
+    "productDecisionsLedger": {
+      "additionalProperties": false,
+      "properties": {
+        "ledger_kind": {
+          "const": "product_decisions"
+        },
+        "product_decisions": {
+          "items": {
+            "$ref": "#/$defs/productDecision"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "ledger_kind",
+        "product_decisions"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "observed_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "requirement_origin",
+            "requirement_change",
+            "confirmation",
+            "rejection",
+            "runtime_evidence",
+            "automation_evidence"
+          ]
+        },
+        "source_ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_task": {
+          "pattern": "^[0-9]{4,}$",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "bitrix_task",
+            "bitrix_comment",
+            "product_decision",
+            "source_code",
+            "developer_test",
+            "runtime",
+            "qa_document",
+            "manual_verification"
+          ]
+        }
+      },
+      "required": [
+        "source_type",
+        "source_ref",
+        "observed_at",
+        "role"
+      ],
+      "type": "object"
+    },
+    "requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "current_version": {
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "functional_component": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "lifecycle": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "acceptance_ref": {
+                  "const": "docs/knowledge/product-requirement-acceptance.json"
+                },
+                "kind": {
+                  "const": "accepted_narrow_version"
+                }
+              },
+              "required": [
+                "kind",
+                "acceptance_ref"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "child_ids": {
+                  "items": {
+                    "$ref": "#/$defs/requirementId"
+                  },
+                  "minItems": 2,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "kind": {
+                  "const": "superseded_by_split"
+                },
+                "legacy_backlinks": {
+                  "const": "RETAINED_AS_HISTORICAL_FAMILY_COVERAGE"
+                }
+              },
+              "required": [
+                "kind",
+                "child_ids",
+                "legacy_backlinks"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "atomic_id": {
+                  "pattern": "^[A-Z0-9-]+:[A-Z0-9-]+$",
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "split_child"
+                },
+                "parent_id": {
+                  "$ref": "#/$defs/requirementId"
+                }
+              },
+              "required": [
+                "kind",
+                "parent_id",
+                "atomic_id"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "merged_into"
+                },
+                "legacy_backlinks": {
+                  "const": "RETAINED_AS_HISTORICAL_FAMILY_COVERAGE"
+                },
+                "proposal_coverage": {
+                  "items": {
+                    "pattern": "^[A-Z0-9-]+:[A-Z0-9-]+$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "target_id": {
+                  "$ref": "#/$defs/requirementId"
+                }
+              },
+              "required": [
+                "kind",
+                "target_id",
+                "proposal_coverage",
+                "legacy_backlinks"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "requirement_id": {
+          "$ref": "#/$defs/requirementId"
+        },
+        "risk": {
+          "enum": [
+            "p0",
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        "versions": {
+          "items": {
+            "$ref": "#/$defs/requirementVersion"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "functional_component",
+        "risk",
+        "current_version",
+        "versions"
+      ],
+      "type": "object"
+    },
+    "requirementId": {
+      "pattern": "^REQ-[A-Z0-9]+(?:-[A-Z0-9]+)+$",
+      "type": "string"
+    },
+    "requirementVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_at": {
+          "format": "date",
+          "type": "string"
+        },
+        "change_summary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "decision_ids": {
+          "items": {
+            "$ref": "#/$defs/decisionId"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "expected_behavior": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/provenance"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "current",
+            "superseded",
+            "disputed",
+            "rejected"
+          ]
+        },
+        "version": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "status",
+        "expected_behavior",
+        "provenance"
+      ],
+      "type": "object"
+    },
+    "requirementsLedger": {
+      "additionalProperties": false,
+      "properties": {
+        "ledger_kind": {
+          "const": "requirements"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/requirement"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "ledger_kind",
+        "requirements"
+      ],
+      "type": "object"
+    },
+    "runtimeIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "backend_sha": {
+          "$ref": "#/$defs/gitSha"
+        },
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "environment": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "frontend_sha": {
+          "$ref": "#/$defs/gitSha"
+        }
+      },
+      "type": "object"
+    },
+    "scenarioId": {
+      "pattern": "^SCN-[A-Z0-9]+(?:-[A-Z0-9]+)+$",
+      "type": "string"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "testCaseId": {
+      "pattern": "^TC-[A-Z0-9]+(?:-[A-Z0-9]+)+$",
+      "type": "string"
+    }
+  },
+  "$id": "https://slider-ai.local/contracts/qa-knowledge-ledger.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/requirementsLedger"
+    },
+    {
+      "$ref": "#/$defs/productDecisionsLedger"
+    },
+    {
+      "$ref": "#/$defs/findingsLedger"
+    },
+    {
+      "$ref": "#/$defs/coverageLedger"
+    }
+  ],
+  "title": "Slider AI QA Knowledge Ledger"
+}

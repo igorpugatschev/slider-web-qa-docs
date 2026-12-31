@@ -1,0 +1,965 @@
+{
+  "accepted_transition": {
+    "action": "Изменить family",
+    "classification": "TERMINAL",
+    "disposition": "ACCEPTED_TRANSITION",
+    "from_state": "SHAPE_SELECTED",
+    "implementation_status": "NOT_RUN",
+    "status": "PROVEN_EXPECTED_NOT_RUN",
+    "to_state": "FAMILY_SYNCED",
+    "transition_id": "TR-EF-SHAPE-FONT-FAMILY-SYNC-001"
+  },
+  "adjacent_exclusions": [
+    {
+      "reason": "preceding geometry behavior is separate from font synchronization",
+      "surface": "EF-SHAPE-ALIGN-BOUNDS-001"
+    },
+    {
+      "reason": "explicit weight editing is not the conditional custom-font reset",
+      "surface": "FontWeightOption.updateFontWeightHandler"
+    },
+    {
+      "reason": "repair-time normalization is not the side-menu action",
+      "surface": "itemRepairs.resolveFontFamily"
+    },
+    {
+      "reason": "explicitly excluded scope/backlog",
+      "surface": "EF-AI-* and *DIAG*|*CHART*"
+    }
+  ],
+  "arbitration": {
+    "credit_allowed": false,
+    "current_mapping_allowed": false,
+    "default_surface": null,
+    "implementation_characterization": "CURRENT_SOURCE_CANDIDATES_NOT_RUN",
+    "product_oracle": "PROVEN_EXPECTED",
+    "product_verdict": "NOT_ISSUED",
+    "runtime_executed": false,
+    "source_equivalence": false
+  },
+  "artifact_cleanup": {
+    "index_actions": false,
+    "lifecycle": "ignored immutable until independent review; delete after durable accepted transfer",
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "IGNORED_IMMUTABLE_CURRENT_SURFACE_ARBITRATION_WITH_LOGIC_MODEL",
+  "authority": {
+    "accepted_behavior_oracle_status": "PROVEN_EXPECTED",
+    "accepted_source_disposition": "GAP",
+    "accepted_source_refs": [
+      "docs/knowledge/accepted43-transition-reconciliation.json#/rows/EF-SHAPE-FONT-FAMILY-SYNC-001",
+      "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx::updateFontFamilyHandler"
+    ],
+    "accepted_source_sha": "3cbc20fd5aa3187378766b2b59793a8793de8358",
+    "authoritative_parent_id": null,
+    "current_source_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+    "exact_case_ids": [
+      "CASE-EF-SHAPE-FONT-FAMILY-SYNC-001-01",
+      "CASE-EF-SHAPE-FONT-FAMILY-SYNC-001-02"
+    ],
+    "parent_authority": "NO_ACCEPTED_PARENT_ID",
+    "product_source_ref_accepted": false,
+    "scenario_id": "SCN-EF-SHAPE-FONT-FAMILY-SYNC-001",
+    "source_sha_equivalence_proven": false,
+    "transition_id": "TR-EF-SHAPE-FONT-FAMILY-SYNC-001"
+  },
+  "behavior_id": "EF-SHAPE-FONT-FAMILY-SYNC-001",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST_THEN_RESULT_MISSING_EXACT_READ",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "/rows/EF-SHAPE-FONT-FAMILY-SYNC-001/accepted_record and adjacent order",
+        "path": "docs/knowledge/baseline-renewal-source-index.json@87a16c226a6d6ede335f8d86a14620d283d75fca",
+        "purpose": "selector and accepted authority; content unchanged from initial exact read, proven by equal canonical subtree hash"
+      },
+      {
+        "fragment": "/behaviors/EF-SHAPE-FONT-FAMILY-SYNC-001",
+        "path": "docs/knowledge/baseline-renewal-ledger.json@87a16c226a6d6ede335f8d86a14620d283d75fca",
+        "purpose": "current cases, oracle, source and PowerPoint settlement"
+      },
+      {
+        "fragment": "/rows/EF-SHAPE-FONT-FAMILY-SYNC-001",
+        "path": "docs/knowledge/accepted43-transition-reconciliation.json@87a16c226a6d6ede335f8d86a14620d283d75fca",
+        "purpose": "accepted action/transition and no Product PASS; content unchanged by exact canonical hash"
+      }
+    ],
+    "docs_basis": {
+      "accepted43_transition_sha256": "80ed0dd5a38e98bac13dc9baa6c28e83bbb89439c37842c6276c034f1dd78969",
+      "clean_base_commit": "87a16c226a6d6ede335f8d86a14620d283d75fca",
+      "concurrent_dirty_transfer": {
+        "behavior_id": "NONE",
+        "dirty_paths": [],
+        "disposition": "NO_CONCURRENT_DIRTY_TRANSFER",
+        "source_basis_includes_concurrent_drift": false,
+        "whole_dirty_file_not_used": true
+      },
+      "exact_accepted_subtree_sha256": "911c8bc70d94702a54fccc98d58a9ae764250110ee212cd50c6752bd5665ff7b",
+      "exact_transition_subtree_sha256": "f3ec42d68a692f58982c25f1ba603a0dc4f5fe7b0176846a433b95b5a5a55cf1",
+      "ledger_sha256": "3a4e51b4336e3f96f202e2d360289f35b6573ad67cc4e43e9264ce273b3c3914",
+      "source_index_sha256": "a8449c23ed2c6dd0532b6fbfffed577cac7d81da062dd19de8328e5a02617d06"
+    },
+    "fallback_reason": "result-missing",
+    "qa_memory": "PASS_PROCESS_ONLY_NO_PRODUCT_ORACLE_REUSE",
+    "receipt_set_sha256": "24eac831945933456cd84e83510ea9e069d9cef6bb4ab1ebc59d28f755ae4fd7",
+    "receipts": [
+      {
+        "id": "SC-DOCS-STATUS",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "green; 1597 indexed chunks; latest incremental update complete; watcher observed only and not changed",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DOCS-EXACT-RESULT-MISSING",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "Exact selector query returned no result; result-missing fallback was declared before exact reads.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-EDITOR-FONT-FAMILY",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "result": "FontFamilyOption updateFontFamilyHandler, selected-item mutation, custom-font branch, global font catalog and adjacent tests surfaced at current stage SHA.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-EDITOR-GROUP-OPERATION",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "result": "ItemStore.groupOperation definition and callers/callees surfaced; addAction and lock handling are separate side-effect seams.",
+        "tool": "codebase_symbol"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "87a16c226a6d6ede335f8d86a14620d283d75fca",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "CLEAN"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "path": "/Volumes/SliderCS/slider/slider-web-editor",
+        "worktree": "CLEAN"
+      }
+    ]
+  },
+  "current_surface_candidates": [
+    {
+      "mapping_eligibility": "FORBIDDEN_WITHOUT_RUNTIME_AND_ACCEPTED_MAPPING",
+      "observable_state": "current item fontFamily or global text-type fallback is passed into control context",
+      "path": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx",
+      "repository": "slider-web-editor",
+      "settlement": "CURRENT_IMPLEMENTATION_CANDIDATE_NOT_RUN",
+      "surface_id": "SHAPE-FONT-S01-CURRENT-VALUE",
+      "symbol": "FontFamilyOption",
+      "trigger": "render font-family control for selected shape or text item"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_WITHOUT_RUNTIME_AND_ACCEPTED_MAPPING",
+      "observable_state": "one fontFamily mutation tuple is prepared for every selected item",
+      "path": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx",
+      "repository": "slider-web-editor",
+      "settlement": "CURRENT_IMPLEMENTATION_CANDIDATE_NOT_RUN",
+      "surface_id": "SHAPE-FONT-S02-FAMILY-GROUP-MUTATION",
+      "symbol": "updateFontFamilyHandler",
+      "trigger": "font family callback receives a string value"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_WITHOUT_RUNTIME_AND_ACCEPTED_MAPPING",
+      "observable_state": "action type candidate differs between all-text and mixed-or-shape selections",
+      "path": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx",
+      "repository": "slider-web-editor",
+      "settlement": "CURRENT_BRANCH_CANDIDATE_NOT_RUN",
+      "surface_id": "SHAPE-FONT-S03-ACTION-TYPE-BRANCH",
+      "symbol": "updateFontFamilyHandler",
+      "trigger": "evaluate whether all selected items are text"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_WITHOUT_RUNTIME_AND_ACCEPTED_MAPPING",
+      "observable_state": "a second group operation requests fontWeight 400 for every selected item",
+      "path": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx",
+      "repository": "slider-web-editor",
+      "settlement": "CURRENT_BRANCH_CANDIDATE_NOT_RUN",
+      "surface_id": "SHAPE-FONT-S04-CUSTOM-WEIGHT-RESET",
+      "symbol": "updateFontFamilyHandler",
+      "trigger": "selected family matches a custom font-family name"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_WITHOUT_RUNTIME_AND_ACCEPTED_MAPPING",
+      "observable_state": "isHistory defaults false; lock is enabled before mutation and normal unlock follows the loop, while addAction is not reached on this entry path",
+      "path": "src/store/ItemStore.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CURRENT_SIDE_EFFECT_CANDIDATE_NOT_RUN",
+      "surface_id": "SHAPE-FONT-S05-GROUP-OPERATION-LOCK",
+      "symbol": "groupOperation",
+      "trigger": "handler submits selected-item mutation tuples without the third isHistory argument"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_WITHOUT_RUNTIME_AND_ACCEPTED_MAPPING",
+      "observable_state": "catalog membership controls custom weight-reset branch",
+      "path": "src/store/GlobalSettingsStore.ts",
+      "repository": "slider-web-editor",
+      "settlement": "CURRENT_DEPENDENCY_CANDIDATE_NOT_RUN",
+      "surface_id": "SHAPE-FONT-S06-FONT-CATALOG",
+      "symbol": "customFontFamilies and fonts",
+      "trigger": "resolve current/default family and custom-family membership"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_WITHOUT_RUNTIME_AND_ACCEPTED_MAPPING",
+      "observable_state": "UI reachability can invoke the handler but cannot prove durable save or reopen",
+      "path": "src/components/Editor/SideEditMenu/Options/Base/FontFamily.jsx",
+      "repository": "slider-web-editor",
+      "settlement": "CURRENT_UI_CANDIDATE_NOT_RUN",
+      "surface_id": "SHAPE-FONT-S07-UI-CALLBACK",
+      "symbol": "FontFamily callback boundary",
+      "trigger": "user chooses a family from the side menu control"
+    }
+  ],
+  "logic_model_sha256": "57b0aa0c12bf23a451c7d3fb28442498b77b5a9654f2ba8cb057dd1a7fc1cf75",
+  "logic_model_v1": {
+    "core_algorithms": [
+      {
+        "algorithm_id": "ALG-SHAPE-FONT-01",
+        "path": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx",
+        "repository": "slider-web-editor",
+        "role": "derive current family and connect UI control to mutation handler",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "FontFamilyOption"
+      },
+      {
+        "algorithm_id": "ALG-SHAPE-FONT-02",
+        "path": "src/components/Editor/SideEditMenu/Items/FontFamilyOption.tsx",
+        "repository": "slider-web-editor",
+        "role": "classify selection, apply family to all selected items and reset custom-font weight",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "updateFontFamilyHandler"
+      },
+      {
+        "algorithm_id": "ALG-SHAPE-FONT-03",
+        "path": "src/store/ItemStore.ts",
+        "repository": "slider-web-editor",
+        "role": "execute grouped item-store actions with default isHistory=false and a lock/mutate/unlock sequence without try/finally",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "groupOperation"
+      },
+      {
+        "algorithm_id": "ALG-SHAPE-FONT-04",
+        "path": "src/store/GlobalSettingsStore.ts",
+        "repository": "slider-web-editor",
+        "role": "provide default family and custom-family membership",
+        "sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "symbol": "customFontFamilies and fonts"
+      }
+    ],
+    "coverage_closure": {
+      "credit_issued": 0,
+      "mapped_rule_count": 9,
+      "rule_count": 9,
+      "unclassified_rules": 0,
+      "unclassified_transitions": 0
+    },
+    "data_flow": [
+      {
+        "data": "family string",
+        "evidence_status": "CURRENT_SOURCE",
+        "from": "FontFamily UI choice",
+        "step": 1,
+        "to": "updateFontFamilyHandler(value)"
+      },
+      {
+        "data": "selected item ids/types",
+        "evidence_status": "CURRENT_SOURCE",
+        "from": "SelectHelperStore.allSelected",
+        "step": 2,
+        "to": "selection branch and tuple mapping"
+      },
+      {
+        "data": "fontFamily mutation tuples plus action type; map true is thisArg; groupOperation isHistory omitted/default false",
+        "evidence_status": "CURRENT_SOURCE",
+        "from": "tuple mapping",
+        "step": 3,
+        "to": "ItemStore.groupOperation"
+      },
+      {
+        "data": "fontWeight 400 tuples; map false is thisArg; groupOperation isHistory omitted/default false",
+        "evidence_status": "CURRENT_SOURCE_CONDITIONAL",
+        "from": "custom catalog decision",
+        "step": 4,
+        "to": "second ItemStore.groupOperation"
+      },
+      {
+        "data": "lock true, tuple mutations, normal lock false; addAction NOT_REACHED; exception can bypass unlock",
+        "evidence_status": "CURRENT_SOURCE_CANDIDATE",
+        "from": "ItemStore.groupOperation",
+        "step": 5,
+        "to": "in-memory item state and lock seam"
+      },
+      {
+        "data": "font family and weight",
+        "evidence_status": "UNKNOWN_NOT_INFERRED",
+        "from": "in-memory state",
+        "step": 6,
+        "to": "durable save/readback/reopen"
+      }
+    ],
+    "external_dependencies": [
+      {
+        "boundary_id": "DEP-01",
+        "contract": "callback(value: string)",
+        "dependency": "FontFamily UI control",
+        "status": "CURRENT_SOURCE_CANDIDATE"
+      },
+      {
+        "boundary_id": "DEP-02",
+        "contract": "reactive render of store-backed context",
+        "dependency": "MobX observer",
+        "status": "CURRENT_SOURCE_CANDIDATE"
+      },
+      {
+        "boundary_id": "DEP-03",
+        "contract": "selection lookup, type check, grouped mutations and lock control",
+        "dependency": "ItemStore",
+        "status": "CURRENT_SOURCE_CANDIDATE"
+      },
+      {
+        "boundary_id": "DEP-04",
+        "contract": "allSelected collection",
+        "dependency": "SelectHelperStore",
+        "status": "CURRENT_SOURCE_CANDIDATE"
+      },
+      {
+        "boundary_id": "DEP-05",
+        "contract": "default and custom font catalogs",
+        "dependency": "GlobalSettingsStore",
+        "status": "CURRENT_SOURCE_CANDIDATE"
+      },
+      {
+        "boundary_id": "DEP-06",
+        "contract": "UNKNOWN_FROM_CURRENT_RECEIPTS",
+        "dependency": "persistence/save/reopen services",
+        "status": "UNKNOWN_NOT_INFERRED"
+      }
+    ],
+    "functional_boundary": {
+      "business_capability": "Synchronize the chosen font family across the currently selected shape/text items in the editor.",
+      "in_scope": [
+        "side-menu font-family selection",
+        "selected-item family mutation",
+        "all-text versus mixed selection branch",
+        "custom-font weight reset",
+        "store mutation and lock-control side effects"
+      ],
+      "out_of_scope": [
+        "AI generation",
+        "diagrams/charts",
+        "PowerPoint parity verdict",
+        "durable save/reopen proof",
+        "Product PASS"
+      ]
+    },
+    "history_entry_contract": {
+      "add_action_status": "NOT_REACHED",
+      "current_entry_call_shape": "groupOperation receives two arguments; third isHistory argument omitted",
+      "current_history_side_effect": false,
+      "generic_history_enabled_callers": {
+        "condition": "isHistory===true",
+        "current_surface": false,
+        "relation": "SEPARATE_NON_EQUIVALENT_ALGORITHM"
+      },
+      "map_boolean_role": "true/false are Array.map thisArg values",
+      "resolved_is_history": false
+    },
+    "input_contracts": [
+      {
+        "input_id": "IN-01",
+        "normalization": "current store item preferred over prop item",
+        "unknowns": [],
+        "validation": "typed as ShapeItem or TextItem and Item id at component boundary",
+        "value": "item/id"
+      },
+      {
+        "input_id": "IN-02",
+        "normalization": "no trim/case normalization evidenced in handler",
+        "unknowns": [
+          "empty string policy",
+          "unsupported family policy"
+        ],
+        "validation": "string type only in surfaced handler",
+        "value": "font family callback value"
+      },
+      {
+        "input_id": "IN-03",
+        "normalization": "mapped to per-item mutation tuples",
+        "unknowns": [
+          "empty selection reachability",
+          "locked item behavior"
+        ],
+        "validation": "all entries are iterated; no empty-selection guard surfaced",
+        "value": "SelectHelperStore.allSelected"
+      },
+      {
+        "input_id": "IN-04",
+        "normalization": "none evidenced",
+        "unknowns": [
+          "duplicate names",
+          "case sensitivity contract"
+        ],
+        "validation": "exact name membership via some()",
+        "value": "custom font catalog"
+      },
+      {
+        "input_id": "IN-05",
+        "normalization": "omitted isHistory uses default false; map true/false values are Array.map thisArg and do not enable history",
+        "unknowns": [],
+        "validation": "two arguments only: [type] and allSelected.map(callback, thisArg)",
+        "value": "groupOperation call shape"
+      }
+    ],
+    "internal_control_graph": [
+      {
+        "condition": "render",
+        "edge_id": "EDGE-01",
+        "from": "FontFamilyOption",
+        "role": "resolve current selected item state",
+        "to": "ItemStore.getItemForUpdate"
+      },
+      {
+        "condition": "item family absent",
+        "edge_id": "EDGE-02",
+        "from": "FontFamilyOption",
+        "role": "resolve text-type default family",
+        "to": "GlobalSettingsStore.fonts"
+      },
+      {
+        "condition": "user selects value",
+        "edge_id": "EDGE-03",
+        "from": "FontFamily callback",
+        "role": "enter mutation path",
+        "to": "updateFontFamilyHandler"
+      },
+      {
+        "condition": "always",
+        "edge_id": "EDGE-04",
+        "from": "updateFontFamilyHandler",
+        "role": "choose textStore.updateFont or updateFont action type",
+        "to": "SelectHelperStore.allSelected.every"
+      },
+      {
+        "condition": "always; third isHistory argument omitted",
+        "edge_id": "EDGE-05",
+        "from": "updateFontFamilyHandler",
+        "role": "apply fontFamily tuples with isHistory default false; map second argument true is Array.map thisArg",
+        "to": "ItemStore.groupOperation"
+      },
+      {
+        "condition": "custom family membership true; third isHistory argument omitted",
+        "edge_id": "EDGE-06",
+        "from": "updateFontFamilyHandler",
+        "role": "apply fontWeight 400 tuples with isHistory default false; map second argument false is Array.map thisArg",
+        "to": "ItemStore.groupOperation"
+      },
+      {
+        "condition": "entry",
+        "edge_id": "EDGE-07",
+        "from": "ItemStore.groupOperation",
+        "role": "lock action processing before tuple mutation",
+        "to": "toggleLockActions(true)"
+      },
+      {
+        "condition": "for each mutation tuple",
+        "edge_id": "EDGE-08",
+        "from": "ItemStore.groupOperation",
+        "role": "execute mutation; an exception exits before normal unlock",
+        "to": "resolved store action"
+      },
+      {
+        "condition": "all tuple actions return normally",
+        "edge_id": "EDGE-09",
+        "from": "ItemStore.groupOperation",
+        "role": "normal unlock; no try/finally protects this edge",
+        "to": "toggleLockActions(false)"
+      },
+      {
+        "condition": "isHistory===true",
+        "edge_id": "EDGE-10",
+        "from": "ItemStore.groupOperation",
+        "role": "NOT_REACHED for both current handler calls because the third argument is omitted and defaults false",
+        "to": "ItemStore.addAction"
+      }
+    ],
+    "invariants_decisions_unknowns": {
+      "decision_points": [
+        "selection is empty: every([])=true and mapped mutation arrays are empty",
+        "all selected items are text",
+        "selected family is in customFontFamilies",
+        "current item has explicit fontFamily",
+        "global fallback exists for current textType",
+        "tuple mutation returns normally or throws before unlock"
+      ],
+      "invariants": [
+        "every selected item receives the same requested fontFamily tuple",
+        "custom-family branch requests weight 400 for every selected item",
+        "both handler groupOperation calls omit isHistory so it defaults false and addAction is not reached",
+        "accepted oracle and current implementation evidence remain non-equivalent"
+      ],
+      "unknowns": [
+        "UI reachability with zero selection",
+        "recovery from possible lock-stuck state",
+        "partial mutation before exception",
+        "UI error feedback",
+        "durable persistence",
+        "save/reopen readback",
+        "PowerPoint expected parity"
+      ]
+    },
+    "observability_testability_seams": [
+      {
+        "layer_candidates": [
+          "component"
+        ],
+        "limitation": "does not prove store mutation",
+        "observation": "FontFamily callback value and current context",
+        "seam_id": "SEAM-01"
+      },
+      {
+        "layer_candidates": [
+          "unit",
+          "component"
+        ],
+        "limitation": "does not prove rendered or persisted state",
+        "observation": "groupOperation calls and exact tuples",
+        "seam_id": "SEAM-02"
+      },
+      {
+        "layer_candidates": [
+          "ui"
+        ],
+        "limitation": "does not prove reopen",
+        "observation": "selected shape visual family after UI action",
+        "seam_id": "SEAM-03"
+      },
+      {
+        "layer_candidates": [
+          "unit",
+          "component"
+        ],
+        "limitation": "possible lock-stuck state requires controlled throwing action seam",
+        "observation": "lock true, mutation exception and absence of normal unlock",
+        "seam_id": "SEAM-04"
+      },
+      {
+        "layer_candidates": [
+          "unit",
+          "component"
+        ],
+        "limitation": "UI reachability of zero selection is separate",
+        "observation": "zero-selection empty tuple arrays and no item mutation action",
+        "seam_id": "SEAM-05"
+      },
+      {
+        "layer_candidates": [
+          "e2e"
+        ],
+        "limitation": "durable endpoint and cleanup contract remain unknown",
+        "observation": "save/reopen independent readback",
+        "seam_id": "SEAM-06"
+      }
+    ],
+    "outputs_errors_transitions_side_effects": {
+      "errors": [
+        "no explicit error handling surfaced in handler",
+        "groupOperation failure propagation and UI feedback are UNKNOWN"
+      ],
+      "outputs": [
+        "FontFamily control receives current family context",
+        "handler has no surfaced explicit return value"
+      ],
+      "side_effects": [
+        "fontFamily mutation request for each selected item",
+        "conditional fontWeight 400 mutation request",
+        "lock true before mutation and lock false after normal completion",
+        "history addAction NOT_REACHED because isHistory defaults false",
+        "possible lock-stuck state after a mutation exception"
+      ],
+      "transitions": [
+        {
+          "authority": "ACCEPTED_PROVEN_EXPECTED",
+          "from": "SHAPE_SELECTED",
+          "runtime_status": "NOT_RUN",
+          "to": "FAMILY_SYNCED",
+          "transition_id": "TR-EF-SHAPE-FONT-FAMILY-SYNC-001"
+        },
+        {
+          "authority": "CURRENT_SOURCE_CANDIDATE",
+          "from": "FONT_CONTROL_READY",
+          "runtime_status": "NOT_RUN",
+          "to": "FAMILY_GROUP_MUTATION_REQUESTED",
+          "transition_id": "CUR-SHAPE-FONT-T01"
+        },
+        {
+          "authority": "CURRENT_SOURCE_CANDIDATE",
+          "from": "CUSTOM_FAMILY_MATCHED",
+          "runtime_status": "NOT_RUN",
+          "to": "WEIGHT_400_GROUP_MUTATION_REQUESTED",
+          "transition_id": "CUR-SHAPE-FONT-T02"
+        },
+        {
+          "authority": "CURRENT_SOURCE_BRANCH",
+          "from": "ZERO_SELECTION",
+          "runtime_status": "NOT_RUN",
+          "semantics": "every([]) is true; both mapped tuple arrays are empty and no item mutation action is executed",
+          "to": "NO_ITEM_MUTATION_REQUESTED",
+          "transition_id": "CUR-SHAPE-FONT-T03"
+        },
+        {
+          "authority": "CURRENT_SOURCE_BRANCH",
+          "from": "MUTATION_LOCKED",
+          "runtime_status": "NOT_RUN",
+          "semantics": "mutation throws after lock true; no try/finally means normal unlock edge is not reached",
+          "to": "MUTATION_EXCEPTION_LOCK_MAY_REMAIN_SET",
+          "transition_id": "CUR-SHAPE-FONT-T04"
+        }
+      ]
+    },
+    "pyramid_layer_disposition": [
+      {
+        "applicability": "CANDIDATE",
+        "layer": "unit",
+        "reason": "pure branches, exact call shape and controlled throwing action can be isolated",
+        "rules": [
+          "RULE-02-SELECTION-TYPE",
+          "RULE-04-CUSTOM-FONT",
+          "RULE-05-NO-HISTORY-NORMAL-LOCK",
+          "RULE-08-ZERO-SELECTION",
+          "RULE-09-LOCK-EXCEPTION"
+        ]
+      },
+      {
+        "applicability": "CANDIDATE",
+        "layer": "component",
+        "reason": "store-backed component seams expose handler inputs, calls and lock cleanup behavior",
+        "rules": [
+          "RULE-01-CURRENT-FALLBACK",
+          "RULE-02-SELECTION-TYPE",
+          "RULE-03-ALL-SELECTED-SYNC",
+          "RULE-04-CUSTOM-FONT",
+          "RULE-05-NO-HISTORY-NORMAL-LOCK",
+          "RULE-08-ZERO-SELECTION",
+          "RULE-09-LOCK-EXCEPTION"
+        ]
+      },
+      {
+        "applicability": "NOT_APPLICABLE_AT_CURRENT_BOUNDARY",
+        "layer": "api",
+        "reason": "no API request or service boundary is surfaced by the current algorithm receipts",
+        "rules": []
+      },
+      {
+        "applicability": "CANDIDATE",
+        "layer": "ui",
+        "reason": "accepted user transition is an editor UI action; zero-selection and forced exception are lower-layer seams",
+        "rules": [
+          "RULE-03-ALL-SELECTED-SYNC",
+          "RULE-06-ACCEPTED-TRANSITION"
+        ]
+      },
+      {
+        "applicability": "CANDIDATE_BLOCKED_BY_DURABLE_SEAM",
+        "layer": "e2e",
+        "reason": "save/reopen readback and cleanup seam are not bound",
+        "rules": [
+          "RULE-06-ACCEPTED-TRANSITION",
+          "RULE-07-DURABLE-READBACK"
+        ]
+      }
+    ],
+    "related_algorithms_non_equivalence": [
+      {
+        "equivalence": false,
+        "reason": "font-family custom reset is conditional and is not the same user action",
+        "related": "FontWeightOption.updateFontWeightHandler",
+        "relation": "adjacent explicit weight change"
+      },
+      {
+        "equivalence": false,
+        "reason": "collection/read inventory does not execute selected-item mutation",
+        "related": "GlobalSettingsStore.collectSlideFonts",
+        "relation": "font usage collection"
+      },
+      {
+        "equivalence": false,
+        "reason": "repair fallback is not side-menu synchronization",
+        "related": "itemRepairs.resolveFontFamily",
+        "relation": "repair-time normalization"
+      },
+      {
+        "equivalence": false,
+        "reason": "separate oracle remains required",
+        "related": "PowerPoint import/export font handling",
+        "relation": "cross-product parity"
+      },
+      {
+        "equivalence": false,
+        "reason": "current FontFamilyOption calls omit the third argument, so addAction is not reached",
+        "related": "groupOperation callers with isHistory=true",
+        "relation": "history-enabled grouped mutation"
+      }
+    ],
+    "risks": [
+      {
+        "condition": "mixed selection chooses updateFont rather than textStore.updateFont",
+        "consequence": "different item types may diverge",
+        "evidence_status": "CURRENT_BRANCH_NOT_RUN",
+        "priority": "P1",
+        "risk_id": "RISK-01"
+      },
+      {
+        "condition": "custom font triggers second group operation",
+        "consequence": "family and weight mutations can be non-atomic or partially applied; neither current call enables history",
+        "evidence_status": "CURRENT_BRANCH_NOT_RUN",
+        "priority": "P1",
+        "risk_id": "RISK-02"
+      },
+      {
+        "condition": "unsupported or empty family value",
+        "consequence": "invalid style may enter store",
+        "evidence_status": "UNKNOWN",
+        "priority": "P1",
+        "risk_id": "RISK-03"
+      },
+      {
+        "condition": "save/reopen boundary not bound",
+        "consequence": "visual change may not persist",
+        "evidence_status": "UNKNOWN",
+        "priority": "P1",
+        "risk_id": "RISK-04"
+      },
+      {
+        "condition": "PowerPoint parity unproven",
+        "consequence": "cross-editor family mismatch",
+        "evidence_status": "ORACLE_REQUIRED",
+        "priority": "P2",
+        "risk_id": "RISK-05"
+      },
+      {
+        "condition": "zero selected items reaches handler",
+        "consequence": "empty group operations run but no item mutation occurs",
+        "evidence_status": "CURRENT_BRANCH_NOT_RUN",
+        "priority": "P1",
+        "risk_id": "RISK-06"
+      },
+      {
+        "condition": "resolved mutation action throws after lock true",
+        "consequence": "unlock is not reached and lock may remain set",
+        "evidence_status": "CURRENT_BRANCH_NOT_RUN",
+        "priority": "P1",
+        "risk_id": "RISK-07"
+      }
+    ],
+    "rule_to_minimal_pyramid_candidates": [
+      {
+        "branches_or_states": [
+          "explicit item family",
+          "global text-type fallback"
+        ],
+        "minimal_candidates": [
+          "component"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-01-CURRENT-FALLBACK"
+      },
+      {
+        "branches_or_states": [
+          "all text",
+          "shape or mixed"
+        ],
+        "minimal_candidates": [
+          "unit",
+          "component"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-02-SELECTION-TYPE"
+      },
+      {
+        "branches_or_states": [
+          "one selected item",
+          "multiple selected items"
+        ],
+        "minimal_candidates": [
+          "component",
+          "ui"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-03-ALL-SELECTED-SYNC"
+      },
+      {
+        "branches_or_states": [
+          "catalog match",
+          "no catalog match"
+        ],
+        "minimal_candidates": [
+          "unit",
+          "component"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-04-CUSTOM-FONT"
+      },
+      {
+        "branches_or_states": [
+          "isHistory omitted/default false",
+          "lock true",
+          "normal mutation",
+          "lock false",
+          "addAction NOT_REACHED"
+        ],
+        "minimal_candidates": [
+          "unit",
+          "component"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-05-NO-HISTORY-NORMAL-LOCK"
+      },
+      {
+        "branches_or_states": [
+          "SHAPE_SELECTED",
+          "FAMILY_SYNCED"
+        ],
+        "minimal_candidates": [
+          "ui",
+          "e2e"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-06-ACCEPTED-TRANSITION"
+      },
+      {
+        "branches_or_states": [
+          "in-memory changed",
+          "saved",
+          "reopened"
+        ],
+        "minimal_candidates": [
+          "e2e"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-07-DURABLE-READBACK"
+      },
+      {
+        "branches_or_states": [
+          "every([])=true",
+          "empty fontFamily tuples",
+          "empty custom-weight tuples",
+          "no item mutation"
+        ],
+        "minimal_candidates": [
+          "unit",
+          "component"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-08-ZERO-SELECTION"
+      },
+      {
+        "branches_or_states": [
+          "lock true",
+          "mutation throws",
+          "unlock not reached",
+          "possible lock-stuck state"
+        ],
+        "minimal_candidates": [
+          "unit",
+          "component"
+        ],
+        "product_credit_allowed": false,
+        "rule_id": "RULE-09-LOCK-EXCEPTION"
+      }
+    ],
+    "version": "logic-model-v1"
+  },
+  "metrics": {
+    "automation": {
+      "current": 3,
+      "delta": 0,
+      "total": 12
+    },
+    "oracle_provenance": {
+      "current": 103,
+      "delta": 0,
+      "total": 171
+    },
+    "product_parity": {
+      "current": 0,
+      "delta": 0,
+      "total": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "current": 5,
+      "delta": 0,
+      "total": 29
+    }
+  },
+  "non_equivalence": {
+    "all_candidates_equivalent": false,
+    "default_surface": null,
+    "reasons": [
+      "accepted expected transition does not prove current source equivalence or runtime PASS",
+      "UI callback, store mutation, selection branch, custom-font reset, lock-exception and durable readback are distinct current surfaces",
+      "generic groupOperation callers with isHistory=true are a separate non-equivalent algorithm and are not a current FontFamilyOption history surface",
+      "accepted source SHA and current source SHA are different",
+      "PowerPoint parity remains ORACLE_REQUIRED"
+    ]
+  },
+  "powerpoint": {
+    "applicability": "APPLICABLE",
+    "mapping_allowed": false,
+    "parity": "ORACLE_REQUIRED",
+    "product_credit": 0
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "CASE-EF-SHAPE-FONT-FAMILY-SYNC-001-01",
+      "credit_allowed": false,
+      "current_mapping_created": false,
+      "primary_layer": "ui",
+      "product_oracle_status": "PROVEN_EXPECTED",
+      "product_verdict_allowed": false,
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "case_id": "CASE-EF-SHAPE-FONT-FAMILY-SYNC-001-02",
+      "credit_allowed": false,
+      "current_mapping_created": false,
+      "primary_layer": "e2e",
+      "product_oracle_status": "PROVEN_EXPECTED",
+      "product_verdict_allowed": false,
+      "runtime_status": "NOT_RUN"
+    }
+  ],
+  "relocation": {
+    "expected_status": "PASS",
+    "real_child_process": true,
+    "required": true
+  },
+  "selector": {
+    "exact_order": [
+      "EF-SHAPE-ALIGN-BOUNDS-001",
+      "EF-SHAPE-FONT-FAMILY-SYNC-001"
+    ],
+    "excluded_scopes": [
+      "EF-AI-*",
+      "*DIAG*|*CHART*",
+      "accepted/reconciled through EF-SHAPE-ALIGN-BOUNDS-001"
+    ],
+    "predecessor": "EF-SHAPE-ALIGN-BOUNDS-001",
+    "result": "SELECTED_NEXT_REAL_UNRESOLVED_P1_ACCEPTED_ORACLE_NOT_RUN",
+    "selection_basis": "Immediate next accepted row at clean basis 87a16c22 after SocratiCode result-missing fallback."
+  },
+  "state_machine_catalog": {
+    "accepted_transition_inference_allowed": false,
+    "accepted_transition_source": "accepted43-transition-reconciliation",
+    "exact_membership_matches": 0,
+    "status": "NO_CANONICAL_ENTRY_IN_STATE_MACHINE_CATALOG",
+    "unclassified_transitions": 0
+  },
+  "surface_semantic_sha256": "078563c1db5228be0d81854c0f69ee1ca2be75f5643c2c723b504d9d785d2b53"
+}

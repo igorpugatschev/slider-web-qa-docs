@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "policy": "frozen_compatibility_layer",
+  "new_task_specific_packages_allowed": false,
+  "inventory": {
+    "file_count": 183,
+    "group_count": 51,
+    "complete_package_count": 41,
+    "paths_sha256": "b0c04b81a3a294ea1546507a19e98b7f12bc8672fde6b8f530db5cd2d063042e"
+  },
+  "canonical_migration": {
+    "unique_stable_ids": 233,
+    "present_in_canonical_ledgers": 40,
+    "not_yet_classified_in_canonical_ledgers": 193,
+    "deletion_allowed": false,
+    "reason": "Compatibility-пакеты содержат принятые test-design, UNKNOWN oracle и testability semantics, ещё не классифицированные через UPDATE, MERGE, SUPERSEDE или SKIP в четырёх канонических ledger.",
+    "completion_gate": "Каждый из 193 stable ID перенесён в канонический ledger либо получил проверяемое решение SUPERSEDE/SKIP; central checker больше не зависит от package-specific validator."
+  }
+}

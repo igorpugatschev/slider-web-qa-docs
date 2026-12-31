@@ -1,0 +1,650 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_cases": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-001-01",
+              "type": "string"
+            },
+            "expected_tuple": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "typed credential accepted",
+                  "type": "string"
+                },
+                {
+                  "const": "same task-owned identity returned",
+                  "type": "string"
+                },
+                {
+                  "const": "authority present",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "oracle_artifact_pointer": {
+              "const": "/authority_rows/0",
+              "type": "string"
+            },
+            "product_oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "expected_tuple",
+            "oracle_artifact_pointer",
+            "product_oracle_status"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B1-CASE-EF-AUTH-001-02",
+              "type": "string"
+            },
+            "expected_tuple": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "ACCESS_DENIED",
+                  "type": "string"
+                },
+                {
+                  "const": "no identity returned",
+                  "type": "string"
+                },
+                {
+                  "const": "no protected payload returned",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "oracle_artifact_pointer": {
+              "const": "/authority_rows/1",
+              "type": "string"
+            },
+            "product_oracle_status": {
+              "const": "PROVEN_EXPECTED",
+              "type": "string"
+            }
+          },
+          "required": [
+            "case_id",
+            "expected_tuple",
+            "oracle_artifact_pointer",
+            "product_oracle_status"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "automation_credit_semantics": {
+          "const": "ONE_PARENT_BEHAVIOR_FOR_TWO_EXACT_PERMANENT_NODES",
+          "type": "string"
+        },
+        "cleanup_limit_is_observational_blocker": {
+          "const": false,
+          "type": "boolean"
+        },
+        "client_close_is_jwt_revoke": {
+          "const": false,
+          "type": "boolean"
+        },
+        "no_retry": {
+          "const": true,
+          "type": "boolean"
+        },
+        "parent_oracle_inheritance_allowed": {
+          "const": false,
+          "type": "boolean"
+        },
+        "product": {
+          "additionalProperties": false,
+          "properties": {
+            "credit": {
+              "const": 0,
+              "type": "integer"
+            },
+            "pass": {
+              "const": false,
+              "type": "boolean"
+            },
+            "verdict": {
+              "const": "NOT_ISSUED",
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit",
+            "pass",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "product_verdict_issued": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "automation_credit_semantics",
+        "cleanup_limit_is_observational_blocker",
+        "client_close_is_jwt_revoke",
+        "no_retry",
+        "parent_oracle_inheritance_allowed",
+        "product",
+        "product_verdict_issued"
+      ],
+      "type": "object"
+    },
+    "execution": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_count": {
+          "const": 1,
+          "type": "integer"
+        },
+        "cases": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "accepted_tuple_pointer": {
+                  "const": "/accepted_cases/0/expected_tuple",
+                  "type": "string"
+                },
+                "blob_oid": {
+                  "const": "acae54b2cb0d6f0b352023c53cfe9af24b98236b",
+                  "type": "string"
+                },
+                "case_id": {
+                  "const": "B1-CASE-EF-AUTH-001-01",
+                  "type": "string"
+                },
+                "node_id": {
+                  "const": "tests/test_auth_ef_auth_001_case01.py::test_valid_credentials_return_same_identity_on_protected_readback",
+                  "type": "string"
+                },
+                "result": {
+                  "const": "PASS",
+                  "type": "string"
+                },
+                "runtime_credit": {
+                  "const": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "accepted_tuple_pointer",
+                "blob_oid",
+                "case_id",
+                "node_id",
+                "result",
+                "runtime_credit"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "accepted_tuple_pointer": {
+                  "const": "/accepted_cases/1/expected_tuple",
+                  "type": "string"
+                },
+                "blob_oid": {
+                  "const": "dde355aa9353832617eb1126230b0b74c3e0b6f6",
+                  "type": "string"
+                },
+                "case_id": {
+                  "const": "B1-CASE-EF-AUTH-001-02",
+                  "type": "string"
+                },
+                "node_id": {
+                  "const": "tests/test_auth_ef_auth_001_case02.py::test_invalid_credentials_return_access_denied_without_identity_or_protected_payload",
+                  "type": "string"
+                },
+                "result": {
+                  "const": "PASS",
+                  "type": "string"
+                },
+                "runtime_credit": {
+                  "const": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "accepted_tuple_pointer",
+                "blob_oid",
+                "case_id",
+                "node_id",
+                "result",
+                "runtime_credit"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "evidence": {
+          "additionalProperties": false,
+          "properties": {
+            "ceiling": {
+              "const": "CONTROLLER_OBSERVED_TERMINAL_SUMMARY",
+              "type": "string"
+            },
+            "manifest_sha256": {
+              "const": "24e60975583aba7c8900e82c4c011e69bbdd07ae016c4a5d1e5e3f1667c2ba06",
+              "type": "string"
+            },
+            "raw_log_available": {
+              "const": false,
+              "type": "boolean"
+            },
+            "receipt_path": {
+              "const": "docs/knowledge/ef-auth-001-exact2-runtime-evidence/receipt.json",
+              "type": "string"
+            },
+            "receipt_sha256": {
+              "const": "5cd73fc2346108a86f9023faa0da75758b8329ced5a1eb694fbaa421a2b72b1b",
+              "type": "string"
+            },
+            "timestamps_available": {
+              "const": false,
+              "type": "boolean"
+            },
+            "working_directory_available": {
+              "const": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ceiling",
+            "manifest_sha256",
+            "raw_log_available",
+            "receipt_path",
+            "receipt_sha256",
+            "timestamps_available",
+            "working_directory_available"
+          ],
+          "type": "object"
+        },
+        "executed_count": {
+          "const": 2,
+          "type": "integer"
+        },
+        "failed_count": {
+          "const": 0,
+          "type": "integer"
+        },
+        "package_identity": {
+          "const": "EF-AUTH-001-EXACT2-RUNTIME-EVIDENCE-A812EF0",
+          "type": "string"
+        },
+        "passed_count": {
+          "const": 2,
+          "type": "integer"
+        },
+        "retry_count": {
+          "const": 0,
+          "type": "integer"
+        },
+        "run_id": {
+          "const": null,
+          "type": "null"
+        },
+        "run_identity_status": {
+          "const": "NOT_MATERIALIZED",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt_count",
+        "cases",
+        "evidence",
+        "executed_count",
+        "failed_count",
+        "package_identity",
+        "passed_count",
+        "retry_count",
+        "run_id",
+        "run_identity_status"
+      ],
+      "type": "object"
+    },
+    "framework": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_case_mapping_blob_oid": {
+          "const": "0ded85804c722abd1498c7ef88d2b99e089d39ed",
+          "type": "string"
+        },
+        "clean_delivered_commit": {
+          "const": "324c8e075fd1d986fdd59d1dc763f83b7bcad87c",
+          "type": "string"
+        },
+        "content_commit": {
+          "const": "a812ef059595c63c9c3100a203f36c39b89e9cac",
+          "type": "string"
+        },
+        "impact_mapping_blob_oid": {
+          "const": "06ad055c3677c190d200856853151f26c8dc49b1",
+          "type": "string"
+        },
+        "test_layers_blob_oid": {
+          "const": "a1c112da766c300f40dc0d7fea777f6551886e71",
+          "type": "string"
+        }
+      },
+      "required": [
+        "accepted_case_mapping_blob_oid",
+        "clean_delivered_commit",
+        "content_commit",
+        "impact_mapping_blob_oid",
+        "test_layers_blob_oid"
+      ],
+      "type": "object"
+    },
+    "membership": {
+      "additionalProperties": false,
+      "properties": {
+        "automation_behavior_ids": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "EF-AUTH-001",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "behavior_id": {
+          "const": "EF-AUTH-001",
+          "type": "string"
+        },
+        "case_ids": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "B1-CASE-EF-AUTH-001-01",
+              "type": "string"
+            },
+            {
+              "const": "B1-CASE-EF-AUTH-001-02",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "node_ids": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "tests/test_auth_ef_auth_001_case01.py::test_valid_credentials_return_same_identity_on_protected_readback",
+              "type": "string"
+            },
+            {
+              "const": "tests/test_auth_ef_auth_001_case02.py::test_invalid_credentials_return_access_denied_without_identity_or_protected_payload",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "automation_behavior_ids",
+        "behavior_id",
+        "case_ids",
+        "node_ids"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "additionalProperties": false,
+          "properties": {
+            "automation_eligible_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 12,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "const": 2,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 29,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "const": 2,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "automation_eligible_coverage",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "before": {
+          "additionalProperties": false,
+          "properties": {
+            "automation_eligible_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 12,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "const": 1,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            },
+            "runtime_terminal_coverage": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "const": 29,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "const": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "denominator",
+                "numerator"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "automation_eligible_coverage",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        },
+        "delta": {
+          "additionalProperties": false,
+          "properties": {
+            "automation_eligible_coverage": {
+              "const": 1,
+              "type": "integer"
+            },
+            "product_credit": {
+              "const": 0,
+              "type": "integer"
+            },
+            "runtime_terminal_coverage": {
+              "const": 2,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "automation_eligible_coverage",
+            "product_credit",
+            "runtime_terminal_coverage"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "after",
+        "before",
+        "delta"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "automation12_historical": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "docs/knowledge/automation12-membership-oracle-reconciliation.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "7398dfde5e65231dde8559bbca823f4b775b5fac781884a9ba741df20f6ae9f7",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "docs_base_commit": {
+          "const": "a5efb4a3c8c33b4315b63677173bfb2613ea676c",
+          "type": "string"
+        },
+        "oracle_acceptance": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "docs/knowledge/ef-auth-001-oracle-acceptance.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "ce45a2e6457007f4cf6c5cc3fe61effb5a51567bc95c8747916727aea42f7d79",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "runtime29_historical": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "docs/knowledge/runtime29-membership-reconciliation.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "d4d08c88ffcb3c893700a547bdfae525a863637dce61d83ca75b48e4b7b186e2",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "automation12_historical",
+        "docs_base_commit",
+        "oracle_acceptance",
+        "runtime29_historical"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "ef-auth-001-exact2-execution-reconciliation-v1",
+      "type": "string"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_OBSERVATIONAL_RUNTIME_TERMINAL_NOT_PRODUCT_VERDICT",
+      "type": "string"
+    }
+  },
+  "required": [
+    "accepted_cases",
+    "authority",
+    "execution",
+    "framework",
+    "membership",
+    "metrics",
+    "provenance",
+    "schema_version",
+    "status"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,348 @@
+{
+  "adjacent_exclusions": [
+    {
+      "reason": "AI generation is explicitly outside this batch.",
+      "surface": "CreateWithAi TemplateStep"
+    },
+    {
+      "reason": "Role and license are separate axes; neither may be inferred from the other.",
+      "surface": "IUser.role versus IUser.license"
+    },
+    {
+      "reason": "Visible controls do not prove entitlement, persistence or request settlement.",
+      "surface": "AccountLicense and LicenseGuard UI"
+    },
+    {
+      "reason": "Template operations belong to DASH-TPL rows unless exact authority maps otherwise.",
+      "surface": "template tabs and template API actions"
+    }
+  ],
+  "arbitration": {
+    "credit_allowed": false,
+    "default_surface": null,
+    "exact_mapping_allowed": false,
+    "product_oracle": "UNKNOWN",
+    "product_verdict": "NOT_ISSUED",
+    "result": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED",
+    "runtime_executed": false,
+    "scenario_oracle_inheritance": false,
+    "transition_disposition": "NO_CANONICAL_ENTRY"
+  },
+  "artifact_cleanup": {
+    "durable_transfer_status": "NOT_AUTHORIZED",
+    "foreign_watcher_action": "UNTOUCHED",
+    "ignored_package_only": true,
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "DASH_LIC_001_CURRENT_SURFACE_ARBITRATION",
+  "authority": {
+    "accepted_behavior_oracle_status": "UNKNOWN",
+    "authoritative_parent_id": "PARENT-DASHBOARD-LICENSING",
+    "case_authority": "ACCEPTED_EXACT_DESIGN_CASES_WITHOUT_ACTION_MAPPING",
+    "exact_action_mapping": "UNKNOWN",
+    "exact_case_ids": [
+      "B4-CASE-DASH-LIC-001-01",
+      "B4-CASE-DASH-LIC-001-02",
+      "B4-CASE-DASH-LIC-001-03"
+    ],
+    "parent_oracle_status": "UNKNOWN",
+    "requirement_provenance": "INFERRED",
+    "scenario_id": "B4-SCN-DASH-LIC-001",
+    "source_index_pointer": "/rows/DASH-LIC-001/accepted_record",
+    "source_provenance": "CONFIRMED_CANDIDATES_ONLY",
+    "transition_id": "DASH-LIC-001-T01"
+  },
+  "behavior_id": "DASH-LIC-001",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "P1 order and /rows/DASH-LIC-001 @ accepted clean base",
+        "path": "docs/knowledge/baseline-renewal-source-index.json",
+        "purpose": "real next row, cases and exact-action gap"
+      },
+      {
+        "fragment": "DASH-LIC-001 ledger projection @ accepted clean base",
+        "path": "docs/knowledge/baseline-renewal-ledger.json",
+        "purpose": "oracle/testability/action mapping ceiling"
+      },
+      {
+        "fragment": "exact DASH-LIC-001 membership @ accepted clean base",
+        "path": "docs/models/state-machines/state-machines.json",
+        "purpose": "canonical transition absent"
+      }
+    ],
+    "docs_basis": {
+      "accepted_record_canonicalization": "JSON.stringify(canonical(value))",
+      "clean_base_commit": "e102ff0b1888f1da95ccecd2ec58de4b0b3aaa9a",
+      "concurrent_dirty_transfer": {
+        "behavior_id": "PRA-AUTH-SAVE-REFRESH-001",
+        "dirty_paths": [],
+        "disposition": "EXCLUDED_NON_NORMATIVE_SUCCESSOR_DELIVERY",
+        "source_basis_includes_concurrent_drift": false,
+        "successor_content_not_used": true,
+        "successor_head": "e60910917a48ac52149475db26964705b6db9523",
+        "whole_dirty_file_not_used": true
+      },
+      "exact_accepted_subtree_sha256": "741f9fd1687d10078b75d06c448c79101521f7690392aae7e93194d5cb830b18",
+      "exact_pointer": "/rows/DASH-LIC-001/accepted_record",
+      "ledger_sha256_at_clean_base": "ea4da7e3d9c19ca0a1f25c50539401df09781f499f89cd4429473c649909743a",
+      "source_index_sha256_at_clean_base": "d63d357e2036b06053ddce41e656c71adaa7c4108c45420884df2e358906ab5e",
+      "state_machine_catalog_sha256_at_clean_base": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+    },
+    "fallback_reason": null,
+    "indexed_evidence": "SocratiCode update completed before fresh selector search; clean accepted e102ff0 exact reads exclude concurrent PRA transfer.",
+    "qa_memory": "PASS_NO_MATCHING_ENTRIES",
+    "receipt_set_sha256": "89c9b76418dd2fe958c9f9e71107cc404eaf47d84d14c88fd2b2e63bcea34d71",
+    "receipts": [
+      {
+        "id": "SC-DOCS-STATUS-FRESH",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "result": "incremental update completed; 2258 chunks",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DOCS-SELECTOR-FRESH",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "next unresolved P1 after DASH-ENV-001 excluding reconciled/AI/diagrams",
+        "result": "ledger pointer identifies DASH-LIC-001; exact read confirms order and action gap",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DASH-STATUS",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "green, 1219 chunks",
+        "tool": "codebase_status"
+      },
+      {
+        "id": "SC-DASH-SEARCH",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "query": "licensing role entitlement templates sidebar IUser restrictions",
+        "result": "IUser, LicenseGuard, SideMenu, account license and adjacent action pointers",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DASH-TABS",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "TemplatesPageHeader.tsx:22-49",
+        "symbol": "TemplatesPageTabs",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-DASH-SIDEMENU",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "SideMenu.tsx:18-93; 12 callees",
+        "symbol": "SideMenu",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-DASH-USER-TYPES",
+        "project": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "result": "no graph symbols; search exact pointer retained",
+        "target": "src/shared/api/users/types.ts",
+        "tool": "codebase_symbols"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "e102ff0b1888f1da95ccecd2ec58de4b0b3aaa9a",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "CLEAN_SUCCESSOR_EXCLUDED_FROM_FROZEN_BASIS"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "7fc84eb5bd6e608979e14ad2e0e2c02cca4f2958",
+        "path": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend",
+        "worktree": "CLEAN"
+      }
+    ],
+    "source_intelligence_required": true
+  },
+  "current_surface_candidates": [
+    {
+      "mapping_eligibility": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION",
+      "path": "src/widgets/TemplatesPage/ui/TemplatesPageHeader/TemplatesPageHeader.tsx",
+      "recovery": "switch visible template tab",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S01-TEMPLATE-TABS",
+      "symbol": "TemplatesPageTabs",
+      "trigger": "user selects template tab"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION",
+      "path": "src/widgets/Sidebar/ui/SideMenu/ui/SideMenu.tsx",
+      "recovery": "guard team navigation and offer plans",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S02-TEAM-NAV-GUARD",
+      "symbol": "SideMenu",
+      "trigger": "license Free versus non-Free at team menu"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_DATA_SHAPE_NOT_ACTION",
+      "path": "src/shared/api/users/types.ts",
+      "recovery": "represent license name, dates and role in user payload",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S03-USER-LICENSE-TYPE",
+      "symbol": "IUser/IUserLicense/EUserLicenseName",
+      "trigger": "typed current-user response"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_GENERIC_GUARD_NOT_EXACT_ID",
+      "path": "src/features/LicenseGuard/ui/LicenseGuard.tsx",
+      "recovery": "block child and expose plans dialog for Free license",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S04-LICENSE-GUARD",
+      "symbol": "LicenseGuard",
+      "trigger": "protected child interaction under license class"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_DISPLAY_NOT_MUTATION",
+      "path": "src/features/AccountLicense/ui/AccountLicense.tsx",
+      "recovery": "display license, validity, next payment and available actions",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S05-ACCOUNT-DISPLAY",
+      "symbol": "AccountLicense",
+      "trigger": "account license panel renders"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_PURCHASE_ACTION_NOT_MAPPED",
+      "path": "src/features/Plans",
+      "recovery": "present license plan acquisition flow",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S06-PLANS",
+      "symbol": "Plans",
+      "trigger": "user opens or selects a plan"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_SUBSCRIPTION_ACTION_NOT_MAPPED",
+      "path": "src/features/DialogCancelSubscription",
+      "recovery": "request subscription cancellation",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S07-CANCEL-SUBSCRIPTION",
+      "symbol": "DialogCancelSubscription",
+      "trigger": "licensed user invokes cancellation"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_EXCLUDED_AI_SCOPE",
+      "path": "src/features/CreateWithAi/ui/steps/TemplateStep/TemplateStep.tsx",
+      "recovery": "choose initial template tab from license",
+      "repository": "slider-ai-dashboard-frontend",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "DASH-LIC-001-S08-AI-TEMPLATE-DEFAULT",
+      "symbol": "TemplateStep",
+      "trigger": "AI creation template step initializes"
+    }
+  ],
+  "frozen_inventory_projection": {
+    "accepted_transition_inference_allowed": false,
+    "from_state": "LICENSING_A",
+    "to_state": "LICENSING_B"
+  },
+  "frozen_transition": {
+    "classification": "UNCLASSIFIED",
+    "expected_semantics": "UNKNOWN_PRODUCT_ORACLE",
+    "from_state": "UNKNOWN_FROM",
+    "status": "UNKNOWN",
+    "to_state": "UNKNOWN_TO",
+    "transition_id": "DASH-LIC-001-T01"
+  },
+  "ledger_projection": {
+    "accepted_exact_case_oracle_status": "ORACLE_REQUIRED",
+    "exact_action_mapping": "UNKNOWN",
+    "inheritance_allowed": false,
+    "scenario_oracle_status": "UNKNOWN",
+    "testability": "TESTABILITY_CANDIDATE"
+  },
+  "metrics": {
+    "automation": {
+      "before": 3,
+      "current": 3,
+      "delta": 0,
+      "denominator": 12
+    },
+    "oracle_provenance": {
+      "before": 103,
+      "current": 103,
+      "delta": 0,
+      "denominator": 171
+    },
+    "product_parity": {
+      "before": 0,
+      "current": 0,
+      "delta": 0,
+      "denominator": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "before": 5,
+      "current": 5,
+      "delta": 0,
+      "denominator": 29
+    }
+  },
+  "powerpoint": {
+    "applicability": "NOT_APPLICABLE",
+    "implementation_oracle": false,
+    "mapping_allowed": false,
+    "parity": "NOT_APPLICABLE"
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "B4-CASE-DASH-LIC-001-01",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B4-CASE-DASH-LIC-001-02",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "B4-CASE-DASH-LIC-001-03",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    }
+  ],
+  "relocation": {
+    "package_relative_only": true,
+    "required": true
+  },
+  "selector": {
+    "excluded_scopes": [
+      "EF-AI-* (AI generation)",
+      "*DIAG*|*CHART* (backlog)",
+      "rows with accepted current_surface_oracle_reconciliation"
+    ],
+    "predecessor": "DASH-ENV-001",
+    "result": "SELECTED_NEXT_REAL_UNRESOLVED_P1",
+    "selection_basis": "Next accepted P1 after DASH-ENV-001; generic licensing source candidates are not an exact ID-to-action mapping."
+  },
+  "state_machine_catalog": {
+    "accepted_transition_inference_allowed": false,
+    "exact_membership_matches": 0,
+    "status": "NO_CANONICAL_ENTRY"
+  },
+  "surface_semantic_sha256": "40d6376d611e6af272689b39121118de33c9e4fcdf4546faacf71b191a83be1b"
+}

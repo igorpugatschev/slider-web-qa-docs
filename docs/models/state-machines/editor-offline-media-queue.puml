@@ -1,0 +1,30 @@
+@startuml SM-EDITOR-OFFLINE-MEDIA
+title SM-EDITOR-OFFLINE-MEDIA — offline media queue и reconnect
+hide empty description
+skinparam shadowing false
+
+state "Online editor" as Online
+state "Offline local work" as Offline
+state "Local media queued" as Queued
+state "Validation rejected" as Rejected
+state "Reconnect upload" as Uploading
+state "Save pending" as Saving
+state "Known persistence failure" as KnownFailure
+state "Reload read-back" as Reloaded
+state "Cleanup" as Cleanup
+
+[*] --> Online
+Online --> Offline : TR-EDITOR-OFFLINE-MEDIA-001\ntrigger: network offline event\nguard: Editor открыт\nhandler/store: GlobalStateStore.toggleOffline\nAPI: health/save network unavailable\npersistence: текущий local store не очищается\nhydration/render: user-visible offline modal, работа доступна\noracle: REQ-EDITOR-ERROR-OFFLINE-001\nerror/race/cleanup: debug-only console не является oracle
+Offline --> Rejected : TR-EDITOR-OFFLINE-MEDIA-002\ntrigger: invalid media drop\nguard: file validation fails\nhandler/store: drop handler прекращает add\nAPI: upload request отсутствует\npersistence: queue/item не создаётся\nhydration/render: user error без потери editor context\noracle: TESTABILITY_GAP для exact validation matrix\nerror/race/cleanup: temporary local resource удаляется
+Offline --> Queued : TR-EDITOR-OFFLINE-MEDIA-003\ntrigger: валидный image drop\nguard: браузер допускает local Blob URL\nhandler/store: add media item -> ItemStore\nAPI: offline upload не завершается\npersistence: local media snapshot/IDB\nhydration/render: изображение видно локально\noracle: REQ-EDITOR-OFFLINE-MEDIA-001\nerror/race/cleanup: local preview не доказывает server persistence
+Queued --> Uploading : TR-EDITOR-OFFLINE-MEDIA-004\ntrigger: reconnect + save\nguard: media остаётся local URL\nhandler/store: getSaveObj -> syncUploadedMedia -> uploadLocalMedia\nAPI: media upload до presentation save\npersistence: ожидается server src\nhydration/render: local item ждёт remote src\noracle: TC-EDITOR-OFFLINE-DROP-PERSISTENCE-001\nerror/race/cleanup: upload max attempts=3; лишние duplicate requests не приняты
+Uploading --> Uploading : TR-EDITOR-OFFLINE-MEDIA-005\ntrigger: upload transient failure\nguard: attempts < 3\nhandler/store: uploadLocalMedia retry\nAPI: повтор media upload\npersistence: server src ещё не подтверждён\nhydration/render: local preview сохраняется\noracle: TESTABILITY_GAP retry/backoff/request count\nerror/race/cleanup: после третьей попытки retry прекращается
+Uploading --> Saving : TR-EDITOR-OFFLINE-MEDIA-006\ntrigger: upload success\nguard: remote src не является local URL\nhandler/store: syncUploadedMedia -> getSaveObj\nAPI: POST /api/rest_presentation mode=set после upload\npersistence: payload содержит remote media src\nhydration/render: save terminal response\noracle: REQ-EDITOR-OFFLINE-MEDIA-001\nerror/race/cleanup: ordered request ledger обязателен
+Uploading --> KnownFailure : TR-EDITOR-OFFLINE-MEDIA-007\ntrigger: upload/save exhausted or remote src absent\nguard: после reconnect server read-back не доказан\nhandler/store: savePresentation returns false или local media обнуляется\nAPI: failed upload/POST mode=set\npersistence: известное отклонение accepted requirement\nhydration/render: local image может скрывать failure\noracle: DEC-EDITOR-OFFLINE-MEDIA-PERSISTENCE-001\nerror/race/cleanup: no product PASS до обязательного retest
+Saving --> Reloaded : TR-EDITOR-OFFLINE-MEDIA-008\ntrigger: reload/read-back\nguard: save success заявлен\nhandler/store: LoadSlidesStore.fetchPresentation\nAPI: POST /api/rest_presentation mode=get\npersistence: payload должен содержать server src\nhydration/render: image остаётся после reload\noracle: TC-EDITOR-OFFLINE-DROP-PERSISTENCE-001\nerror/race/cleanup: flow needs-refresh пока known failure не закрыт
+Reloaded --> Cleanup : TR-EDITOR-OFFLINE-MEDIA-009\ntrigger: restore disposable fixture\nguard: исходный payload сохранён\nhandler/store: restore presentation snapshot\nAPI: POST mode=set -> mode=get\npersistence: test media удалена\nhydration/render: исходный slide восстановлен\noracle: MANUAL cleanup evidence\nerror/race/cleanup: cleanup debt отделяется от product result
+
+Rejected --> [*]
+KnownFailure --> [*]
+Cleanup --> [*]
+@enduml

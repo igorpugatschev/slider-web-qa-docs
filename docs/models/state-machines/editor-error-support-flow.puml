@@ -1,0 +1,31 @@
+@startuml SM-EDITOR-ERROR-SUPPORT
+title SM-EDITOR-ERROR-SUPPORT — ErrorModal и обращение в поддержку
+hide empty description
+skinparam shadowing false
+
+state "Active context" as Context
+state "Library tree request" as LibraryRequest
+state "Sketchfab search request" as SketchfabRequest
+state "ErrorModal" as ErrorModal
+state "SupportModal" as SupportModal
+state "Support sending" as Sending
+state "Support error" as SendError
+state "Context restored" as Restored
+state "Reload cleared" as Reloaded
+
+[*] --> Context
+Context --> ErrorModal : TR-EDITOR-ERROR-SUPPORT-001\ntrigger: invalid/oversized file\nguard: client validation fails\nhandler/store: file handler -> error config\nAPI: upload request отсутствует\npersistence: invalid file не сохранён\nhydration/render: ErrorModal above active popover\noracle: REQ-EDITOR-ERROR-LAYER-001/004\nerror/race/cleanup: temporary file selection очищается
+Context --> LibraryRequest : TR-EDITOR-ERROR-SUPPORT-002\ntrigger: открыть Library popover/tree\nguard: Library context доступен\nhandler/store: useLibraryExplorer.getTree\nAPI: GET /api/v3/library/tree\npersistence: до success не предполагается\nhydration/render: Library popover остаётся открыт в pending state\noracle: TC-EDITOR-ERROR-LIBRARY-LAYER-001 setup\nerror/race/cleanup: delayed response не закрывает Library context
+LibraryRequest --> ErrorModal : TR-EDITOR-ERROR-SUPPORT-003\ntrigger: Library tree GET network/backend failure\nguard: getTree rejects; catch entered\nhandler/store: useLibraryExplorer catch -> UiStore.showError({method: GET_TREE, path: getTree})\nAPI: failed GET /api/v3/library/tree\npersistence: error context session-only\nhydration/render: ErrorModal visible above Library popover\noracle: REQ-EDITOR-ERROR-LAYER-001; TC-EDITOR-ERROR-LIBRARY-LAYER-001\nerror/race/cleanup: console-only error без видимого modal является FAIL
+Context --> SketchfabRequest : TR-EDITOR-ERROR-SUPPORT-011\ntrigger: открыть 3D/Sketchfab и выполнить поиск\nguard: Sketchfab context и service key доступны\nhandler/store: SketchfabPopoverContent.getModels\nAPI: GET https://api.sketchfab.com/v3/search\npersistence: поисковый запрос не создаёт product entity\nhydration/render: Sketchfab popover остаётся открыт в pending state\noracle: TC-EDITOR-ERROR-3D-SKETCHFAB-001 setup\nerror/race/cleanup: delayed response не закрывает Sketchfab context
+SketchfabRequest --> ErrorModal : TR-EDITOR-ERROR-SUPPORT-012\ntrigger: Sketchfab search 500/network failure\nguard: getModels rejects\nhandler/store: UiStore.showError method=GET_MODELS path=getModels\nAPI: failed GET https://api.sketchfab.com/v3/search\npersistence: error context session-only\nhydration/render: «Не удалось получить модели» visible above Sketchfab popover\noracle: REQ-EDITOR-ERROR-LAYER-005; TC-EDITOR-ERROR-3D-SKETCHFAB-001\nerror/race/cleanup: api.sketchfab.com failure ожидаем; другие 5xx являются FAIL
+ErrorModal --> ErrorModal : TR-EDITOR-ERROR-SUPPORT-004\ntrigger: duplicate same error event\nguard: modal уже открыт\nhandler/store: ModalStore updates current error\nAPI: новый support request отсутствует\npersistence: один active error context\nhydration/render: один доступный dialog/control set\noracle: TESTABILITY_GAP duplicate-event idempotency\nerror/race/cleanup: stacked invisible dialogs запрещены как test oracle
+ErrorModal --> Restored : TR-EDITOR-ERROR-SUPPORT-005\ntrigger: confirmation/close\nguard: visible accessible control\nhandler/store: modal close action\nAPI: network request отсутствует\npersistence: source entity не меняется\nhydration/render: пользователь возвращается в исходный popover\noracle: REQ-EDITOR-ERROR-LAYER-002/003\nerror/race/cleanup: focus return проверяется отдельно
+ErrorModal --> SupportModal : TR-EDITOR-ERROR-SUPPORT-006\ntrigger: «Написать в поддержку»\nguard: error id/context доступен\nhandler/store: ErrorModal -> SupportModal\nAPI: до submit request отсутствует\npersistence: error context передан форме\nhydration/render: support form visible\noracle: REQ-EDITOR-ERROR-LAYER-006\nerror/race/cleanup: cancel должен вернуть исходную ошибку
+SupportModal --> Sending : TR-EDITOR-ERROR-SUPPORT-007\ntrigger: submit support form\nguard: обязательные поля валидны\nhandler/store: support submit handler\nAPI: support request\npersistence: ticket/message только после success\nhydration/render: pending state\noracle: TESTABILITY_GAP exact endpoint/response\nerror/race/cleanup: duplicate submit должен быть bounded
+Sending --> SendError : TR-EDITOR-ERROR-SUPPORT-008\ntrigger: support network/backend error\nguard: request terminal failure\nhandler/store: form keeps error context\nAPI: failed support request\npersistence: ticket creation не доказано\nhydration/render: retry/no-retry decision visible\noracle: TESTABILITY_GAP support retry policy\nerror/race/cleanup: не терять исходный error id
+SupportModal --> Restored : TR-EDITOR-ERROR-SUPPORT-009\ntrigger: cancel/back\nguard: исходный error context сохранён\nhandler/store: close SupportModal -> ErrorModal/context\nAPI: request отсутствует\npersistence: session context очищается при final close\nhydration/render: исходный context восстановлен\noracle: TC-EDITOR-ERROR-SUPPORT-CONTEXT-001\nerror/race/cleanup: reload очищает ephemeral modal state
+Restored --> Reloaded : TR-EDITOR-ERROR-SUPPORT-010\ntrigger: reload/read-back\nguard: нет незавершённого submit\nhandler/store: application hydration\nAPI: обычные load requests\npersistence: ErrorModal не является persisted product entity\nhydration/render: editor открывается без stale dialog\noracle: TESTABILITY_GAP ephemeral-state reload\nerror/race/cleanup: stale modal/context не переносится
+
+Reloaded --> [*]
+@enduml

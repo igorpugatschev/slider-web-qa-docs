@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "after": {
+      "type": "object"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "product": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "rows": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "behavior_id": {
+            "type": "string"
+          },
+          "cases": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "contract_key": {
+            "type": "object"
+          },
+          "credit": {
+            "type": "object"
+          },
+          "group": {
+            "enum": [
+              "AUTH_OTHER",
+              "LIBRARY",
+              "SHAPES"
+            ]
+          },
+          "inventory": {
+            "enum": [
+              "RETAIN_EXISTING_CLASSIFICATION",
+              "UNCLASSIFIED"
+            ]
+          },
+          "linkage": {
+            "type": "object"
+          },
+          "oracle": {
+            "type": "object"
+          },
+          "product_verdict": {
+            "const": "NOT_ISSUED"
+          },
+          "scenario_id": {
+            "type": "string"
+          },
+          "source_package": {
+            "type": "string"
+          },
+          "testability": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "behavior_id",
+          "cases",
+          "contract_key",
+          "credit",
+          "group",
+          "inventory",
+          "linkage",
+          "oracle",
+          "product_verdict",
+          "scenario_id",
+          "source_package",
+          "testability"
+        ],
+        "type": "object"
+      },
+      "maxItems": 43,
+      "minItems": 43,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "slider-ai-accepted43-design-linkage-v1"
+    },
+    "status": {
+      "const": "ACCEPTED_QA_DESIGN_NOT_PRODUCT_PASS"
+    }
+  },
+  "required": [
+    "after",
+    "counts",
+    "product",
+    "provenance",
+    "rows",
+    "schema_version",
+    "status"
+  ],
+  "type": "object"
+}

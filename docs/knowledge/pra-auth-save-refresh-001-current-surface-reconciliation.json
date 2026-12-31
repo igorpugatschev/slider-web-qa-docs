@@ -1,0 +1,339 @@
+{
+  "adjacent_exclusions": [
+    {
+      "reason": "Terminal session-expiry UI is not necessarily save-refresh replay.",
+      "surface": "Invalid session modal branch"
+    },
+    {
+      "reason": "Auth lifecycle adjacency does not establish save retry identity.",
+      "surface": "login/verify/logout"
+    },
+    {
+      "reason": "Different route and client seam; no exact accepted mapping.",
+      "surface": "dashboard_save_pres legacy route"
+    },
+    {
+      "reason": "Developer scripts are source evidence only, not accepted fixture or Product verdict.",
+      "surface": "dev_test/auth scripts"
+    }
+  ],
+  "arbitration": {
+    "accepted_scenario_oracle": "PROVEN_EXPECTED",
+    "credit_allowed": false,
+    "default_surface": null,
+    "exact_case_oracle": "UNKNOWN_NO_EXACT_CASE_TUPLE",
+    "exact_mapping_allowed": false,
+    "named_blocker": "AUTH_FIXTURE_REQUIRED",
+    "product_oracle": "PROVEN_EXPECTED_SCENARIO_ONLY",
+    "product_verdict": "NOT_ISSUED",
+    "result": "CURRENT_SURFACES_ATOMIZED_TESTABILITY_AUTHORITY_REQUIRED",
+    "runtime_executed": false,
+    "scenario_oracle_inheritance": false,
+    "transition_disposition": "NO_CANONICAL_ENTRY"
+  },
+  "artifact_cleanup": {
+    "durable_transfer_status": "NOT_AUTHORIZED",
+    "foreign_watcher_action": "UNTOUCHED",
+    "ignored_package_only": true,
+    "live_actions": false,
+    "tracked_edits": false
+  },
+  "artifact_kind": "PRA_AUTH_SAVE_REFRESH_001_CURRENT_SURFACE_ARBITRATION",
+  "authority": {
+    "accepted_scenario_oracle_status": "PROVEN_EXPECTED",
+    "authoritative_parent_id": null,
+    "case_authority": "ACCEPTED_CASE_MEMBERSHIP_WITHOUT_EXACT_CASE_ORACLE_TUPLES",
+    "exact_case_ids": [
+      "PRA-CASE-AUTH-SAVE-REFRESH-001-01",
+      "PRA-CASE-AUTH-SAVE-REFRESH-001-02"
+    ],
+    "exact_case_oracle_status": "UNKNOWN_NO_EXACT_CASE_TUPLE",
+    "named_blocker": "AUTH_FIXTURE_REQUIRED",
+    "requirement_id": "REQ-EDITOR-AUTH-SAVE-REFRESH-001",
+    "requirement_provenance": "ACCEPTED_DESIGN_LINKAGE",
+    "scenario_id": "PRA-SCN-AUTH-SAVE-REFRESH-001",
+    "source_index_pointer": "/rows/PRA-AUTH-SAVE-REFRESH-001/accepted_record",
+    "source_provenance": "CONFIRMED_AGGREGATE_ONLY",
+    "testability_status": "BLOCKED_PENDING_EXACT_AUTHORITY",
+    "transition_id": null
+  },
+  "behavior_id": "PRA-AUTH-SAVE-REFRESH-001",
+  "context_gate_v1": {
+    "channel": "SOCRATICODE_FIRST",
+    "context7": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION",
+    "direct_exact_reads": [
+      {
+        "fragment": "/rows/PRA-AUTH-SAVE-REFRESH-001 @ clean base",
+        "path": "docs/knowledge/baseline-renewal-source-index.json",
+        "purpose": "selector, accepted scenario/cases and subtree hash"
+      },
+      {
+        "fragment": "/behaviors/PRA-AUTH-SAVE-REFRESH-001 @ clean base",
+        "path": "docs/knowledge/baseline-renewal-ledger.json",
+        "purpose": "P0, cases, PROVEN_EXPECTED and BLOCKED status"
+      },
+      {
+        "fragment": "exact behavior membership @ clean base",
+        "path": "docs/models/state-machines/state-machines.json",
+        "purpose": "prove canonical transition absent"
+      }
+    ],
+    "docs_basis": {
+      "accepted_record_canonicalization": "JSON.stringify(canonical(value))",
+      "clean_base_commit": "83742562a064cf2a5b9efc8bd1801ef6cc107dea",
+      "concurrent_dirty_transfer": {
+        "behavior_id": "EF-HYD-001",
+        "dirty_paths": [
+          "docs/knowledge/baseline-renewal-ledger.json",
+          "docs/knowledge/baseline-renewal-source-index.json",
+          "docs/knowledge/ef-hyd-001-current-surface-reconciliation.json",
+          "docs/knowledge/ef-hyd-001-current-surface-reconciliation.schema.json",
+          "scripts/check-qa-docs.js",
+          "scripts/ef-hyd-001-current-surface-reconciliation.js",
+          "scripts/tests/check-qa-docs.test.js",
+          "scripts/tests/ef-hyd-001-current-surface-reconciliation.test.js"
+        ],
+        "disposition": "EXCLUDED_NON_NORMATIVE_CONCURRENT_TRANSFER",
+        "source_basis_includes_concurrent_drift": false,
+        "whole_dirty_file_not_used": true
+      },
+      "exact_accepted_subtree_sha256": "d89a713fa0fecf2e86d8e95e0af691a7d3107faa893ce6ba3555471ba8c0d9b2",
+      "exact_pointer": "/rows/PRA-AUTH-SAVE-REFRESH-001/accepted_record",
+      "ledger_sha256_at_clean_base": "b1269503344a1c5909e03dff71be1ed6dc8b8062bec75552eb6f1aec6a7d30f6",
+      "source_index_sha256_at_clean_base": "d1af70b71b553f33098f5f1a2e21286614176796565e96f606e053e669ee824f",
+      "state_machine_catalog_sha256_at_clean_base": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+    },
+    "fallback_reason": null,
+    "indexed_evidence": "Actual SocratiCode receipts; indexed SHA API not exposed, equality with Git SHA not inferred.",
+    "qa_memory": "PASS_NO_MATCHING_ENTRIES",
+    "receipt_set_sha256": "59d7744ef38d758604b7c2d11bfdf92b9ea9f045369e1ee9e0620d8138c6fac9",
+    "receipts": [
+      {
+        "id": "SC-DOCS-SELECTOR",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "next real unresolved P0 after EF-ITEM-001 excluding reconciled and backlog",
+        "result": "Only following accepted P0 is PRA-AUTH-SAVE-REFRESH-001.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-DOCS-AUTHORITY",
+        "project": "/home/qa/slider/slider-qa-docs",
+        "query": "PRA-AUTH-SAVE-REFRESH-001 accepted43 design linkage exact expected named blocker",
+        "result": "Requirement REQ-EDITOR-AUTH-SAVE-REFRESH-001; scenario PROVEN_EXPECTED; blocker AUTH_FIXTURE_REQUIRED; exact case tuples absent.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-EDITOR-SEARCH",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "query": "PRA auth save refresh presentation save authentication token refresh retry current source",
+        "result": "main.ts, auth.ts, UserStore.ts and main.test.ts pointers.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-FLASK-SEARCH",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "query": "presentation save auth refresh token current route",
+        "result": "api_rest_presentation mode=set auth gate and auth endpoint context.",
+        "tool": "codebase_search"
+      },
+      {
+        "id": "SC-EDITOR-REQUEST",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "result": "src/services/main.ts:225-284.",
+        "symbol": "GlobalRequestAPI",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-EDITOR-BODY-AUTH",
+        "project": "/Volumes/SliderCS/slider/slider-web-editor",
+        "result": "src/services/main.ts:35-38.",
+        "symbol": "shouldRefreshAfterBodyAuthError",
+        "tool": "codebase_symbol"
+      },
+      {
+        "id": "SC-FLASK-SAVE",
+        "project": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "result": "route/api/route.py:1727-1757.",
+        "symbol": "api_rest_presentation",
+        "tool": "codebase_symbol"
+      }
+    ],
+    "repositories": [
+      {
+        "branch": "main",
+        "git_sha": "83742562a064cf2a5b9efc8bd1801ef6cc107dea",
+        "path": "/home/qa/slider/slider-qa-docs",
+        "worktree": "DIRTY_WITH_EXCLUDED_EF_HYD_001_TRANSFER"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+        "path": "/Volumes/SliderCS/slider/slider-web-editor",
+        "worktree": "CLEAN"
+      },
+      {
+        "branch": "stage",
+        "git_sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+        "path": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+        "worktree": "CLEAN"
+      }
+    ],
+    "source_intelligence_required": true
+  },
+  "current_surface_candidates": [
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_EXACT_AUTH_FIXTURE",
+      "path": "src/services/main.ts",
+      "repository": "slider-web-editor",
+      "retry_semantics": "refresh then guarded replay",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S01-HTTP-401",
+      "symbol": "response error interceptor",
+      "trigger": "HTTP 401 from protected save"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_EXACT_AUTH_FIXTURE",
+      "path": "src/services/main.ts",
+      "repository": "slider-web-editor",
+      "retry_semantics": "refresh then guarded replay",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S02-HTTP-403",
+      "symbol": "response error interceptor",
+      "trigger": "HTTP 403 from protected save"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_EXACT_AUTH_FIXTURE",
+      "path": "src/services/main.ts",
+      "repository": "slider-web-editor",
+      "retry_semantics": "refresh then guarded replay",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S03-BODY-ACCESS-DENIED",
+      "symbol": "shouldRefreshAfterBodyAuthError",
+      "trigger": "HTTP 200 body Access is denied / Anonymous False"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_LOW_LEVEL_NON_EQUIVALENT",
+      "path": "src/services/api/auth.ts",
+      "repository": "slider-web-editor",
+      "retry_semantics": "returns token bundle only",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S04-REFRESH-ENDPOINT",
+      "symbol": "authApi.refresh",
+      "trigger": "POST /api/v1/auth/refresh"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_CONCURRENCY_ORACLE_BOUND",
+      "path": "src/services/main.ts",
+      "repository": "slider-web-editor",
+      "retry_semantics": "wait for shared refresh owner then replay",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S05-SHARED-REFRESH",
+      "symbol": "isVerifyingTokens wait branch",
+      "trigger": "concurrent auth failures"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_EXACT_CASE_BOUND",
+      "path": "src/services/main.ts",
+      "repository": "slider-web-editor",
+      "retry_semantics": "prevents repeated refresh loop",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S06-ONE-RETRY-GUARD",
+      "symbol": "RETRIED_AFTER_AUTH_ERROR",
+      "trigger": "same request already retried"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_UNTIL_FAILURE_CASE_BOUND",
+      "path": "src/store/UserStore.ts",
+      "repository": "slider-web-editor",
+      "retry_semantics": "redirect/login recovery candidate",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S07-REFRESH-FAILURE",
+      "symbol": "UserStore.refreshTokens / redirectToLogin",
+      "trigger": "refresh rejected or refresh token invalid"
+    },
+    {
+      "mapping_eligibility": "FORBIDDEN_CROSS_REPO_BOUNDARY_UNBOUND",
+      "path": "route/api/route.py",
+      "repository": "flask-slider-webeditor",
+      "retry_semantics": "HTTP 401 source response; client owns refresh",
+      "settlement": "CANDIDATE_ONLY_NO_DEFAULT",
+      "surface_id": "PRA-AUTH-S08-FLASK-SAVE-GATE",
+      "symbol": "api_rest_presentation",
+      "trigger": "POST mode=set with unauthorized optional-jwt identity"
+    }
+  ],
+  "frozen_transition": null,
+  "metrics": {
+    "automation": {
+      "before": 3,
+      "current": 3,
+      "delta": 0,
+      "denominator": 12
+    },
+    "oracle_provenance": {
+      "before": 103,
+      "current": 103,
+      "delta": 0,
+      "denominator": 171
+    },
+    "product_parity": {
+      "before": 0,
+      "current": 0,
+      "delta": 0,
+      "denominator": 52,
+      "verdict": "NOT_ISSUED"
+    },
+    "runtime": {
+      "before": 5,
+      "current": 5,
+      "delta": 0,
+      "denominator": 29
+    }
+  },
+  "powerpoint": {
+    "applicability": "NOT_APPLICABLE",
+    "implementation_oracle": false,
+    "mapping_allowed": false,
+    "parity": "NOT_APPLICABLE"
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "PRA-CASE-AUTH-SAVE-REFRESH-001-01",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN_NO_EXACT_CASE_TUPLE",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    },
+    {
+      "case_id": "PRA-CASE-AUTH-SAVE-REFRESH-001-02",
+      "credit_allowed": false,
+      "exact_mapping_allowed": false,
+      "product_oracle_status": "UNKNOWN_NO_EXACT_CASE_TUPLE",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_selection": "UNRESOLVED_NO_DEFAULT"
+    }
+  ],
+  "relocation": {
+    "package_relative_only": true,
+    "required": true
+  },
+  "selector": {
+    "excluded_scopes": [
+      "EF-HYD-002..005 (already reconciled)",
+      "EF-AI-* (AI generation)",
+      "*DIAG*|*CHART* (backlog)"
+    ],
+    "predecessor": "EF-ITEM-001",
+    "result": "SELECTED_ONLY_REAL_REMAINING_P0_AFTER_ITEM001",
+    "selection_basis": "Only following accepted P0 row in source-index order; no invented ID."
+  },
+  "state_machine_catalog": {
+    "accepted_transition_inference_allowed": false,
+    "exact_membership_matches": 0,
+    "status": "NO_CANONICAL_ENTRY"
+  },
+  "surface_semantic_sha256": "1b118b1816eeabe6d516b55cb30998831206a079f72a36c84e6ad40f26aeef5e"
+}

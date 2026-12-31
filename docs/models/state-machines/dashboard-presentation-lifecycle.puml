@@ -1,0 +1,28 @@
+@startuml SM-DASHBOARD-PRESENTATION
+title SM-DASHBOARD-PRESENTATION — presentation/template lifecycle Dashboard
+hide empty description
+skinparam shadowing false
+
+state "List hydration" as Loading
+state "Active presentation" as Active
+state "Validation rejected" as Rejected
+state "Renaming" as Renaming
+state "Trash" as Trash
+state "Mutation error" as MutationError
+state "Cleanup" as Cleanup
+
+[*] --> Loading : TR-DASHBOARD-PRESENTATION-001\ntrigger: открыть /dashboard/presentations\nguard: авторизация валидна\nhandler/store: getPresentation query\nAPI: GET /api/v1/dashboard/presentation?title=my\npersistence: read-only list\nhydration/render: cards/title/cover + pagination\noracle: TC-DASH-001/TC-DASHUI-001\nerror/race/cleanup: delayed query ждётся bounded assertion
+Loading --> Active : TR-DASHBOARD-PRESENTATION-002\ntrigger: list success\nguard: response.success\nhandler/store: query cache hydrate\nAPI: GET response 200\npersistence: entity ids доступны test fixture\nhydration/render: карточки отображены\noracle: TC-DASH-001\nerror/race/cleanup: duplicate ids в pages должны классифицироваться
+Active --> Rejected : TR-DASHBOARD-PRESENTATION-003\ntrigger: rename >50 или invalid type\nguard: validation fails\nhandler/store: editable title/mutation validation\nAPI: POST /api/v1/presentation/rename может вернуть 422\npersistence: исходный title сохранён\nhydration/render: validation error, card unchanged\noracle: TC-DASH-010/011\nerror/race/cleanup: known 502 не маскировать как accepted result
+Active --> Active : TR-DASHBOARD-PRESENTATION-004\ntrigger: create from template\nguard: выбран доступный template\nhandler/store: handleCreatePresentation\nAPI: POST /api/rest_presentation, затем GET list\npersistence: новый presentation_id\nhydration/render: Editor route/card после read-back\noracle: TC-DASH-006..008/TC-DASHUI-003\nerror/race/cleanup: cleanup только disposable presentation
+Active --> Renaming : TR-DASHBOARD-PRESENTATION-005\ntrigger: submit valid title\nguard: 1..50 chars\nhandler/store: rename mutation\nAPI: POST /api/v1/presentation/rename -> GET list\npersistence: title обновлён\nhydration/render: card показывает новый title\noracle: TC-DASH-009/012\nerror/race/cleanup: stale cache не является persistence proof
+Active --> Active : TR-DASHBOARD-PRESENTATION-006\ntrigger: duplicate card\nguard: source active и доступен\nhandler/store: duplicatePresentation -> optimistic temp card\nAPI: POST /api/v1/presentation/<id>/duplicate -> GET/read-back\npersistence: новый id и copied slide structure\nhydration/render: copy card replaces temp placeholder\noracle: TC-DASH-015..017\nerror/race/cleanup: temporary id удаляется после settlement
+Active --> Active : TR-DASHBOARD-PRESENTATION-007\ntrigger: duplicate action повторена до ответа\nguard: first mutation pending\nhandler/store: duplicate mutation state\nAPI: возможны два POST duplicate\npersistence: idempotency не определена\nhydration/render: число copies проверяется read-back\noracle: TESTABILITY_GAP duplicate-click policy\nerror/race/cleanup: удалить все QA-owned copies
+Active --> Trash : TR-DASHBOARD-PRESENTATION-008\ntrigger: delete + confirm\nguard: disposable active presentation\nhandler/store: deletePresentation mutation\nAPI: DELETE /api/v1/dashboard/presentation/<id>, затем GET my/trash\npersistence: membership перемещён в trash\nhydration/render: card исчезает из my и видна в trash\noracle: TC-DASH-021/TC-DASHUI-006\nerror/race/cleanup: shared entity deletion OUT_OF_SCOPE_WITH_REASON
+Trash --> Active : TR-DASHBOARD-PRESENTATION-009\ntrigger: restore\nguard: entity находится в trash\nhandler/store: restorePresentation mutation\nAPI: PUT /api/v1/dashboard/presentation/<id> -> GET my\npersistence: active membership восстановлен\nhydration/render: card возвращается\noracle: TC-DASH-022\nerror/race/cleanup: retry только после terminal error
+Active --> MutationError : TR-DASHBOARD-PRESENTATION-010\ntrigger: backend/network error\nguard: mutation failed\nhandler/store: mutation onError/query rollback\nAPI: failed create/rename/duplicate/delete/restore\npersistence: success не предполагается\nhydration/render: temp entity removed/error visible\noracle: TESTABILITY_GAP unified UI error/retry\nerror/race/cleanup: manual retry; no blind auto-retry
+Renaming --> Active : TR-DASHBOARD-PRESENTATION-011\ntrigger: success + reload/read-back\nguard: mutation settled\nhandler/store: invalidate query -> getPresentation\nAPI: GET list after mutation\npersistence: server title/entity state\nhydration/render: card reflects persisted state\noracle: TC-DASH-009\nerror/race/cleanup: eventual consistency bounded by query settlement
+Active --> Cleanup : TR-DASHBOARD-PRESENTATION-012\ntrigger: test cleanup\nguard: all created ids QA-owned\nhandler/store: delete/restore according fixture contract\nAPI: DELETE/PUT + GET read-back\npersistence: baseline membership restored\nhydration/render: no residual QA cards\noracle: AUTOMATED fixture cleanup evidence\nerror/race/cleanup: cleanup debt reported separately
+
+Cleanup --> [*]
+@enduml

@@ -1,0 +1,1377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Рекурсивно закрытая exact-схема неизменяемого arbitration artifact.",
+  "properties": {
+    "adjacent_exclusions": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "AI generation is explicitly outside this batch."
+            },
+            "surface": {
+              "const": "CreateWithAi TemplateStep"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Cover operations are adjacent current source and absent from the accepted DASH-TPL-003 candidate list."
+            },
+            "surface": {
+              "const": "template cover upload/delete helpers"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "Presentation operations are a distinct authority domain and cannot be inherited by a template row."
+            },
+            "surface": {
+              "const": "presentation dashboard operations"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "const": "A route literal is not an exact accepted action, transition, settlement or oracle."
+            },
+            "surface": {
+              "const": "API.templates base path literal"
+            }
+          },
+          "required": [
+            "reason",
+            "surface"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "arbitration": {
+      "additionalProperties": false,
+      "properties": {
+        "credit_allowed": {
+          "const": false
+        },
+        "default_surface": {
+          "const": null
+        },
+        "exact_mapping_allowed": {
+          "const": false
+        },
+        "product_oracle": {
+          "const": "UNKNOWN"
+        },
+        "product_verdict": {
+          "const": "NOT_ISSUED"
+        },
+        "result": {
+          "const": "CURRENT_SURFACES_ATOMIZED_ORACLE_REQUIRED"
+        },
+        "runtime_executed": {
+          "const": false
+        },
+        "scenario_oracle_inheritance": {
+          "const": false
+        },
+        "transition_disposition": {
+          "const": "NO_CANONICAL_ENTRY"
+        }
+      },
+      "required": [
+        "credit_allowed",
+        "default_surface",
+        "exact_mapping_allowed",
+        "product_oracle",
+        "product_verdict",
+        "result",
+        "runtime_executed",
+        "scenario_oracle_inheritance",
+        "transition_disposition"
+      ],
+      "type": "object"
+    },
+    "artifact_cleanup": {
+      "additionalProperties": false,
+      "properties": {
+        "durable_transfer_status": {
+          "const": "NOT_AUTHORIZED"
+        },
+        "foreign_watcher_action": {
+          "const": "UNTOUCHED"
+        },
+        "ignored_package_only": {
+          "const": true
+        },
+        "live_actions": {
+          "const": false
+        },
+        "tracked_edits": {
+          "const": false
+        }
+      },
+      "required": [
+        "durable_transfer_status",
+        "foreign_watcher_action",
+        "ignored_package_only",
+        "live_actions",
+        "tracked_edits"
+      ],
+      "type": "object"
+    },
+    "artifact_kind": {
+      "const": "DASH_TPL_003_CURRENT_SURFACE_ARBITRATION"
+    },
+    "authority": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_behavior_oracle_status": {
+          "const": "UNKNOWN"
+        },
+        "authoritative_parent_id": {
+          "const": "PARENT-DASHBOARD-TEMPLATES"
+        },
+        "case_authority": {
+          "const": "ACCEPTED_EXACT_DESIGN_CASES_WITHOUT_ACTION_MAPPING"
+        },
+        "exact_action_mapping": {
+          "const": "UNKNOWN"
+        },
+        "exact_case_ids": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "B4-CASE-DASH-TPL-003-01"
+            },
+            {
+              "const": "B4-CASE-DASH-TPL-003-02"
+            },
+            {
+              "const": "B4-CASE-DASH-TPL-003-03"
+            }
+          ],
+          "type": "array"
+        },
+        "parent_oracle_status": {
+          "const": "UNKNOWN"
+        },
+        "requirement_provenance": {
+          "const": "INFERRED"
+        },
+        "scenario_id": {
+          "const": "B4-SCN-DASH-TPL-003"
+        },
+        "source_index_pointer": {
+          "const": "/rows/DASH-TPL-003/accepted_record"
+        },
+        "source_provenance": {
+          "const": "CONFIRMED_CANDIDATES_ONLY"
+        },
+        "transition_id": {
+          "const": "DASH-TPL-003-T01"
+        }
+      },
+      "required": [
+        "accepted_behavior_oracle_status",
+        "authoritative_parent_id",
+        "case_authority",
+        "exact_action_mapping",
+        "exact_case_ids",
+        "parent_oracle_status",
+        "requirement_provenance",
+        "scenario_id",
+        "source_index_pointer",
+        "source_provenance",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "behavior_id": {
+      "const": "DASH-TPL-003"
+    },
+    "context_gate_v1": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "const": "SOCRATICODE_FIRST"
+        },
+        "context7": {
+          "const": "SKIP_NO_EXTERNAL_API_OR_LIBRARY_DECISION"
+        },
+        "direct_exact_reads": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "P1 order and /rows/DASH-TPL-003 @ accepted clean base"
+                },
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-source-index.json"
+                },
+                "purpose": {
+                  "const": "real next row, cases and exact-action gap"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "DASH-TPL-003 ledger projection @ accepted clean base"
+                },
+                "path": {
+                  "const": "docs/knowledge/baseline-renewal-ledger.json"
+                },
+                "purpose": {
+                  "const": "oracle/testability/action mapping ceiling"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fragment": {
+                  "const": "exact DASH-TPL-003 membership @ accepted clean base"
+                },
+                "path": {
+                  "const": "docs/models/state-machines/state-machines.json"
+                },
+                "purpose": {
+                  "const": "canonical transition absent"
+                }
+              },
+              "required": [
+                "fragment",
+                "path",
+                "purpose"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "docs_basis": {
+          "additionalProperties": false,
+          "properties": {
+            "accepted_record_canonicalization": {
+              "const": "JSON.stringify(canonical(value))"
+            },
+            "clean_base_commit": {
+              "const": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e"
+            },
+            "concurrent_dirty_transfer": {
+              "additionalProperties": false,
+              "properties": {
+                "behavior_id": {
+                  "const": "DASH-AUTH-002"
+                },
+                "dirty_paths": {
+                  "items": false,
+                  "maxItems": 11,
+                  "minItems": 11,
+                  "prefixItems": [
+                    {
+                      "const": "docs/codemap/codemap.html"
+                    },
+                    {
+                      "const": "docs/codemap/codemap.json"
+                    },
+                    {
+                      "const": "docs/codemap/codemap.lock"
+                    },
+                    {
+                      "const": "docs/knowledge/baseline-renewal-ledger.json"
+                    },
+                    {
+                      "const": "docs/knowledge/baseline-renewal-source-index.json"
+                    },
+                    {
+                      "const": "docs/knowledge/dash-auth-002-current-surface-reconciliation.json"
+                    },
+                    {
+                      "const": "docs/knowledge/dash-auth-002-current-surface-reconciliation.schema.json"
+                    },
+                    {
+                      "const": "scripts/check-qa-docs.js"
+                    },
+                    {
+                      "const": "scripts/dash-auth-002-current-surface-reconciliation.js"
+                    },
+                    {
+                      "const": "scripts/tests/check-qa-docs.test.js"
+                    },
+                    {
+                      "const": "scripts/tests/dash-auth-002-current-surface-reconciliation.test.js"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "disposition": {
+                  "const": "EXCLUDED_CONCURRENT_TRACKED_TRANSFER"
+                },
+                "source_basis_includes_concurrent_drift": {
+                  "const": false
+                },
+                "successor_content_not_used": {
+                  "const": true
+                },
+                "successor_head": {
+                  "const": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e"
+                },
+                "whole_dirty_file_not_used": {
+                  "const": true
+                }
+              },
+              "required": [
+                "behavior_id",
+                "dirty_paths",
+                "disposition",
+                "source_basis_includes_concurrent_drift",
+                "successor_content_not_used",
+                "successor_head",
+                "whole_dirty_file_not_used"
+              ],
+              "type": "object"
+            },
+            "exact_accepted_subtree_sha256": {
+              "const": "4f6583db83aaccc005c9e2cb57a37bdff7b5119d707d26d5c37c7dbf0ba7320f"
+            },
+            "exact_pointer": {
+              "const": "/rows/DASH-TPL-003/accepted_record"
+            },
+            "ledger_sha256_at_clean_base": {
+              "const": "85de623a274c55358a5e2a20aad12af181d17e6fd21329633270b60071381779"
+            },
+            "source_index_sha256_at_clean_base": {
+              "const": "9ec68c4295413362d62beb44d97225fa458e9087f9f892ed05c596a7160eec15"
+            },
+            "state_machine_catalog_sha256_at_clean_base": {
+              "const": "37a184b4c05c36859a83d86630917f85e0794aada58caa8cfc797d68b62f479d"
+            }
+          },
+          "required": [
+            "accepted_record_canonicalization",
+            "clean_base_commit",
+            "concurrent_dirty_transfer",
+            "exact_accepted_subtree_sha256",
+            "exact_pointer",
+            "ledger_sha256_at_clean_base",
+            "source_index_sha256_at_clean_base",
+            "state_machine_catalog_sha256_at_clean_base"
+          ],
+          "type": "object"
+        },
+        "fallback_reason": {
+          "const": null
+        },
+        "indexed_evidence": {
+          "const": "Fresh SocratiCode docs selector identifies DASH-TPL-003; clean accepted 4b5bcdd exact reads exclude concurrent DASH-AUTH-002 transfer."
+        },
+        "qa_memory": {
+          "const": "PASS_NO_MATCHING_ENTRIES"
+        },
+        "receipt_set_sha256": {
+          "const": "4cfda9995850e6414d51dd3908342e91ab9f0ad7351ad636659ad67abdb39df2"
+        },
+        "receipts": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DOCS-STATUS-FRESH"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "result": {
+                  "const": "green; 2343 chunks; incremental update completed"
+                },
+                "tool": {
+                  "const": "codebase_status"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DOCS-SELECTOR-FRESH"
+                },
+                "project": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "query": {
+                  "const": "next real unresolved P1 after DASH-TPL-002 excluding reconciled AI generation diagrams charts exact behavior case action mapping"
+                },
+                "result": {
+                  "const": "DASH-TPL-003 authority row and exact-action gap located"
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DASH-STATUS"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend"
+                },
+                "result": {
+                  "const": "green; 1219 chunks; local/indexed stage 7fc84eb in current run"
+                },
+                "tool": {
+                  "const": "codebase_status"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "SC-DASH-SEARCH"
+                },
+                "project": {
+                  "const": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend"
+                },
+                "query": {
+                  "const": "template operations tabs list rename delete send team get category update settings duplicate recovery current non-equivalent surfaces"
+                },
+                "result": {
+                  "const": "template API/settings candidates atomized without mapping"
+                },
+                "tool": {
+                  "const": "codebase_search"
+                }
+              },
+              "required": [
+                "id",
+                "project",
+                "query",
+                "result",
+                "tool"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "repositories": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "const": "main"
+                },
+                "git_sha": {
+                  "const": "4b5bcdd65ec78b1c27aa5a3fa5cab14c63c2d92e"
+                },
+                "path": {
+                  "const": "/home/qa/slider/slider-qa-docs"
+                },
+                "worktree": {
+                  "const": "CLEAN_BASE_CONCURRENT_DASH_AUTH_002_TRANSFER_EXCLUDED"
+                }
+              },
+              "required": [
+                "branch",
+                "git_sha",
+                "path",
+                "worktree"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "branch": {
+                  "const": "stage"
+                },
+                "git_sha": {
+                  "const": "7fc84eb5bd6e608979e14ad2e0e2c02cca4f2958"
+                },
+                "path": {
+                  "const": "/Volumes/SliderCS/slider/slider-ai-dashboard-frontend"
+                },
+                "worktree": {
+                  "const": "CLEAN"
+                }
+              },
+              "required": [
+                "branch",
+                "git_sha",
+                "path",
+                "worktree"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "source_intelligence_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "channel",
+        "context7",
+        "direct_exact_reads",
+        "docs_basis",
+        "fallback_reason",
+        "indexed_evidence",
+        "qa_memory",
+        "receipt_set_sha256",
+        "receipts",
+        "repositories",
+        "source_intelligence_required"
+      ],
+      "type": "object"
+    },
+    "current_surface_candidates": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_UI_NAVIGATION_NOT_EXACT_ACTION"
+            },
+            "path": {
+              "const": "src/widgets/TemplatesPage/ui/TemplatesPageHeader/TemplatesPageHeader.tsx"
+            },
+            "recovery": {
+              "const": "switch current public template listing view"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S01-TABS"
+            },
+            "symbol": {
+              "const": "TemplatesPageTabs"
+            },
+            "trigger": {
+              "const": "user selects a template tab"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_QUERY_NOT_ACCEPTED_MAPPING"
+            },
+            "path": {
+              "const": "src/shared/api/templates/index.ts"
+            },
+            "recovery": {
+              "const": "read paginated template collection"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S02-GET-LIST"
+            },
+            "symbol": {
+              "const": "getTemplate"
+            },
+            "trigger": {
+              "const": "template query is requested"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION"
+            },
+            "path": {
+              "const": "src/shared/api/templates/index.ts"
+            },
+            "recovery": {
+              "const": "mutate template title through rename endpoint"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S03-RENAME"
+            },
+            "symbol": {
+              "const": "renameTemplate"
+            },
+            "trigger": {
+              "const": "template rename request is invoked"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION"
+            },
+            "path": {
+              "const": "src/shared/api/templates/index.ts"
+            },
+            "recovery": {
+              "const": "remove a template through dashboard presentation endpoint semantics"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S04-DELETE"
+            },
+            "symbol": {
+              "const": "deleteTemplate"
+            },
+            "trigger": {
+              "const": "template delete request is invoked"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION"
+            },
+            "path": {
+              "const": "src/shared/api/templates/index.ts"
+            },
+            "recovery": {
+              "const": "associate template-backed presentation with a team"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S05-SEND-TEAM"
+            },
+            "symbol": {
+              "const": "sendTemplateToTeam"
+            },
+            "trigger": {
+              "const": "template transfer request is invoked"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_QUERY_NOT_ACCEPTED_MAPPING"
+            },
+            "path": {
+              "const": "src/shared/api/templates/index.ts"
+            },
+            "recovery": {
+              "const": "read categories, cover and description"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S06-GET-CATEGORY"
+            },
+            "symbol": {
+              "const": "getTemplateCategory"
+            },
+            "trigger": {
+              "const": "template category query is requested"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION"
+            },
+            "path": {
+              "const": "src/shared/api/templates/index.ts"
+            },
+            "recovery": {
+              "const": "submit title, description, category and optional cover"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S07-UPDATE-CATEGORY"
+            },
+            "symbol": {
+              "const": "updateTemplateCategory"
+            },
+            "trigger": {
+              "const": "template settings update is invoked"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "mapping_eligibility": {
+              "const": "FORBIDDEN_CANDIDATE_ONLY_NO_EXACT_ACTION"
+            },
+            "path": {
+              "const": "src/shared/api/templates/index.ts"
+            },
+            "recovery": {
+              "const": "create a duplicate candidate"
+            },
+            "repository": {
+              "const": "slider-ai-dashboard-frontend"
+            },
+            "settlement": {
+              "const": "CANDIDATE_ONLY_NO_DEFAULT"
+            },
+            "surface_id": {
+              "const": "DASH-TPL-003-S08-DUPLICATE"
+            },
+            "symbol": {
+              "const": "duplicateTemplate"
+            },
+            "trigger": {
+              "const": "template duplicate request is invoked"
+            }
+          },
+          "required": [
+            "mapping_eligibility",
+            "path",
+            "recovery",
+            "repository",
+            "settlement",
+            "surface_id",
+            "symbol",
+            "trigger"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "frozen_inventory_projection": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_transition_inference_allowed": {
+          "const": false
+        },
+        "from_state": {
+          "const": "TEMPLATES_A"
+        },
+        "to_state": {
+          "const": "TEMPLATES_B"
+        }
+      },
+      "required": [
+        "accepted_transition_inference_allowed",
+        "from_state",
+        "to_state"
+      ],
+      "type": "object"
+    },
+    "frozen_transition": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "const": "UNCLASSIFIED"
+        },
+        "expected_semantics": {
+          "const": "UNKNOWN_PRODUCT_ORACLE"
+        },
+        "from_state": {
+          "const": "UNKNOWN_FROM"
+        },
+        "status": {
+          "const": "UNKNOWN"
+        },
+        "to_state": {
+          "const": "UNKNOWN_TO"
+        },
+        "transition_id": {
+          "const": "DASH-TPL-003-T01"
+        }
+      },
+      "required": [
+        "classification",
+        "expected_semantics",
+        "from_state",
+        "status",
+        "to_state",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "ledger_projection": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_exact_case_oracle_status": {
+          "const": "ORACLE_REQUIRED"
+        },
+        "exact_action_mapping": {
+          "const": "UNKNOWN"
+        },
+        "inheritance_allowed": {
+          "const": false
+        },
+        "scenario_oracle_status": {
+          "const": "UNKNOWN"
+        },
+        "testability": {
+          "const": "TESTABILITY_CANDIDATE"
+        }
+      },
+      "required": [
+        "accepted_exact_case_oracle_status",
+        "exact_action_mapping",
+        "inheritance_allowed",
+        "scenario_oracle_status",
+        "testability"
+      ],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "automation": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 3
+            },
+            "current": {
+              "const": 3
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 12
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "oracle_provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 103
+            },
+            "current": {
+              "const": 103
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 171
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "product_parity": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 0
+            },
+            "current": {
+              "const": 0
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 52
+            },
+            "verdict": {
+              "const": "NOT_ISSUED"
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator",
+            "verdict"
+          ],
+          "type": "object"
+        },
+        "runtime": {
+          "additionalProperties": false,
+          "properties": {
+            "before": {
+              "const": 5
+            },
+            "current": {
+              "const": 5
+            },
+            "delta": {
+              "const": 0
+            },
+            "denominator": {
+              "const": 29
+            }
+          },
+          "required": [
+            "before",
+            "current",
+            "delta",
+            "denominator"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "automation",
+        "oracle_provenance",
+        "product_parity",
+        "runtime"
+      ],
+      "type": "object"
+    },
+    "powerpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "const": "NOT_APPLICABLE"
+        },
+        "implementation_oracle": {
+          "const": false
+        },
+        "mapping_allowed": {
+          "const": false
+        },
+        "parity": {
+          "const": "NOT_APPLICABLE"
+        }
+      },
+      "required": [
+        "applicability",
+        "implementation_oracle",
+        "mapping_allowed",
+        "parity"
+      ],
+      "type": "object"
+    },
+    "proposed_nested_cases": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B4-CASE-DASH-TPL-003-01"
+            },
+            "credit_allowed": {
+              "const": false
+            },
+            "exact_mapping_allowed": {
+              "const": false
+            },
+            "product_oracle_status": {
+              "const": "ORACLE_REQUIRED"
+            },
+            "product_verdict_allowed": {
+              "const": false
+            },
+            "scenario_oracle_inheritance": {
+              "const": false
+            },
+            "surface_selection": {
+              "const": "UNRESOLVED_NO_DEFAULT"
+            }
+          },
+          "required": [
+            "case_id",
+            "credit_allowed",
+            "exact_mapping_allowed",
+            "product_oracle_status",
+            "product_verdict_allowed",
+            "scenario_oracle_inheritance",
+            "surface_selection"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B4-CASE-DASH-TPL-003-02"
+            },
+            "credit_allowed": {
+              "const": false
+            },
+            "exact_mapping_allowed": {
+              "const": false
+            },
+            "product_oracle_status": {
+              "const": "ORACLE_REQUIRED"
+            },
+            "product_verdict_allowed": {
+              "const": false
+            },
+            "scenario_oracle_inheritance": {
+              "const": false
+            },
+            "surface_selection": {
+              "const": "UNRESOLVED_NO_DEFAULT"
+            }
+          },
+          "required": [
+            "case_id",
+            "credit_allowed",
+            "exact_mapping_allowed",
+            "product_oracle_status",
+            "product_verdict_allowed",
+            "scenario_oracle_inheritance",
+            "surface_selection"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "const": "B4-CASE-DASH-TPL-003-03"
+            },
+            "credit_allowed": {
+              "const": false
+            },
+            "exact_mapping_allowed": {
+              "const": false
+            },
+            "product_oracle_status": {
+              "const": "ORACLE_REQUIRED"
+            },
+            "product_verdict_allowed": {
+              "const": false
+            },
+            "scenario_oracle_inheritance": {
+              "const": false
+            },
+            "surface_selection": {
+              "const": "UNRESOLVED_NO_DEFAULT"
+            }
+          },
+          "required": [
+            "case_id",
+            "credit_allowed",
+            "exact_mapping_allowed",
+            "product_oracle_status",
+            "product_verdict_allowed",
+            "scenario_oracle_inheritance",
+            "surface_selection"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "relocation": {
+      "additionalProperties": false,
+      "properties": {
+        "package_relative_only": {
+          "const": true
+        },
+        "required": {
+          "const": true
+        }
+      },
+      "required": [
+        "package_relative_only",
+        "required"
+      ],
+      "type": "object"
+    },
+    "selector": {
+      "additionalProperties": false,
+      "properties": {
+        "exclusions": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "AI_GENERATION"
+            },
+            {
+              "const": "DIAG_CHART_BACKLOG"
+            },
+            {
+              "const": "ALREADY_RECONCILED"
+            }
+          ],
+          "type": "array"
+        },
+        "no_invented_id": {
+          "const": true
+        },
+        "predecessor": {
+          "const": "DASH-TPL-002"
+        },
+        "result": {
+          "const": "SELECTED_NEXT_REAL_UNRESOLVED_P1"
+        }
+      },
+      "required": [
+        "exclusions",
+        "no_invented_id",
+        "predecessor",
+        "result"
+      ],
+      "type": "object"
+    },
+    "state_machine_catalog": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_transition_inference_allowed": {
+          "const": false
+        },
+        "behavior_id": {
+          "const": "DASH-TPL-003"
+        },
+        "exact_membership_matches": {
+          "const": 0
+        },
+        "status": {
+          "const": "NO_CANONICAL_ENTRY"
+        },
+        "transition_id": {
+          "const": "DASH-TPL-003-T01"
+        }
+      },
+      "required": [
+        "accepted_transition_inference_allowed",
+        "behavior_id",
+        "exact_membership_matches",
+        "status",
+        "transition_id"
+      ],
+      "type": "object"
+    },
+    "surface_semantic_sha256": {
+      "const": "5cac49b175d5b380c57e64df0850ad915186999a29b89a1e1927d68cefebf158"
+    }
+  },
+  "required": [
+    "adjacent_exclusions",
+    "arbitration",
+    "artifact_cleanup",
+    "artifact_kind",
+    "authority",
+    "behavior_id",
+    "context_gate_v1",
+    "current_surface_candidates",
+    "frozen_inventory_projection",
+    "frozen_transition",
+    "ledger_projection",
+    "metrics",
+    "powerpoint",
+    "proposed_nested_cases",
+    "relocation",
+    "selector",
+    "state_machine_catalog",
+    "surface_semantic_sha256"
+  ],
+  "title": "DASH-TPL-003 immutable current-surface arbitration",
+  "type": "object"
+}

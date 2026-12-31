@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ledger_kind": "bug_reproductions",
+  "confirmed_bugs": 0,
+  "unclassified_transitions": 0,
+  "reproductions": [
+    {
+      "reproduction_id": "REPRO-BACKEND-EXPORT-FREE-BODYLESS-GET-001",
+      "finding_id": "OBS-BACKEND-EXPORT-FREE-BODYLESS-GET-001",
+      "baseline_row_id": "BE-T10",
+      "priority": "P2",
+      "severity": null,
+      "ui_reachability": "ABSENT",
+      "effective_context": "FREE_NO_TEAM",
+      "p0_p1_readiness_blocker": false,
+      "confirmed_bug": false,
+      "current_state": "RETRACTED",
+      "terminal_classification": "INVALID_EXPECTED_BEHAVIOR",
+      "candidate_classification": "UNCONFIRMED_BACKEND_ROBUSTNESS_CANDIDATE",
+      "terminal_characterization_credit": 1,
+      "manual_package": "docs/bug-reproductions/backend-export-free-bodyless-get.md",
+      "permanent_regression_refs": [],
+      "transitions": [
+        {
+          "transition_id": "TR-BUG-LIFECYCLE-005",
+          "from": "UNCONFIRMED_CANDIDATE",
+          "to": "RETRACTED",
+          "classification": "INVALID_EXPECTED_BEHAVIOR",
+          "guard": "accepted product contract proves UI restriction while no direct API response oracle is established"
+        }
+      ]
+    }
+  ]
+}

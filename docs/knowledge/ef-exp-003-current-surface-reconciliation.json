@@ -1,0 +1,449 @@
+{
+  "adjacent_tests": {
+    "exact_frozen_case": {
+      "mapping_to_ef_exp_003": false,
+      "path": null,
+      "result": "RESULT_MISSING"
+    },
+    "legacy_export_wrapper": {
+      "mapping_to_ef_exp_003": false,
+      "path": "src/services/api/export.ts",
+      "result": "SOURCE_ONLY_CALLERS_0"
+    },
+    "local_export_tests": {
+      "mapping_to_ef_exp_003": false,
+      "path": null,
+      "result": "RESULT_MISSING"
+    },
+    "powerpoint_export": {
+      "mapping_to_ef_exp_003": false,
+      "path": null,
+      "result": "SCOPE_CONFLICT_PARENT_NOT_APPLICABLE"
+    }
+  },
+  "arbitration": {
+    "automation_mapping_created": false,
+    "exact_case_mapping_created": false,
+    "exact_parent_transition_bound": false,
+    "next_action": "Independent review may accept the non-equivalent partition; Product/QA authority must bind one or more exact identities and expected results before mapping, automation, runtime or credit.",
+    "outcome": "NO_DEFAULT_SURFACE_PARENT_REMAINS_UNKNOWN",
+    "product_verdict_issued": false,
+    "runtime_authorized": false
+  },
+  "artifact_kind": "immutable-current-cycle-source-surface-arbitration",
+  "authority": {
+    "diagram_is_product_oracle": false,
+    "methodology_is_product_oracle": false,
+    "nested_to_parent_inheritance_allowed": false,
+    "parent_promotion_allowed": false,
+    "product_credit": 0,
+    "product_verdict": "NOT_ISSUED",
+    "runtime_executed": false,
+    "source_observation_is_product_oracle": false,
+    "test_is_product_oracle": false
+  },
+  "behavior_id": "EF-EXP-003",
+  "context_gate_v1": {
+    "channel": "socraticode",
+    "context7": "SKIP(external library/API knowledge not involved)",
+    "direct_product_source_fragments_read": 0,
+    "editor": {
+      "branch": "stage",
+      "indexed_source_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+      "project_path": "/Volumes/SliderCS/slider/slider-web-editor",
+      "target_sha": "f52d09198fdd4144d3efb086554f0119638e927d",
+      "worktree": "CLEAN"
+    },
+    "exact_verification_paths": [
+      {
+        "path": "src/components/Editor/ScreenshotHelper.tsx",
+        "repository": "editor",
+        "sha256": "27d76a4f96ba37fd80be936afeedd2f2077bb1cfce4c0b231de11564c9597d99"
+      },
+      {
+        "path": "src/services/api/export.ts",
+        "repository": "editor",
+        "sha256": "2c7c42ee4b8819193b5cf35f07df22193761c4bac60170af3dd7a946af7299cd"
+      },
+      {
+        "path": "route/api/route.py",
+        "repository": "flask",
+        "sha256": "388c476d8c805c3e47cbc253a9fe4cdc8c209e8076cc31042ce3c1524078f374"
+      }
+    ],
+    "fallback_reason": null,
+    "flask": {
+      "branch": "stage",
+      "indexed_source_sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+      "project_path": "/Volumes/SliderCS/slider/flask-slider-webeditor",
+      "target_sha": "f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+      "worktree": "CLEAN"
+    },
+    "freshness_evidence": "current controller-provided manual refresh and hash-bound SocratiCode receipts",
+    "live_actions": 0,
+    "outcome": "SOURCE_READY",
+    "qa_memory_receipt": "scripts/slider_ai_qa_memory.py context EF-EXP-003: NO_MATCHING_ENTRIES",
+    "receipt_set_file": "receipts.json",
+    "receipt_set_sha256": "3bc6858535e28e93154b7528bba92a658a77a7a36729fb3b63213d205679acfa",
+    "socraticode_receipt_count": 15,
+    "source_intelligence_required": true,
+    "watcher_policy": {
+      "action": "NONE",
+      "status": "FOREIGN_WATCHERS_UNTOUCHED"
+    }
+  },
+  "current_surface_candidates": [
+    {
+      "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+      "entry": "ScreenshotHelper.downloadFile(pdf)",
+      "independent_readback": "ARTIFACT_STRUCTURE_AND_USER_EXPECTED_RESULT_UNKNOWN",
+      "mapping_eligibility": "ORACLE_REQUIRED",
+      "primary_layer": "component+e2e-must-be-split",
+      "repository": "editor",
+      "settlement": "takePdf selects bitmap/vector/print branch and produces a browser-side artifact",
+      "surface_id": "EXP3-SURFACE-LOCAL-PDF",
+      "symbols": [
+        "src/components/Editor/ScreenshotHelper.tsx::downloadFile",
+        "src/components/Editor/utils/pdf.ts::takePdf"
+      ],
+      "transition": "EDITOR_MODEL_TO_LOCALLY_GENERATED_PDF_ARTIFACT_OR_LOCAL_ERROR",
+      "trigger": "current export UI selects PDF"
+    },
+    {
+      "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+      "entry": "ScreenshotHelper.downloadFile(zip)",
+      "independent_readback": "ARCHIVE_CONTENT_AND_USER_EXPECTED_RESULT_UNKNOWN",
+      "mapping_eligibility": "ORACLE_REQUIRED",
+      "primary_layer": "component+e2e-must-be-split",
+      "repository": "editor",
+      "settlement": "takeZip captures slide screenshots, packages them and invokes browser save",
+      "surface_id": "EXP3-SURFACE-LOCAL-PNG-ZIP",
+      "symbols": [
+        "src/components/Editor/ScreenshotHelper.tsx::downloadFile",
+        "src/components/Editor/utils/zip.ts::takeZip"
+      ],
+      "transition": "EDITOR_MODEL_TO_LOCALLY_GENERATED_SCREENSHOT_ZIP_OR_LOCAL_ERROR",
+      "trigger": "current export UI selects PNG"
+    },
+    {
+      "classification": "SOURCE_OBSERVED_NOT_PRODUCT_ORACLE",
+      "entry": "createPdfFile or exportFile(pdf) -> POST /api/slider_web/export",
+      "independent_readback": "CURRENT_UI_REACHABILITY_AND_PRODUCT_EXPECTED_RESULT_UNKNOWN",
+      "mapping_eligibility": "ORACLE_REQUIRED",
+      "primary_layer": "api+e2e-must-be-split",
+      "repository": "editor+flask",
+      "settlement": "Flask export route applies account/license and conversion branches before returning a file response or error",
+      "surface_id": "EXP3-SURFACE-SERVER-PDF",
+      "symbols": [
+        "src/services/api/export.ts::createPdfFile",
+        "src/services/api/export.ts::exportFile",
+        "route/api/route.py::api_slider_web_export"
+      ],
+      "transition": "PERSISTED_PRESENTATION_ID_TO_SERVER_PDF_RESPONSE_OR_TYPED_ROUTE_ERROR",
+      "trigger": "server PDF conversion request is issued"
+    },
+    {
+      "classification": "ADJACENT_NON_EQUIVALENT_NOT_MAPPABLE",
+      "entry": "ScreenshotHelper.downloadFile(pptx)",
+      "independent_readback": "FORBIDDEN_BY_FROZEN_PARENT_SCOPE",
+      "mapping_eligibility": "FORBIDDEN_PARENT_POWERPOINT_NOT_APPLICABLE",
+      "primary_layer": "component+e2e-must-be-split",
+      "repository": "editor",
+      "settlement": "exportToPPTX builds a PptxGenJS artifact in the browser",
+      "surface_id": "EXP3-SURFACE-LOCAL-PPTX",
+      "symbols": [
+        "src/components/Editor/ScreenshotHelper.tsx::downloadFile",
+        "src/lib/converter/toPPTX/converter.ts::exportToPPTX"
+      ],
+      "transition": "EDITOR_MODEL_TO_LOCALLY_GENERATED_PPTX_ARTIFACT_OR_LOCAL_ERROR",
+      "trigger": "current export UI selects PPTX"
+    },
+    {
+      "classification": "ADJACENT_NON_EQUIVALENT_NOT_MAPPABLE",
+      "entry": "exportFile(pptx) -> POST /api/slider_web/export",
+      "independent_readback": "FORBIDDEN_BY_FROZEN_PARENT_SCOPE_AND_CURRENT_UI_BINDING_RESULT_MISSING",
+      "mapping_eligibility": "FORBIDDEN_PARENT_POWERPOINT_NOT_APPLICABLE",
+      "primary_layer": "api+e2e-must-be-split",
+      "repository": "editor+flask",
+      "settlement": "legacy wrapper has no SocratiCode caller and Flask follows distinct PPTX conversion branch",
+      "surface_id": "EXP3-SURFACE-SERVER-PPTX",
+      "symbols": [
+        "src/services/api/export.ts::exportFile",
+        "route/api/route.py::api_slider_web_export"
+      ],
+      "transition": "PERSISTED_PRESENTATION_ID_TO_SERVER_PPTX_RESPONSE_OR_TYPED_ROUTE_ERROR",
+      "trigger": "server PPTX conversion request is issued"
+    },
+    {
+      "classification": "ADJACENT_RESULT_MISSING_NOT_MAPPABLE",
+      "entry": "exportFile(zip) -> POST /api/presentation/{id}/file?format=zip",
+      "independent_readback": "CURRENT_PUBLIC_UI_BINDING_RESULT_MISSING",
+      "mapping_eligibility": "FORBIDDEN",
+      "primary_layer": "api+e2e-must-be-split",
+      "repository": "editor+flask",
+      "settlement": "route creates a server archive; wrapper has no SocratiCode caller and differs from local screenshot ZIP",
+      "surface_id": "EXP3-SURFACE-SERVER-ZIP",
+      "symbols": [
+        "src/services/api/export.ts::exportFile",
+        "route/api/route.py::presentation_file"
+      ],
+      "transition": "PERSISTED_PRESENTATION_ID_TO_SERVER_ARCHIVE_RESPONSE_OR_ROUTE_ERROR",
+      "trigger": "legacy server ZIP wrapper is invoked"
+    },
+    {
+      "classification": "ADJACENT_NON_EQUIVALENT_NOT_MAPPABLE",
+      "entry": "POST /api/pptx_to_pdf",
+      "independent_readback": "DIFFERENT_INPUT_AND_WORKFLOW",
+      "mapping_eligibility": "FORBIDDEN_PARENT_POWERPOINT_NOT_APPLICABLE",
+      "primary_layer": "api",
+      "repository": "flask",
+      "settlement": "input is an uploaded artifact rather than the editor model",
+      "surface_id": "EXP3-SURFACE-UPLOAD-PPTX-TO-PDF",
+      "symbols": [
+        "route/api/route.py::api_pptx_to_pdf"
+      ],
+      "transition": "UPLOADED_PPTX_TO_PDF_RESPONSE_OR_UPLOAD_CONVERSION_ERROR",
+      "trigger": "uploaded PPTX is converted to PDF"
+    },
+    {
+      "classification": "ADJACENT_FALSE_NAME_MAPPING_NOT_MAPPABLE",
+      "entry": "exportPresentation -> /api/rest_presentation",
+      "independent_readback": "NOT_AN_ARTIFACT_EXPORT_SURFACE",
+      "mapping_eligibility": "FORBIDDEN",
+      "primary_layer": "api",
+      "repository": "editor+flask",
+      "settlement": "the exported function name describes module export, while behavior persists presentation data and does not produce a user artifact",
+      "surface_id": "EXP3-SURFACE-PERSISTENCE-TRANSPORT",
+      "symbols": [
+        "src/services/api/export.ts::exportPresentation",
+        "route/api/route.py::api_rest_presentation"
+      ],
+      "transition": "EDITOR_STATE_TO_PERSISTED_PRESENTATION_RESPONSE_OR_TRANSPORT_ERROR",
+      "trigger": "presentation persistence transport is invoked"
+    }
+  ],
+  "diagram_gate": {
+    "affected_transition_ids": [
+      "EF-EXP-003-T01"
+    ],
+    "candidate_puml_created": false,
+    "catalog_global_unclassified_transitions": 0,
+    "catalog_path": "docs/models/state-machines/state-machines.json",
+    "catalog_pointer": null,
+    "classification": "NO_CANONICAL_ENTRY",
+    "flow_ids": [],
+    "reason": "Accepted catalog has no canonical export flow binding EF-EXP-003; the frozen transition remains UNKNOWN and is not inferred from implementation.",
+    "transition_status": "UNKNOWN"
+  },
+  "docs_ownership_sync": {
+    "reason": "Ignored immutable arbitration package only; no accepted QA truth or tracked framework/control-plane file is changed.",
+    "status": "SKIP"
+  },
+  "durable_docs_basis": {
+    "accepted_record_canonicalization": "JSON.stringify(canonical(value), null, 2) + newline",
+    "accepted_record_sha256": "80aed647da5cf0315a6c881d4667193e92a45ef7eee120b90106bb26bfdd44a9",
+    "commit": "79487ad21a22e0113e9e714879b1fee753b7bcbd",
+    "concurrent_tracked_drift": {
+      "behavior_id": "EF-HYD-005",
+      "excluded_from_source_basis": true,
+      "reason": "Concurrent EF-HYD-005 tracked working-tree changes appeared after the clean 79487ad basis snapshot and are not evidence for EF-EXP-003.",
+      "source_basis_includes_concurrent_drift": false,
+      "status": "EXCLUDED_NOT_SOURCE_BASIS"
+    },
+    "ledger_path": "docs/knowledge/baseline-renewal-ledger.json",
+    "ledger_pointer": "/behaviors[behavior_id=EF-EXP-003]",
+    "repository": "slider-qa-docs",
+    "source_index_path": "docs/knowledge/baseline-renewal-source-index.json",
+    "source_index_pointer": "/rows/EF-EXP-003/accepted_record",
+    "source_index_sha256_at_basis_commit": "72800e176fd7162d62b298acc7efa27024d85a03f1c6179758f853573f1137ff"
+  },
+  "frozen_parent": {
+    "case_id": "B7-CASE-EF-EXP-003-01-TESTABILITY",
+    "classification": "TERMINAL_TESTABILITY",
+    "credit_allowed": false,
+    "from_state": "UNKNOWN_FROM",
+    "inventory_disposition": "GAP",
+    "oracle_inheritance_allowed": false,
+    "powerpoint_applicability": "NOT_APPLICABLE",
+    "powerpoint_parity": "NOT_APPLICABLE",
+    "product_oracle_status": "UNKNOWN",
+    "repository": "flask",
+    "risk": "P0",
+    "scenario_id": "B7-SCN-EF-EXP-003",
+    "source_action": "UNKNOWN",
+    "to_state": "UNKNOWN_TO",
+    "transition_id": "EF-EXP-003-T01"
+  },
+  "methodology_selection": {
+    "artifact": "qa-methodology-knowledge",
+    "context_channel": "socraticode-context",
+    "fallback_reason": null,
+    "methodology_gaps": [],
+    "product_oracle_created": false,
+    "query_count": 1,
+    "rejected_knowledge_ids": [],
+    "risk_fingerprint": {
+      "constraints": [
+        "no-product-oracle-inference",
+        "no-default-surface",
+        "powerpoint-not-applicable-preserved"
+      ],
+      "events": [
+        "export-request",
+        "local-build",
+        "server-convert",
+        "download"
+      ],
+      "oracle_gaps": [
+        "exact-frozen-id-to-surface",
+        "expected-artifact",
+        "typed-error"
+      ],
+      "risk_tags": [
+        "state-transition",
+        "equivalence-partition",
+        "integration-export"
+      ],
+      "surface": [
+        "editor",
+        "flask",
+        "artifact-export"
+      ]
+    },
+    "selected_knowledge": [
+      {
+        "coverage_criteria": [
+          "each-significant-transition",
+          "invalid-transition-coverage"
+        ],
+        "knowledge_id": "K-COPELAND-STATE-INVALID",
+        "role": "method-only-no-product-oracle",
+        "technique_id": "state-transition-testing"
+      },
+      {
+        "coverage_criteria": [
+          "representative-per-equivalence-class"
+        ],
+        "knowledge_id": "K-COPELAND-EQUIVALENCE-VALID-INVALID",
+        "role": "method-only-no-product-oracle",
+        "technique_id": "equivalence-partitioning"
+      }
+    ]
+  },
+  "metrics": {
+    "after": {
+      "automation": {
+        "credited": 3,
+        "total": 12
+      },
+      "oracle": {
+        "credited": 103,
+        "total": 171
+      },
+      "product": {
+        "credited": 0,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "credited": 5,
+        "total": 29
+      }
+    },
+    "before": {
+      "automation": {
+        "credited": 3,
+        "total": 12
+      },
+      "oracle": {
+        "credited": 103,
+        "total": 171
+      },
+      "product": {
+        "credited": 0,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "credited": 5,
+        "total": 29
+      }
+    },
+    "delta": {
+      "automation": {
+        "credited": 0,
+        "denominator": 0
+      },
+      "oracle": {
+        "credited": 0,
+        "denominator": 0
+      },
+      "product": {
+        "credited": 0,
+        "verdict": "NOT_ISSUED"
+      },
+      "runtime": {
+        "credited": 0,
+        "denominator": 0
+      }
+    }
+  },
+  "non_equivalence": {
+    "all_candidates_equivalent": false,
+    "default_surface": null,
+    "pairwise_reasons": [
+      "local PDF and local PNG ZIP use different artifact builders and containers",
+      "local PDF and server PDF differ in entry, persistence prerequisite, execution boundary and error surface",
+      "local PNG ZIP and server ZIP differ in renderer, archive producer and current UI reachability evidence",
+      "local PPTX and server PPTX use different conversion chains and are both forbidden by parent PowerPoint scope",
+      "upload PPTX-to-PDF consumes an uploaded artifact, not the editor model",
+      "persistence transport does not produce a user export artifact",
+      "a shared export prefix or format label does not prove one action, transition, oracle or cleanup contract"
+    ],
+    "source_equivalence": false
+  },
+  "proposed_nested_cases": [
+    {
+      "case_id": "B7-CASE-EF-EXP-003-01-LOCAL-PDF-CANDIDATE",
+      "cleanup_contract": "ORACLE_REQUIRED",
+      "credit_allowed": false,
+      "exact_mapping_created": false,
+      "primary_layer": "component+e2e-must-be-split",
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_id": "EXP3-SURFACE-LOCAL-PDF"
+    },
+    {
+      "case_id": "B7-CASE-EF-EXP-003-02-LOCAL-PNG-ZIP-CANDIDATE",
+      "cleanup_contract": "ORACLE_REQUIRED",
+      "credit_allowed": false,
+      "exact_mapping_created": false,
+      "primary_layer": "component+e2e-must-be-split",
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_id": "EXP3-SURFACE-LOCAL-PNG-ZIP"
+    },
+    {
+      "case_id": "B7-CASE-EF-EXP-003-03-SERVER-PDF-CANDIDATE",
+      "cleanup_contract": "ORACLE_REQUIRED",
+      "credit_allowed": false,
+      "exact_mapping_created": false,
+      "primary_layer": "api+e2e-must-be-split",
+      "product_oracle_status": "ORACLE_REQUIRED",
+      "product_verdict_allowed": false,
+      "scenario_oracle_inheritance": false,
+      "surface_id": "EXP3-SURFACE-SERVER-PDF"
+    }
+  ],
+  "qa_control_baseline_check": {
+    "reason": "No tracked cross-repository artifact changed; immutable package records frozen current metrics only.",
+    "status": "SKIP"
+  },
+  "relocation": {
+    "path_independent_validator": true,
+    "relocation_self_test_required": true
+  },
+  "review_status": "READY_FOR_INDEPENDENT_REVIEW",
+  "risk": "P0",
+  "schema_version": "ef-exp-003-current-surface-arbitration-v1"
+}

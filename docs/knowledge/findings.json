@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "ledger_kind": "findings",
+  "findings": [
+    {
+      "finding_id": "BUG-EDITOR-GROUP-RESIZE-DIRECTION-001",
+      "kind": "product_bug",
+      "status": "fixed",
+      "requirement_ids": [
+        "REQ-EDITOR-GROUP-RESIZE-LINES-001"
+      ],
+      "summary": "Групповой вертикальный resize сбрасывал направление линий в горизонтальное.",
+      "expected": "Исторический узкий кейс: линии не должны произвольно становиться горизонтальными. Непропорциональное масштабирование может менять наклон; см. requirement v2.",
+      "actual": "До исправления линии становились горизонтальными.",
+      "severity": "S3",
+      "priority": "P2",
+      "reproducibility": "Подтверждено вручную до исправления; исправление принято после ретеста.",
+      "runtime_identity": {
+        "environment": "olddev",
+        "frontend_sha": "9eefe5f2cae27ed8b1c4b584f6fc077988a24b14",
+        "backend_sha": "12e1f35948f2f01ce0eb4f9743b53d42abf2c943",
+        "checked_at": "2026-07-24T00:00:00+07:00"
+      },
+      "retest": {
+        "status": "passed",
+        "checked_at": "2026-07-24",
+        "evidence": [
+          {
+            "kind": "manual",
+            "ref": "manual-retest:group-line-resize",
+            "safe_summary": "Shift/area selection and mixed line orientations passed"
+          }
+        ]
+      },
+      "provenance": [
+        {
+          "source_type": "bitrix_task",
+          "source_ref": "Bitrix task 27110",
+          "source_task": "27110",
+          "observed_at": "2026-07-24",
+          "role": "requirement_change"
+        },
+        {
+          "source_type": "product_decision",
+          "source_ref": "Решение пользователя 2026-10-06: ориентир MS PowerPoint; изменение угла линий/стрелок при непропорциональном resize допустимо; скриншоты до/после",
+          "source_task": "24284",
+          "observed_at": "2026-10-06",
+          "role": "requirement_change"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "manual",
+          "ref": "confirmed-blocker-manual-package:group-line-resize",
+          "sha256": "1ce97480f7dece5c49f8113bc0fd45ecce107e8cedc51a4da2f68dac8a795573",
+          "safe_summary": "Original reproduction and accepted retest"
+        }
+      ]
+    },
+    {
+      "finding_id": "GAP-EDITOR-GROUP-RESIZE-READBACK-001",
+      "kind": "testability_gap",
+      "status": "fixed",
+      "requirement_ids": [
+        "REQ-EDITOR-GROUP-RESIZE-LINES-001"
+      ],
+      "summary": "Нет устойчивого runtime read-back направления линий после resize.",
+      "expected": "UI automation получает геометрию и направление каждого элемента после resize.",
+      "actual": "Доступен главным образом визуальный manual oracle и косвенный DOM state.",
+      "severity": null,
+      "priority": "P2",
+      "reproducibility": "Постоянный testability gap.",
+      "retest": {
+        "status": "passed",
+        "checked_at": "2026-07-24",
+        "evidence": [
+          {
+            "kind": "ui",
+            "ref": "tests/ui/test_editor_group_line_resize.py::test_editor_group_resize_preserves_line_directions[chromium-shift-angles0]",
+            "safe_summary": "Permanent UI node reads geometry before, after and after reload; исторический прогон oracle v1, не PASS нового oracle v2"
+          }
+        ]
+      },
+      "provenance": [
+        {
+          "source_type": "qa_document",
+          "source_ref": "Coverage analysis for grouped line resize",
+          "source_task": "27110",
+          "observed_at": "2026-07-24",
+          "role": "automation_evidence"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "manual",
+          "ref": "manual-oracle:line-orientation",
+          "safe_summary": "Visual comparison is currently required"
+        }
+      ]
+    },
+    {
+      "finding_id": "DRIFT-EDITOR-SLIDE-CENTERING-ORACLE-001",
+      "kind": "automation_drift",
+      "status": "fixed",
+      "requirement_ids": ["REQ-EDITOR-SLIDE-SIZE-003"],
+      "summary": "Автотест read-back расходится с подтверждённым PowerPoint-подобным oracle центрирования.",
+      "expected": "Для 1920x1080 → 756x756 left=0 и top>0.",
+      "actual": "Текущий strict xfail наблюдает top=0 и не подтверждает фактический пользовательский результат.",
+      "severity": null,
+      "priority": "P2",
+      "reproducibility": "Подтверждено сравнением manual UI и automation result.",
+      "retest": {"status": "passed", "checked_at": "2026-07-24", "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_release_candidate_features.py::test_editor_slide_fit_centers_item_with_zero_coordinate[chromium]", "safe_summary": "Strict xfail now encodes accepted left zero and top positive oracle"}]},
+      "provenance": [{"source_type": "manual_verification", "source_ref": "User-confirmed slide centering", "source_task": "27832", "observed_at": "2026-07-24", "role": "confirmation"}],
+      "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_release_candidate_features.py::test_editor_slide_fit_centers_item_with_zero_coordinate[chromium]", "safe_summary": "Collected strict xfail requires oracle normalization"}]
+    },
+    {
+      "finding_id": "BUG-EDITOR-ERROR-SUPPORT-FORM-001",
+      "kind": "product_bug",
+      "status": "fixed",
+      "requirement_ids": ["REQ-EDITOR-ERROR-LAYER-006"],
+      "summary": "Кнопка «Написать в поддержку» не открывает форму обращения из ErrorModal.",
+      "expected": "Support form открывается с контекстом текущей ошибки.",
+      "actual": "ErrorModal закрывается, SupportModal не появляется, в console возникают ошибки.",
+      "severity": "S3",
+      "priority": "P2",
+      "reproducibility": "Исторически подтверждено; на принятом deployment после исправления не воспроизводится.",
+      "runtime_identity": {"environment": "olddev", "frontend_sha": "98859ef103a1dc190e614bf5bb81dddb732e3f25", "backend_sha": "12e1f35948f2f01ce0eb4f9743b53d42abf2c943", "checked_at": "2026-07-24T00:00:00+07:00"},
+      "retest": {"status": "passed", "checked_at": "2026-07-24", "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_error_modal_behavior.py::test_editor_error_support_modal_prefills_error_id_and_returns_to_error[chromium]", "safe_summary": "SupportModal opens with error ID and returns to ErrorModal"}]},
+      "provenance": [{"source_type": "manual_verification", "source_ref": "Manual ErrorModal support transition and accepted retest", "source_task": "27890", "observed_at": "2026-07-24", "role": "confirmation"}],
+      "evidence": [{"kind": "manual", "ref": "docs/test-cases/test-cases-and-data.md#tc-editor-error-support-context-001", "safe_summary": "Permanent task-neutral support transition and retest contract"}]
+    },
+    {
+      "finding_id": "DRIFT-EDITOR-LIBRARY-ERROR-LOCATOR-001",
+      "kind": "automation_drift",
+      "status": "confirmed",
+      "requirement_ids": ["REQ-EDITOR-ERROR-LAYER-001"],
+      "summary": "Library error test использует неоднозначный text locator, когда одинаковое сообщение одновременно видно в toast и ErrorModal.",
+      "expected": "Automation проверяет конкретную ErrorModal surface и не смешивает её с toast.",
+      "actual": "Playwright strict mode обнаруживает два совпадения при корректно видимой продуктовой ошибке.",
+      "severity": null,
+      "priority": "P3",
+      "reproducibility": "Подтверждено одним runtime regression на принятом deployment; product oracle прошёл.",
+      "runtime_identity": {"environment": "olddev", "frontend_sha": "98859ef103a1dc190e614bf5bb81dddb732e3f25", "backend_sha": "12e1f35948f2f01ce0eb4f9743b53d42abf2c943", "checked_at": "2026-07-24T00:00:00+07:00"},
+      "provenance": [{"source_type": "runtime", "source_ref": "ErrorModal suite locator drift", "source_task": "27890", "observed_at": "2026-07-24", "role": "automation_evidence"}],
+      "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_error_modal_behavior.py::test_editor_library_tree_null_shows_error_state_without_loader[chromium]", "safe_summary": "Product message visible in toast and modal; locator requires modal scope"}]
+    },
+    {
+      "finding_id": "DRIFT-EDITOR-LIBRARY-TREE-VERSION-001",
+      "kind": "automation_drift",
+      "status": "fixed",
+      "requirement_ids": ["REQ-EDITOR-ERROR-LAYER-001"],
+      "summary": "Library ErrorModal mocks intercept obsolete API v2 tree route.",
+      "expected": "Automation intercepts deployed /api/v3/library/tree.",
+      "actual": "Two tests still intercept /api/v2/library/tree.",
+      "severity": null,
+      "priority": "P2",
+      "reproducibility": "Confirmed by source and runtime request evidence.",
+      "retest": {"status": "passed", "checked_at": "2026-07-24", "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_error_modal_behavior.py::test_library_error_route_uses_current_v3_contract", "safe_summary": "Contract node rejects obsolete v2 Library route"}]},
+      "provenance": [{"source_type": "source_code", "source_ref": "Current Library API route", "source_task": "27890", "observed_at": "2026-07-24", "role": "automation_evidence"}],
+      "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_error_modal_behavior.py", "safe_summary": "Task-neutral test file contains stale route mocks"}]
+    },
+    {
+      "finding_id": "DRIFT-EDITOR-SKETCHFAB-CONSOLE-001",
+      "kind": "automation_drift",
+      "status": "fixed",
+      "requirement_ids": ["REQ-EDITOR-ERROR-LAYER-005"],
+      "summary": "Sketchfab console allowlist rejects a separate presentation-state error despite visible ErrorModal.",
+      "expected": "Console oracle classifies only errors relevant to the tested Sketchfab failure.",
+      "actual": "Unrelated presentation-state console event fails the scenario.",
+      "severity": null,
+      "priority": "P3",
+      "reproducibility": "Confirmed in permanent runtime regression.",
+      "retest": {"status": "blocked", "checked_at": "2026-07-24", "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_error_modal_behavior.py::test_editor_sketchfab_search_500_is_visible_to_user[chromium]", "safe_summary": "Phase-scoped allowlist implemented; olddev run blocked by presentation creation 502"}]},
+      "provenance": [{"source_type": "runtime", "source_ref": "Sketchfab 500 regression evidence", "source_task": "27890", "observed_at": "2026-07-24", "role": "automation_evidence"}],
+      "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_error_modal_behavior.py::test_editor_sketchfab_search_500_is_visible_to_user[chromium]", "safe_summary": "Exact collected node"}]
+    },
+    {
+      "finding_id": "GAP-EDITOR-ERROR-DARK-THEME-001",
+      "kind": "testability_gap",
+      "status": "confirmed",
+      "requirement_ids": ["REQ-EDITOR-ERROR-LAYER-007"],
+      "summary": "Нет утверждённого вычисляемого contrast oracle для ErrorModal в тёмной теме.",
+      "expected": "Контраст и читаемость проверяются воспроизводимым oracle.",
+      "actual": "Сценарий остаётся manual-only.",
+      "severity": null,
+      "priority": "P3",
+      "reproducibility": "Persistent testability gap.",
+      "provenance": [{"source_type": "qa_document", "source_ref": "ErrorModal coverage analysis", "source_task": "27890", "observed_at": "2026-07-24", "role": "automation_evidence"}],
+      "evidence": [{"kind": "manual", "ref": "manual-gap:error-modal-dark-theme", "safe_summary": "Visual contrast approval required"}]
+    },
+    {
+      "finding_id": "BUG-EDITOR-OFFLINE-MEDIA-PERSISTENCE-001",
+      "kind": "product_bug",
+      "status": "confirmed",
+      "requirement_ids": ["REQ-EDITOR-OFFLINE-MEDIA-001"],
+      "summary": "Офлайн drag-and-drop изображение исчезает после успешной фоновой загрузки и reload.",
+      "expected": "После reconnect серверный src сохраняется в presentation payload, изображение остаётся после reload.",
+      "actual": "/library/add завершается успешно, но после reload изображение отсутствует.",
+      "severity": "S2",
+      "priority": "P2",
+      "reproducibility": "3/3 characterization runs and manual confirmation.",
+      "runtime_identity": {"environment": "olddev", "frontend_sha": "98859ef103a1dc190e614bf5bb81dddb732e3f25", "backend_sha": "12e1f35948f2f01ce0eb4f9743b53d42abf2c943", "checked_at": "2026-07-24T00:00:00+07:00"},
+      "retest": {"status": "failed", "checked_at": "2026-07-24", "evidence": [{"kind": "manual", "ref": "docs/test-cases/test-cases-and-data.md#tc-editor-offline-drop-persistence-001", "safe_summary": "51-character filename scenario lost image after reconnect and reload"}]},
+      "provenance": [{"source_type": "manual_verification", "source_ref": "Offline media persistence reproduction", "source_task": "28250", "observed_at": "2026-07-24", "role": "rejection"}],
+      "evidence": [{"kind": "manual", "ref": "docs/test-cases/test-cases-and-data.md#tc-editor-offline-drop-persistence-001", "safe_summary": "Permanent task-neutral offline drop, reconnect, upload and reload reproduction"}]
+    },
+    {
+      "finding_id": "GAP-EDITOR-OFFLINE-PERSISTENCE-READBACK-001",
+      "kind": "testability_gap",
+      "status": "fixed",
+      "requirement_ids": ["REQ-EDITOR-OFFLINE-MEDIA-001"],
+      "summary": "Нет постоянного deterministic read-back local-to-server media replacement.",
+      "expected": "Automation доказывает src replacement, save completion and persistence after reload.",
+      "actual": "Текущий oracle доступен только во временной characterization и manual flow.",
+      "severity": null,
+      "priority": "P1",
+      "reproducibility": "Persistent automation gap.",
+      "retest": {"status": "passed", "checked_at": "2026-07-24", "evidence": [{"kind": "ui", "ref": "tests/ui/test_editor_offline_media_persistence.py::test_editor_offline_image_persists_after_reconnect[chromium-drop]", "safe_summary": "Permanent request ledger and presentation payload oracle reproduce the product failure"}]},
+      "provenance": [{"source_type": "qa_document", "source_ref": "Offline media coverage analysis", "source_task": "28250", "observed_at": "2026-07-24", "role": "automation_evidence"}],
+      "evidence": [{"kind": "manual", "ref": "manual-gap:offline-media-readback", "safe_summary": "Requires deterministic presentation payload oracle"}]
+    },
+    {
+      "finding_id": "BUG-EDITOR-SHAPE-FONT-PERSISTENCE-001",
+      "kind": "product_bug",
+      "status": "confirmed",
+      "requirement_ids": ["REQ-EDITOR-SHAPE-FONT-PERSISTENCE-001"],
+      "summary": "Выбранный шрифт текста фигуры визуально применяется, но не сохраняется и откатывается после reload.",
+      "expected": "Sidebar, DOM и presentation JSON сохраняют выбранное family после reload.",
+      "actual": "DOM временно меняется, persisted JSON остаётся прежним, после reload возвращается исходный шрифт.",
+      "severity": "S3",
+      "priority": "P2",
+      "reproducibility": "Подтверждено task-isolated runtime проверкой на olddev; требуется ретест после доработки.",
+      "runtime_identity": {"environment": "olddev", "frontend_sha": "45006179342b4bd7e1cbe331556d30eb45cff15f", "backend_sha": "3f451c5542370cc6f01ab94f6874da40e5cb669b", "checked_at": "2026-07-22T00:00:00+07:00"},
+      "provenance": [{"source_type": "runtime", "source_ref": "Shape font persistence terminal verdict", "source_task": "27990", "observed_at": "2026-07-22", "role": "rejection"}],
+      "evidence": [{"kind": "manual", "ref": "confirmed-blocker-manual-package:shape-font-persistence", "safe_summary": "Family changed in DOM but not in persisted JSON and reverted after reload"}]
+    },
+    {
+      "finding_id": "BUG-EDITOR-SHAPE-FONT-SYNC-001",
+      "kind": "product_bug",
+      "status": "confirmed",
+      "requirement_ids": ["REQ-EDITOR-SHAPE-FONT-SYNC-001"],
+      "summary": "Sidebar показывает placeholder или другое family при неизменном persisted item фигуры.",
+      "expected": "Sidebar, DOM и persisted JSON отображают одинаковый family и weight.",
+      "actual": "Sidebar расходится с сохранённым fontFamily фигуры.",
+      "severity": "S3",
+      "priority": "P2",
+      "reproducibility": "Подтверждено runtime probe; ожидает новый deployment и ретест.",
+      "runtime_identity": {"environment": "olddev", "frontend_sha": "45006179342b4bd7e1cbe331556d30eb45cff15f", "backend_sha": "3f451c5542370cc6f01ab94f6874da40e5cb669b", "checked_at": "2026-07-22T00:00:00+07:00"},
+      "provenance": [{"source_type": "runtime", "source_ref": "Shape font sidebar sync terminal verdict", "source_task": "27990", "observed_at": "2026-07-22", "role": "rejection"}],
+      "evidence": [{"kind": "manual", "ref": "confirmed-blocker-manual-package:shape-font-sync", "safe_summary": "Sidebar family differed from persisted item"}]
+    },
+    {
+      "finding_id": "BUG-EDITOR-GROUP-FONT-PANEL-001",
+      "kind": "product_bug",
+      "status": "confirmed",
+      "requirement_ids": ["REQ-EDITOR-GROUP-FONT-PANEL-001", "REQ-EDITOR-GROUP-FONT-HISTORY-001"],
+      "summary": "После Shift-selection фигур групповой toolbar открывает контекст слайда вместо панели Фигура.",
+      "expected": "Selection сохраняется, открывается панель Фигура, group font action доступен вместе с Undo/Redo.",
+      "actual": "Открывается Фон слайда, поэтому до group font action и history oracle дойти нельзя.",
+      "severity": "S3",
+      "priority": "P2",
+      "reproducibility": "Подтверждено runtime probe; пользователь оставил задачу на доработке.",
+      "runtime_identity": {"environment": "olddev", "frontend_sha": "45006179342b4bd7e1cbe331556d30eb45cff15f", "backend_sha": "3f451c5542370cc6f01ab94f6874da40e5cb669b", "checked_at": "2026-07-22T00:00:00+07:00"},
+      "provenance": [{"source_type": "runtime", "source_ref": "Group font panel terminal verdict", "source_task": "27990", "observed_at": "2026-07-22", "role": "rejection"}],
+      "evidence": [{"kind": "manual", "ref": "confirmed-blocker-manual-package:group-font-panel", "safe_summary": "Group selection opened slide context instead of shape controls"}]
+    },
+    {
+      "finding_id": "BUG-EDITOR-AUTH-SAVE-REFRESH-LOOP-001",
+      "kind": "product_bug",
+      "status": "confirmed",
+      "requirement_ids": ["REQ-EDITOR-AUTH-SAVE-REFRESH-001"],
+      "summary": "После успешного refresh сохранение презентации повторно получает 401 и запускает цикл refresh/retry.",
+      "expected": "Один refresh обновляет identity, один повтор mode=set успешно сохраняет презентацию.",
+      "actual": "Повторный mode=set снова получает 401; за 48,554 секунды зафиксированы 145 ответов 401 и 145 успешных refresh.",
+      "severity": "S2",
+      "priority": "P1",
+      "reproducibility": "Подтверждено redacted HAR-анализом; точная server-side причина требует diagnostics.",
+      "runtime_identity": {"environment": "olddev", "checked_at": "2026-07-23T07:27:23+07:00"},
+      "provenance": [{"source_type": "manual_verification", "source_ref": "Editor auth-loss manual package", "observed_at": "2026-07-23", "role": "rejection"}],
+      "evidence": [{"kind": "manual", "ref": "confirmed-blocker-manual-package:editor-auth-save-refresh", "safe_summary": "Redacted request sequence proves repeated 401 after successful refresh"}]
+    },
+    {
+      "finding_id": "OBS-BACKEND-EXPORT-FREE-BODYLESS-GET-001",
+      "kind": "observation",
+      "status": "rejected",
+      "requirement_ids": [],
+      "summary": "BE-T10 отозван как INVALID_EXPECTED_BEHAVIOR: для Free + NO_TEAM export UI намеренно отсутствует, а HTTP 500 прямого bodyless GET сохранён только как неподтверждённый backend-robustness candidate.",
+      "expected": "Current contract ограничен UI: в контексте Free + NO_TEAM export controls отсутствуют и export request не отправляется. Accepted status/schema oracle прямого скрытого endpoint не установлен.",
+      "actual": "Два независимых runtime/API воспроизведения получили HTTP 500 без заголовка Location.",
+      "severity": null,
+      "priority": "P2",
+      "reproducibility": "Само наблюдение HTTP 500 повторилось дважды; product mismatch не доказан, потому что прямой API expected oracle отсутствует. Terminal baseline classification: CHARACTERIZATION_ONLY / FREE_PLAN_RESTRICTION_ENFORCED, credit 1, confirmed bug false.",
+      "provenance": [
+        {
+          "source_type": "source_code",
+          "source_ref": "flask-slider-webeditor/route/api/route.py:365-366 at f7e37f2975d6337e15a4b0d67a4205d2d4400220",
+          "observed_at": "2026-08-09",
+          "role": "rejection"
+        },
+        {
+          "source_type": "product_decision",
+          "source_ref": "Controller disposition: BE-T10 RETRACTED / INVALID_EXPECTED_BEHAVIOR",
+          "observed_at": "2026-08-10",
+          "role": "requirement_change"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "api",
+          "ref": "runtime-review:BE-T10-primary",
+          "safe_summary": "TEST Free; one authenticated bodyless GET; HTTP 500; Location absent; no response body retained"
+        },
+        {
+          "kind": "api",
+          "ref": "runtime-review:BE-T10-independent",
+          "safe_summary": "Independent reproduction matched HTTP status and Location classification"
+        },
+        {
+          "kind": "runtime",
+          "ref": "db-readback:BE-T10-owner-aggregate",
+          "safe_summary": "SELECT-only owner-scoped aggregate and projection were equal before and after"
+        },
+        {
+          "kind": "manual",
+          "ref": "docs/bug-reproductions/backend-export-free-bodyless-get.md",
+          "safe_summary": "Canonical retracted observation; not a confirmed bug or fix-verification target"
+        }
+      ]
+    },
+    {
+      "finding_id": "OBS-EDITOR-TEMPLATE-MENU-WIDTH-001",
+      "kind": "observation",
+      "status": "accepted_limitation",
+      "requirement_ids": [
+        "REQ-TEMPLATE-CREATION-FLOW-001"
+      ],
+      "summary": "Принятое Minor-отклонение ширины быстрого меню шаблона от Figma.",
+      "expected": "Меню изображения 271 px, текста 290 px.",
+      "actual": "Оба меню 286 px в Chrome и Яндексе; шесть визуальных FAIL.",
+      "severity": "S4",
+      "priority": "P3",
+      "reproducibility": "Растр, SVG и текст в двух браузерах; задача принята с отклонением, исправление не заявлено.",
+      "runtime_identity": {
+        "environment": "olddev",
+        "frontend_sha": "5fdfc541eafe4d3c6732c1367a2d182d46d879ed",
+        "backend_sha": "1a3d5301874efdc4a1db44b09719d457ffd73a55"
+      },
+      "provenance": [
+        {
+          "source_type": "product_decision",
+          "source_ref": "Прямое сообщение пользователя 2026-10-19: задача принята с незначительным расхождением с Figma; разрешена доставка. docs/test-cases/editor-template-quick-modes.md",
+          "source_task": "28388",
+          "observed_at": "2026-10-19",
+          "role": "confirmation"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "ui",
+          "ref": "docs/gaps/editor-template-menu-width.md",
+          "safe_summary": "Измерения 271/290 px против 286 px; приёмка отдельно от FAIL."
+        },
+        {
+          "kind": "decision",
+          "ref": "docs/test-cases/editor-template-quick-modes.md",
+          "safe_summary": "Пользовательская приёмка с Minor-отклонением."
+        }
+      ]
+    }
+  ]
+}
